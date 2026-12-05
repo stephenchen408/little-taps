@@ -777,6 +777,17 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 /* ---------- Drop ---------- */
 .dropf { background: #14213D; }
 .hopf { background: #2C86DB; }
+.mergef { background: #1E6F8C; }
+.castlef { background: #4FA03F; }
+/* ---------- Ninja Duel ---------- */
+.duelf { display: flex; flex-direction: column; gap: 10px; padding: 10px; background: linear-gradient(#2B1B4E, #4A2660); }
+.duelf .arena { flex: 0 0 36%; min-height: 0; position: relative; overflow: hidden; border: 4px solid var(--ink); border-radius: 24px; box-shadow: 0 6px 0 var(--ink); }
+.duelf .arena canvas { position: absolute; left: 0; top: 0; }
+.duelf .gbody { flex: 1 1 auto; min-height: 0; background: var(--paper); border: 4px solid var(--ink); border-radius: 24px; padding: 10px; box-shadow: 0 6px 0 var(--ink); }
+.duelf.reading .arena { flex-basis: 22%; }
+.duelf.land { flex-direction: row; }
+.duelf.land .arena { flex: 0 0 42%; }
+.duelf.land.reading .arena { flex-basis: 30%; }
 .dropbar { flex: none; display: flex; justify-content: center; gap: 10px; padding: 8px 0 10px; --db: min(20vw, 84px); }
 .dropf.pro .dropbar { --db: min(18vw, 70px); }
 .dropbar button { width: var(--db); height: var(--db); border: 4px solid var(--ink); border-radius: 18px; background: var(--paper); box-shadow: 0 4px 0 var(--ink);
@@ -1134,6 +1145,10 @@ window.LT = (() => {
       ["word", "Collect a whole word {n} times", [1, 3]], ["level", "Finish {n} mazes", [5, 8]]],
     hop: [["pad", "Hop on {n} right lily pads", [10, 20]], ["bank", "Cross the river {n} times", [2, 3]], ["pad", "Hop on {n} right lily pads in one game", [15, 30], "run"],
       ["bank", "Cross the river {n} times", [10, 15]]],
+    merge: [["merge", "Join {n} fruit", [15, 30]], ["big", ["Make an orange {n} times", "Make a mango {n} times"], [2, 2]], ["merge", "Join {n} fruit in one game", [20, 40], "run"],
+      ["score", "Score {n} points in one game", [60, 1000], "run"], ["merge", "Join {n} fruit", [100, 200]]],
+    castle: [["zap", ["Stop {n} monsters", "Catch {n} spies"], [20, 20]], ["wave", "Finish {n} waves", [2, 2]], ["zap", ["Stop {n} monsters in one game", "Catch {n} spies in one game"], [15, 25], "run"],
+      ["wave", "Reach wave {n}", [4, 5], "run"], ["zap", ["Stop {n} monsters", "Catch {n} spies"], [100, 100]]],
   };
   const missionText = (m, big) => {
     const t = Array.isArray(m[1]) ? m[1][big ? 1 : 0] : m[1], n = m[2][big ? 1 : 0];
@@ -1292,7 +1307,10 @@ window.LT = (() => {
     "Match each fact with its answer!","Match each word with its opposite!","Match each word with its plural!","Match the words that mean the same!",
     "Make the number in one swipe!","Shoot the letters in order!","Count by",
     "Drop","Too high! Let's clear the board.","Tap when you're ready!","Go!","Boss challenge!","Boss challenge ready!","World complete!","Your turn! Spell it.","Almost! Fix the blanks.","Here's a clue.","Adventure map","Treasure chest!","You bought it!","Not enough coins yet.","Slow down and read carefully.","The answer is","Hop","Tap a lily pad to hop on it.","Hop on the numbers in order!","Hop on the letters in order!","Start at","Splash!","You made it!","line!","lines!","Level up!","Tap to turn. Use the buttons to move and drop.",
-    "Fill a row to clear it! Tap to turn. Use the buttons to move and drop.","Fill rows to clear them. Each line is worth the times table number!"];
+    "Fill a row to clear it! Tap to turn. Use the buttons to move and drop.","Fill rows to clear them. Each line is worth the times table number!",
+    "Merge","Drag to aim. Let go to drop!","Two the same make a bigger fruit!","Two matching numbers add up to the next one. Don't let the jar overflow!","Too full! Pop pop pop!","Two pumpkins! Super smash!","Castle","Ninja Duel","Tap to shoot an arrow!","Tap the monsters before they reach the castle!","Bonk!","Wave complete!",
+    "Stop the spies! Spies carry multiples of","Spies are hiding among the travelers!","Oops! That was a villager.","is not a multiple of","A spy got in!",
+    "Answer right to strike!","Combo! Ninja star!","Blocked!","You won the duel!","Oh no! Let's try again.","Here comes a ghost!","Here comes a goblin!","Here comes an ogre!","Here comes a dragon!","Here comes a shadow ninja!","Here comes a skeleton warrior!","Here comes a robot samurai!","Here comes the dragon!","blueberry","cherry","strawberry","kiwi","peach","mango","coconut"];
   function voiceLines() {
     const L = {};
     const add = (k, t = k) => { if (!(k in L)) L[k] = t; };
@@ -1527,7 +1545,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "29 (Nov 27, weapon stickers and boss loot)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "30 (Dec 5, Merge, Ninja Duel and Castle games)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -2198,6 +2216,9 @@ const COACH = {
   stack: { g: "tap", line: "Tap to drop the block.", from: [.5, .55], once: true },
   drop: { g: "tap", line: "Tap to turn. Use the buttons to move and drop.", from: [.5, .4], once: true },
   hop: { g: "tap", line: "Tap a lily pad to hop on it.", from: [.5, .5], once: true },
+  merge: { g: "drag", line: "Drag to aim. Let go to drop!", from: [.3, .2], to: [.7, .2], once: true },
+  castle: { g: "tap", line: "Tap to shoot an arrow!", from: [.5, .4], once: true },
+  duel: { g: "tap", line: "Answer right to strike!", from: ".choices", quiz: true },
   slice: { g: "drag", line: "Swipe to slice the fruit! Don't touch the bombs.", from: [.2, .6], to: [.8, .4], once: true },
   flap: { g: "tap", line: "Tap to flap! Fly through the gaps.", from: [.5, .55], once: true },
   runner: { g: "drag", line: "Drag to steer. Go through the best gates!", from: [.3, .75], to: [.7, .75], once: true },
@@ -4410,6 +4431,19 @@ function gameShop(root, tools) {
    ====================================================================== */
 const DPAD = '<div class="dpad"><button data-d="0" aria-label="up">▲</button><button data-d="3" aria-label="left">◀</button><button data-d="1" aria-label="right">▶</button><button data-d="2" aria-label="down">▼</button></div>';
 const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+// Emoji drawn once per size into small canvases (much faster than drawing text every frame).
+const EMOJI_SPRITES = new Map();
+function emojiSprite(em, px) {
+  px = Math.max(8, Math.round(px / 2) * 2);
+  const key = em + px; let c = EMOJI_SPRITES.get(key);
+  if (!c) {
+    c = document.createElement("canvas"); const d = Math.ceil(px * 1.3); c.width = c.height = d;
+    const x = c.getContext("2d"); x.font = `${px}px ${EMOJI_FONT}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(em, d / 2, d / 2 + px * .06);
+    if (EMOJI_SPRITES.size > 400) EMOJI_SPRITES.clear();
+    EMOJI_SPRITES.set(key, c);
+  }
+  return c;
+}
 function fitCanvas(cv, g, box) {
   const W = box.clientWidth, H = box.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + "px"; cv.style.height = H + "px";
@@ -6381,6 +6415,683 @@ function gameBook(root) {
   say("Your sticker book!");
 }
 
+/* ---------- Merge: drop fruit into a jar; two of the same fruit join into the next bigger one.
+   Little kid: a roomier jar, each new fruit is named out loud, and a full jar just pops its top fruit (no losing).
+   Big kid: every fruit carries a number that doubles (2, 4, 8 ... 4096), so each join is an addition fact; a full jar ends the game. ---------- */
+// Our own lineup, smallest to biggest (not any other game's): the pumpkin is the giant at the top.
+const MERGE_CHAIN = [["🫐", "blueberry", "#B8C4FF"], ["🍒", "cherry", "#FFB3B8"], ["🍓", "strawberry", "#FF9AA8"], ["🍋", "lemon", "#FFF08A"], ["🥝", "kiwi", "#C4EC9A"],
+  ["🍊", "orange", "#FFC27A"], ["🍎", "apple", "#FF9E8F"], ["🍑", "peach", "#FFC9A8"], ["🥭", "mango", "#FFD66B"], ["🥥", "coconut", "#D9B999"], ["🍍", "pineapple", "#F5E27A"], ["🎃", "pumpkin", "#FFA45C"]];
+function gameMerge(root, tools) {
+  const { cv, g, ovl, chip, J, fit } = arcadeShell(root, tools, "mergef");
+  // Everything is measured in jar widths: the jar is 1 wide and JH tall; y = 0 is its rim.
+  const TOP = MERGE_CHAIN.length - 1, JH = 1.3, FOOT = .14, LINE = .1, HOLD_Y = -.16, GRAV = 2.6, SUB = 8;
+  const R0 = PRO ? .047 : .058, GROW = PRO ? 1.2 : 1.19, DROP_W = PRO ? [4, 3, 3, 2, 1.5] : [4, 3, 2, 1.5];
+  const REWARD_AT = PRO ? [7, 9, 11] : [5, 7, 9, 11];
+  const rad = t => R0 * Math.pow(GROW, t), val = t => 2 ** (t + 1);
+  const pr = b => rad(b.t) * (b.grow < 1 ? .6 + .4 * b.grow : 1);
+  let W, H, S, jx, jy, side = false, balls = [], born = [], held = null, nextT = 0, aimX = .5, aiming = false, coolT = 0, state = "ready", score = 0, merges = 0, bestT = 0;
+  let fullT = 0, overT = 0, sayT = 0, uid = 0, rewarded = new Set(), best = store.get("mergeBest", 0);
+  const X = x => jx + x * S, Y = y => jy + y * S;
+  function pickDrop() { let r = rand(0, DROP_W.reduce((a, b) => a + b, 0)); for (let i = 0; i < DROP_W.length; i++) { r -= DROP_W[i]; if (r <= 0) return i; } return 0; }
+  const mk = (t, x, y) => ({ id: ++uid, t, x, y, vx: 0, vy: 0, a: rand(-.3, .3), age: 0, grow: 1, dead: false });
+  const setChip = () => { chip.textContent = `⭐ ${score}`; };
+  function layout() {
+    ({ W, H } = fit());
+    // The next animal waits beside the jar when there is room (landscape), otherwise above the held one.
+    let head = .3; S = Math.min(W * .94, (H - 10) / (head + JH + FOOT)); side = (W - S) / 2 > S * .22;
+    if (!side) { head = .44; S = Math.min(W * .94, (H - 10) / (head + JH + FOOT)); }
+    jx = (W - S) / 2; jy = (H - (head + JH + FOOT) * S) / 2 + head * S;
+  }
+  const sprite = emojiSprite;
+  function reset() {
+    misRun(); layout(); balls = []; born = []; score = 0; merges = 0; bestT = 0; fullT = 0; rewarded = new Set(); coolT = 0; aimX = .5;
+    held = { t: 0 }; nextT = pickDrop(); state = "ready"; setChip();
+    overlay(ovl, PRO
+      ? `<b>Merge</b><span>Drag to aim. Let go to drop!</span><span>Two the same add up: 8 + 8 = 16!</span><span>Don't let the jar overflow.</span><span>Tap to start</span>`
+      : `<b>Merge</b><span>Drag to aim. Let go to drop!</span><span>Two the same make a bigger fruit!</span><span>Tap to start</span>`);
+  }
+  // Returns true when the tap only started or restarted the game.
+  function wake() {
+    if (state === "over") { if (performance.now() - overT > 500) reset(); return true; }
+    if (state === "ready") { state = "play"; overlay(ovl, ""); return true; }
+    return state !== "play";
+  }
+  const clampAim = () => { const r = held ? rad(held.t) : rad(0); aimX = Math.max(r, Math.min(1 - r, aimX)); };
+  function drop() {
+    if (state !== "play" || !held || coolT > 0) return;
+    clampAim();
+    const b = mk(held.t, aimX, HOLD_Y); b.vy = .4; balls.push(b);
+    held = null; coolT = .5; tone(520, { d: .08, v: .08, type: "triangle", to: 340 });
+  }
+  function join(a, b) {
+    a.dead = b.dead = true;
+    const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2, t = a.t + 1, col = MERGE_CHAIN[a.t][2];
+    merges++; mis("merge");
+    const px = X(x), py = Y(y), now = performance.now();
+    if (a.t === TOP) {
+      // Two pumpkins: both burst away for a big bonus.
+      const gain = PRO ? val(TOP) * 2 : 50; score += gain;
+      J.confetti(px, py, 90, 700); J.ring(px, py, "#FFFFFF", S * .6, .6, 10); J.flash("#FFA45C", .45); J.shake(.7); sfx.yay();
+      J.text(px, py, PRO ? `+${gain}` : "Super!", "#FFD43B", Math.max(34, S * .12)); say("Two pumpkins! Super smash!"); sayT = now;
+      if (!rewarded.has("top")) { rewarded.add("top"); celebrateLater(); }
+    } else {
+      const n = mk(t, x, y); n.vx = (a.vx + b.vx) / 2; n.vy = Math.min(a.vy, b.vy, 0) - .25; n.grow = 0; n.age = Math.min(a.age, b.age); born.push(n);
+      J.burst(px, py, col, 8 + t * 2, 140 + t * 25, Math.max(3, S * .012)); J.ring(px, py, "#FFFFFF", rad(t) * S * 1.6, .35, 5);
+      tone(330 * Math.pow(2, t / 7), { d: .16, type: "triangle", v: .16, to: 330 * Math.pow(2, (t + 2) / 7) });
+      if (t >= 6) { J.shake(.08 + (t - 6) * .05); J.hit(30 + t * 6); }
+      const fresh = t > bestT;
+      if (fresh) bestT = t;
+      if (PRO) {
+        const v = val(t), h = val(a.t); score += v;
+        J.text(px, py - rad(t) * S, `${h} + ${h} = ${v}`, fresh ? "#7CF5FF" : "#FFD43B", Math.max(20, Math.min(S * .09, 18 + t * 2.4)));
+        if (t >= 5 && (now - sayT > 1600 || fresh)) { say(h, "plus", h, "is", v); sayT = now; }
+      } else {
+        score += t;
+        if (t >= 2) J.text(px, py - rad(t) * S, fresh ? `${MERGE_CHAIN[t][0]} New!` : `+${t}`, fresh ? "#7CF5FF" : "#FFD43B", Math.max(22, S * .07));
+        if (now - sayT > 900 || fresh) { say(MERGE_CHAIN[t][1]); sayT = now; }
+      }
+      if (t >= (PRO ? 8 : 5)) mis("big");
+      if (REWARD_AT.includes(t) && !rewarded.has(t)) { rewarded.add(t); celebrateLater(); }
+    }
+    mis("score", 0, score);
+    if (score > best) { best = score; store.set("mergeBest", best); }
+    setChip();
+  }
+  function celebrateLater() {
+    if (state !== "play") return;
+    state = "paused"; aiming = false;
+    later(() => { J.confetti(W / 2, H * .45, 60, 600); reward("Fantastic!", () => { if (state === "paused") state = "play"; }); }, 1500);
+  }
+  function step(h) {
+    for (const b of balls) {
+      b.vy += GRAV * h; b.vx *= 1 - .4 * h; b.vy *= 1 - .15 * h;
+      b.x += b.vx * h; b.y += b.vy * h; b.age += h;
+      if (b.grow < 1) b.grow = Math.min(1, b.grow + h / .16);
+    }
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 0; i < balls.length; i++) {
+        const a = balls[i]; if (a.dead) continue;
+        for (let j = i + 1; j < balls.length; j++) {
+          const b = balls[j]; if (b.dead) continue;
+          const dx = b.x - a.x, dy = b.y - a.y, ra = pr(a), rb = pr(b), min = ra + rb, d2 = dx * dx + dy * dy;
+          if (d2 >= min * min) continue;
+          if (a.t === b.t) { join(a, b); break; }
+          const d = Math.sqrt(d2) || 1e-5, nx = dx / d, ny = dy / d, ma = ra * ra, mb = rb * rb, k = (min - d) / (ma + mb);
+          a.x -= nx * k * mb; a.y -= ny * k * mb; b.x += nx * k * ma; b.y += ny * k * ma;
+          if (pass) continue;
+          const rvx = b.vx - a.vx, rvy = b.vy - a.vy, rv = rvx * nx + rvy * ny;
+          if (rv < 0) {
+            const imp = -1.15 * rv / (1 / ma + 1 / mb);
+            a.vx -= imp * nx / ma; a.vy -= imp * ny / ma; b.vx += imp * nx / mb; b.vy += imp * ny / mb;
+            // A little friction along the contact so piles settle instead of sliding forever.
+            const tx = -ny, ty = nx, tv = (rvx * tx + rvy * ty) * .08, fa = mb / (ma + mb), fb = ma / (ma + mb);
+            a.vx += tv * tx * fa; a.vy += tv * ty * fa; b.vx -= tv * tx * fb; b.vy -= tv * ty * fb;
+          }
+        }
+      }
+      for (const b of balls) {
+        if (b.dead) continue;
+        const r = pr(b);
+        if (b.x < r) { b.x = r; if (b.vx < 0) b.vx *= -.2; }
+        if (b.x > 1 - r) { b.x = 1 - r; if (b.vx > 0) b.vx *= -.2; }
+        if (b.y > JH - r) { b.y = JH - r; if (b.vy > 0) b.vy *= -.15; b.vx *= .99; }
+      }
+    }
+    for (const b of balls) b.a += b.vx * h / pr(b);
+    if (born.length || balls.some(b => b.dead)) { balls = balls.filter(b => !b.dead).concat(born); born = []; }
+  }
+  // Little kid: a full jar pops its top fruit and play goes on.
+  function popTop() {
+    J.shake(.5); sfx.pop(); say("Too full! Pop pop pop!");
+    balls.forEach(b => { if (b.y < JH * .5) { b.dead = true; J.burst(X(b.x), Y(b.y), MERGE_CHAIN[b.t][2], 10, 260, Math.max(3, S * .012)); } });
+    balls = balls.filter(b => !b.dead);
+    J.text(W / 2, Y(JH * .3), "Pop!", "#FFD43B", Math.max(36, S * .12));
+  }
+  function over() {
+    state = "over"; overT = performance.now(); aiming = false; sfx.boop(); J.shake(.5);
+    if (score > best) { best = score; store.set("mergeBest", best); }
+    say("Game over! You scored", score, "points!");
+    const [em, name] = MERGE_CHAIN[bestT];
+    overlay(ovl, `<b>⭐ ${score}</b><span>Biggest: ${em} ${name} (${val(bestT)}) · Best ${best}</span><span>Tap to play again</span>`);
+  }
+  function update(dt) {
+    if (coolT > 0 && (coolT -= dt) <= 0) { held = { t: nextT }; nextT = pickDrop(); clampAim(); }
+    for (let i = 0; i < SUB; i++) step(dt / SUB);
+    const high = balls.some(b => b.age > 1.4 && b.y - pr(b) < LINE && Math.abs(b.vy) < .8);
+    fullT = high ? fullT + dt : Math.max(0, fullT - dt * 2);
+    if (fullT > (PRO ? 2.4 : 1.8)) { fullT = 0; if (PRO) over(); else popTop(); }
+  }
+  function drawBall(x, y, t, r, ang, alpha = 1) {
+    const [em, , col] = MERGE_CHAIN[t], px = X(x), py = Y(y), R = r * S;
+    g.globalAlpha = alpha;
+    const gr = g.createRadialGradient(px - R * .35, py - R * .4, R * .1, px, py, R);
+    gr.addColorStop(0, "#FFFFFF"); gr.addColorStop(.35, col); gr.addColorStop(1, GFX.rgba(col, .85));
+    g.fillStyle = gr; g.beginPath(); g.arc(px, py, R, 0, 7); g.fill();
+    g.lineWidth = Math.max(2, R * .08); g.strokeStyle = "rgba(23,58,94,.55)"; g.stroke();
+    const sp = sprite(em, R * (PRO ? 1.25 : 1.35));
+    g.save(); g.translate(px, py); g.rotate(ang); if (PRO) g.globalAlpha = alpha * .5; g.drawImage(sp, -sp.width / 2, -sp.height / 2); g.restore();
+    if (PRO) {
+      const v = String(val(t)), fs = Math.max(10, R * (v.length <= 2 ? .95 : v.length === 3 ? .72 : .56));
+      g.globalAlpha = alpha; g.font = `800 ${Math.round(fs)}px "Baloo 2", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+      g.lineWidth = Math.max(3, fs * .2); g.strokeStyle = "#173A5E"; g.strokeText(v, px, py + fs * .06); g.fillStyle = "#FFFDF6"; g.fillText(v, px, py + fs * .06);
+    }
+    g.globalAlpha = 1;
+  }
+  function draw(t) {
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#1E6F8C"); bg.addColorStop(1, "#2E9C7A"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    ["#7CF5FF", "#FFD43B", "#FF86C8"].forEach((c, i) => GFX.glow(g, W * (.2 + .3 * i) + Math.sin(t * .3 + i * 2) * W * .1, H * (.25 + .22 * i) + Math.cos(t * .25 + i) * 30, Math.max(W, H) * .4, c, .14));
+    J.begin(g, t);
+    // The jar: glass walls, open at the top.
+    const x0 = X(0), x1 = X(1), y0 = Y(0), y1 = Y(JH), wall = Math.max(6, S * .022);
+    g.fillStyle = "rgba(255,255,255,.14)"; roundRect(g, x0, y0, S, JH * S, S * .04); g.fill();
+    g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = wall; g.lineCap = "round"; g.lineJoin = "round";
+    g.beginPath(); g.moveTo(x0 - wall / 2, y0 - wall); g.lineTo(x0 - wall / 2, y1 + wall / 2); g.lineTo(x1 + wall / 2, y1 + wall / 2); g.lineTo(x1 + wall / 2, y0 - wall); g.stroke();
+    g.strokeStyle = "rgba(255,255,255,.25)"; g.lineWidth = wall * .4; g.beginPath(); g.moveTo(x0 + wall, y0 + S * .05); g.lineTo(x0 + wall, y1 - S * .1); g.stroke();
+    // The "too full" line: blinks red while the jar is overflowing.
+    const warn = fullT > 0;
+    g.setLineDash([S * .03, S * .025]); g.lineWidth = 3;
+    g.strokeStyle = warn ? `rgba(255,80,80,${.5 + .5 * Math.sin(t * 18)})` : "rgba(255,255,255,.35)";
+    g.beginPath(); g.moveTo(x0, Y(LINE)); g.lineTo(x1, Y(LINE)); g.stroke(); g.setLineDash([]);
+    // Aim guide from the held animal down to the floor.
+    if (held && state !== "over") {
+      const r = rad(held.t), ax = Math.max(r, Math.min(1 - r, aimX));
+      g.strokeStyle = "rgba(255,255,255,.3)"; g.lineWidth = 2; g.setLineDash([6, 8]);
+      g.beginPath(); g.moveTo(X(ax), Y(HOLD_Y + r)); g.lineTo(X(ax), y1); g.stroke(); g.setLineDash([]);
+      drawBall(ax, HOLD_Y + Math.sin(t * 3) * .006, held.t, r, Math.sin(t * 2) * .15);
+    }
+    for (const b of balls) {
+      const k = b.grow < 1 ? GFX.ease.outBack(b.grow) : 1;
+      drawBall(b.x, b.y, b.t, rad(b.t) * (.6 + .4 * k), b.a);
+    }
+    // Next animal, top right.
+    const nr = Math.min(rad(nextT), side ? .07 : .05), nx = side ? 1.14 : .94, ny = side ? .08 : -.36, nb = side ? .085 : .062;
+    g.fillStyle = "rgba(8,30,50,.35)"; g.beginPath(); g.arc(X(nx), Y(ny), nb * S, 0, 7); g.fill();
+    drawBall(nx, ny, nextT, nr, 0, .9);
+    g.fillStyle = "#FFFDF6"; g.font = `800 ${Math.round(Math.max(12, S * .04))}px "Baloo 2", sans-serif`; g.textBaseline = "middle";
+    if (side) { g.textAlign = "center"; g.fillText("Next", X(nx), Y(ny - .12)); } else { g.textAlign = "right"; g.fillText("Next", X(nx - nb - .02), Y(ny)); }
+    g.textAlign = "center";
+    // The chain from smallest to biggest, so the kids can see what comes next.
+    const cw = S / MERGE_CHAIN.length, cy = y1 + FOOT * S * .55;
+    MERGE_CHAIN.forEach(([em], i) => {
+      const got = i <= bestT, sp = sprite(em, cw * (i === bestT ? .82 : .66));
+      g.globalAlpha = got ? 1 : .35; g.drawImage(sp, x0 + cw * (i + .5) - sp.width / 2, cy - sp.height / 2); g.globalAlpha = 1;
+      if (PRO) { g.fillStyle = got ? "#FFFDF6" : "rgba(255,253,246,.4)"; g.font = `700 ${Math.round(Math.max(8, cw * .26))}px "Baloo 2", sans-serif`; g.fillText(val(i), x0 + cw * (i + .5), cy + cw * .55); }
+    });
+    J.end(g);
+    GFX.vignette(g, W, H, .25);
+  }
+  const toAim = e => { const r = cv.getBoundingClientRect(); aimX = (e.clientX - r.left - jx) / S; clampAim(); };
+  cv.addEventListener("pointerdown", e => {
+    e.preventDefault(); if (wake()) { aiming = false; return; }
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    aiming = true; toAim(e);
+  });
+  cv.addEventListener("pointermove", e => { if (aiming && state === "play") toAim(e); });
+  cv.addEventListener("pointerup", e => { if (!aiming) return; aiming = false; if (state !== "play") return; toAim(e); drop(); });
+  cv.addEventListener("pointercancel", () => { aiming = false; });
+  onWin("keydown", e => {
+    const k = e.key; if (!["ArrowLeft", "ArrowRight", "ArrowDown", " "].includes(k)) return;
+    e.preventDefault(); if (wake()) return;
+    if (k === "ArrowLeft") { aimX -= .04; clampAim(); } else if (k === "ArrowRight") { aimX += .04; clampAim(); } else drop();
+  });
+  loop((dt, t) => {
+    J.update(dt);
+    if (state === "play" && pauseDue(dt)) { state = "gate"; aiming = false; runPause(() => { if (state === "gate") state = "play"; }); }
+    if (J.stop > 0) J.stop -= dt; else if (state === "play") update(dt);
+    draw(t);
+  });
+  if (window.__debug) window.__debug.merge = {
+    add(t, x, y = .5) { const b = mk(t, x, y); balls.push(b); return b.id; },
+    drop(x) { aimX = x; clampAim(); coolT = 0; if (!held) held = { t: nextT }; drop(); },
+    hold(t) { held = { t }; },
+    go() { state = "play"; overlay(ovl, ""); },
+    info: () => ({ state, score, merges, bestT, n: balls.length, top: balls.length ? Math.min(...balls.map(b => b.y - pr(b))) : null, fullT, tiers: balls.map(b => b.t) }),
+  };
+  reset();
+  say(...(PRO ? ["Drag to aim. Let go to drop!", P(.3), "Two matching numbers add up to the next one. Don't let the jar overflow!"] : ["Drag to aim. Let go to drop!", P(.3), "Two the same make a bigger fruit!"]));
+  onWin("resize", layout);
+}
+
+/* ---------- Ninja Duel: answer questions to fight a line of foes. A right answer = your ninja strikes; every third right in a row
+   is a ninja-star combo (double damage).
+   Little kid: questions from his own brain-break tracks, read aloud; a miss is blocked by his shield and he tries again (no losing).
+   Big kids: questions from their curriculum tracks (weak, focus and current-world topics come up more); a miss costs a heart and shows why.
+   Every first answer is logged (source "d") so it shows on the Progress page and the parent dashboard. ---------- */
+const DUEL_FOES = {
+  little: [["👻", "Ghost", "Here comes a ghost!"], ["👺", "Goblin", "Here comes a goblin!"], ["👹", "Ogre", "Here comes an ogre!"], ["🐉", "Dragon", "Here comes a dragon!"]],
+  big: [["🥷", "Shadow Ninja", "Here comes a shadow ninja!"], ["💀", "Skeleton Warrior", "Here comes a skeleton warrior!"], ["👹", "Ogre", "Here comes an ogre!"],
+    ["🤖", "Robot Samurai", "Here comes a robot samurai!"], ["🐉", "Dragon", "Here comes the dragon!"]],
+};
+function gameDuel(root, tools) {
+  tools.innerHTML = '<div class="chip"></div><button class="tool big" aria-label="Say it again">🔊</button>';
+  const chip = tools.firstChild;
+  root.innerHTML = `<div class="field duelf"><div class="arena"><canvas></canvas></div><div class="gbody"><div class="prompt"></div><div class="choices"></div></div></div>`;
+  const field = root.firstChild, arena = $(".arena", field), cv = $("canvas", arena), g = cv.getContext("2d"), body = $(".gbody", field);
+  const promptEl = $(".prompt", field), wrap = $(".choices", field), J = makeJuice(), FOES = PRO ? DUEL_FOES.big : DUEL_FOES.little;
+  const TRACK_FN = PRO ? { numbers: numberRoundPro, math: mathRoundPro, story: wordProblemRound, reading: readingRound, vocab: vocabRound, science: scienceRound } : Object.fromEntries(GATE_TRACKS);
+  const MAXH = 3;
+  let W = 0, H = 0, stage = store.get("duelStage", 0), wins = 0, foe = null, hearts = MAXH, streak = 0, missStreak = 0, track = "", lastTrack = "", lvl = 1;
+  let round = null, busy = true, wrongHere = 0, unlockAt = 0, anim = null, slashT = 0, hurtT = 0;
+  const drawChip = () => { chip.textContent = PRO ? `${"❤️".repeat(Math.max(0, hearts))}${"🖤".repeat(Math.max(0, MAXH - hearts))} · ⚔️ ${stage + 1}` : `⚔️ ${stage + 1}`; };
+  // Topic area for each question, weighted like the brain breaks: weaker, focus and current-world areas come up more.
+  function pickTrack() {
+    const tracks = Object.keys(TRACK_FN), unitT = new Set(Object.keys(curUnit().tracks || {})), plan = planOf(), log = store.get("log", []);
+    const recent = log.filter(e => e.s === "b" || e.s === "d").slice(-200), focus = new Set(log.slice(-400).filter(e => focusOf(plan, e.c) === "more").map(e => e.k));
+    Object.entries(plan.focusTrack || {}).forEach(([k, v]) => { if (v === "more") focus.add(k); });
+    const w = tracks.map(k => {
+      const xs = recent.filter(e => e.k === k).slice(-12), acc = xs.length ? xs.reduce((a, e) => a + e.ok, 0) / xs.length : .5;
+      return (k === lastTrack ? .35 : 1) * (.6 + (1 - acc) * 1.4) * (focus.has(k) ? 2.5 : 1) * (unitT.has(k) ? 2.5 : 1);
+    });
+    let roll = Math.random() * w.reduce((a, b) => a + b, 0), i = 0; while (i < tracks.length - 1 && (roll -= w[i]) > 0) i++;
+    return tracks[i];
+  }
+  function newFoe() {
+    const f = FOES[stage % FOES.length], tier = Math.floor(stage / FOES.length), boss = stage % FOES.length === FOES.length - 1;
+    const max = (PRO ? 4 : 3) + Math.min(3, tier) + (boss ? 1 : 0);
+    foe = { em: f[0], name: f[1], line: f[2], hp: max, max, enter: 1, dying: 0 };
+    hearts = MAXH; streak = 0; drawChip();
+  }
+  const ask = () => { if (round && !busy) say(...round.ask); };
+  tools.lastChild.addEventListener("click", ask);
+  const hint = () => { const b = [...wrap.children].find(x => x._val === round.answer); if (b) b.classList.add("hint"); };
+  const setLvl = v => { lvl = Math.max(1, v); store.set("skill." + track, lvl); };
+  function layout() {
+    const land = field.clientWidth > field.clientHeight * 1.15;
+    field.classList.toggle("land", land);
+    const k = wrap.children.length, bl = body.clientWidth > body.clientHeight * 1.1;
+    body.classList.toggle("land", bl);
+    wrap.style.gridTemplateColumns = `repeat(${k === 2 ? 2 : bl ? (k === 4 ? 2 : k) : (k === 3 ? 1 : 2)}, 1fr)`;
+    if (round && round.relayout) round.relayout(promptEl);
+    ({ W, H } = fitCanvas(cv, g, arena));
+  }
+  function next() {
+    busy = false; wrongHere = 0;
+    track = pickTrack(); lastTrack = track; lvl = skillOf(track);
+    round = pickRound(TRACK_FN[track], lvl, track, round && round._c);
+    showPrompt(promptEl, round); field.classList.toggle("reading", round.kind === "long");
+    const ear = $(".ear", promptEl); if (ear) ear.addEventListener("click", ask);
+    wrap.innerHTML = "";
+    const cols = shuffle(COLORS);
+    round.choices.forEach((ch, i) => {
+      const b = document.createElement("button"), text = String(ch);
+      b._val = ch; b.className = "choice wait pop-in" + (round.kind ? " " + round.kind : ""); b.style.animationDelay = i * 80 + "ms";
+      b.style.setProperty("--c", cols[i % cols.length].c); b.style.setProperty("--len", Math.max(1, [...text].length));
+      b.innerHTML = `<span>${text}</span>`; b.setAttribute("aria-label", round.label ? round.label(ch) : text);
+      b.addEventListener("pointerdown", e => { e.preventDefault(); answer(ch, b); });
+      wrap.appendChild(b);
+    });
+    layout();
+    // Answers unlock after a moment to read (big kids) or to hear the question (little kid), so they can't be tapped through.
+    let lock;
+    if (PRO) lock = Math.min(3000, Math.max(1200, askText(round.ask).length * 40));
+    else { say(...round.ask); lock = Math.min(2600, Math.max(700, partTimes(round.ask).slice(-1)[0] * 800)); }
+    later(() => { wrap.querySelectorAll(".choice").forEach(x => x.classList.remove("wait")); unlockAt = performance.now(); }, lock);
+    const r0 = round;
+    later(function nudge() { if (round !== r0 || busy || !field.isConnected) return; if (!PRO) say(...round.ask); hint(); later(nudge, PRO ? 20000 : 12000); }, PRO ? 25000 : 14000);
+  }
+  function answer(ch, b) {
+    if (busy || anim || b.classList.contains("wait") || b.classList.contains("fade")) return;
+    const ok = ch === round.answer;
+    if (!round._logged) { round._logged = true; logAnswer("d", track, round, ok, ok ? null : ch); }
+    b.classList.remove("pop-in"); b.style.animationDelay = "0ms";
+    if (ok) {
+      busy = true; missStreak = 0; streak++;
+      if (!wrongHere && streak % 2 === 0) setLvl(lvl + 1);
+      b.classList.remove("hint"); b.classList.add("yes"); wrap.querySelectorAll(".choice").forEach(x => x !== b && x.classList.add("fade"));
+      const combo = streak % 3 === 0;
+      sfx.yay(); say(combo ? "Combo! Ninja star!" : praise());
+      later(() => { anim = { k: combo ? "star" : "hit", t: 0, dur: combo ? .8 : .65, dmg: combo ? 2 : 1 }; }, 250);
+      return;
+    }
+    streak = 0; wrongHere++;
+    if (wrongHere === 1 && ++missStreak >= 2) { setLvl(lvl - 1); missStreak = 0; }
+    if (!PRO) {
+      // The little kid's shield blocks the hit; he tries the same question again.
+      replay(b, "wiggle"); b.classList.add("fade"); sfx.boop(); say(...round.wrong(ch));
+      anim = { k: "block", t: 0, dur: .7 };
+      if (wrongHere >= 2) hint();
+      return;
+    }
+    busy = true; hearts--; drawChip();
+    b.classList.add("no"); replay(b, "wiggle"); sfx.boop();
+    const right = [...wrap.children].find(x => x._val === round.answer); if (right) right.classList.add("yes");
+    wrap.querySelectorAll(".choice").forEach(x => x !== b && x !== right && x.classList.add("fade"));
+    if (round.onRight) round.onRight(promptEl);
+    anim = { k: "ouch", t: 0, dur: .7 };
+    const guessed = performance.now() - unlockAt < 1500;
+    const why = round.right.length === 1 && !round.full ? ["The answer is", ...round.right] : round.right;
+    const parts = [...(guessed ? ["Slow down and read carefully.", P(.3)] : []), "Not quite.", P(.25), ...why];
+    const bar = document.createElement("div"); bar.className = "gexplain";
+    bar.innerHTML = `<p>${guessed ? "<b>Slow down and read carefully.</b> " : ""}${askText(why)}</p><button class="gotit" disabled>Got it ▶</button>`;
+    body.appendChild(bar); say(...parts);
+    const go = $(".gotit", bar);
+    later(() => { go.disabled = false; replay(go, "hop"); }, Math.min(4000, Math.max(1500, partTimes(parts).slice(-1)[0] * 1000 - 300)));
+    go.addEventListener("click", () => { bar.remove(); if (hearts <= 0) lose(); else next(); });
+  }
+  function win() {
+    busy = true; wins++; stage++; store.set("duelStage", stage); award(30, 5);
+    foe.dying = .001; sfx.yay(); J.confetti(W * .76, H * .5, 70, 600); J.flash("#FFFFFF", .3);
+    const sticker = PRO || wins % 2 === 0;
+    if (!sticker) say("You won the duel!");
+    later(() => {
+      const go = () => { newFoe(); say(foe.line); later(next, PRO ? 1200 : 2000); };
+      if (sticker) reward("You won the duel!", go); else go();
+    }, 1700);
+  }
+  function lose() {
+    say("Oh no! Let's try again."); foe.hp = foe.max; hearts = MAXH; streak = 0; drawChip();
+    J.text(W / 2, H * .35, "Try again!", "#FFD43B", Math.max(26, H * .13));
+    later(next, 2000);
+  }
+  // Animation: impact effects fire once, partway through each move.
+  const IMPACT = { hit: .38, star: .55, ouch: .38, block: .38 };
+  function impact(a) {
+    const s = size(), ex = W * .76, px = W * .24, fy = H * .8;
+    if (a.k === "hit" || a.k === "star") {
+      foe.hp = Math.max(0, foe.hp - a.dmg); foe.flash = .35; slashT = a.k === "hit" ? .22 : 0;
+      J.burst(ex, fy - s * .5, a.k === "star" ? "#7CF5FF" : "#FFFFFF", 16, 260, Math.max(3, s * .05)); J.shake(a.k === "star" ? .45 : .25); J.hit(60);
+      J.text(ex, fy - s * 1.2, `-${a.dmg}`, a.k === "star" ? "#7CF5FF" : "#FFD43B", Math.max(26, s * .4));
+      tone(a.k === "star" ? 1200 : 900, { d: .12, type: "square", v: .08, to: 300 }); noise(.12, .25);
+    } else if (a.k === "ouch") {
+      hurtT = .4; J.shake(.35); J.burst(px, fy - s * .5, "#FF6B57", 12, 220, Math.max(3, s * .05)); J.text(px, fy - s * 1.2, "Ouch!", "#FF8A7A", Math.max(24, s * .35));
+      tone(200, { d: .2, type: "sawtooth", v: .08, to: 90 });
+    } else {
+      J.sparks(px + s * .45, fy - s * .5, "#FFE38A", 14, 380); J.text(px, fy - s * 1.2, "Blocked!", "#FFE38A", Math.max(24, s * .35));
+      tone(1500, { d: .1, type: "triangle", v: .12 }); tone(1900, { d: .14, at: .05, type: "triangle", v: .08 });
+      later(() => say("Blocked!"), 0);
+    }
+  }
+  function finishAnim(a) {
+    if (a.k === "hit" || a.k === "star") { if (foe.hp <= 0) win(); else later(next, 250); }
+  }
+  const size = () => Math.min(H * .42, W * .27);
+  // The shadow ninja is your ninja painted dark purple (canvas filters don't work on iPhones, so it's tinted by hand).
+  const shadows = new Map();
+  function shadowSprite(px) {
+    const src = emojiSprite("🥷", px), key = src.width; let c = shadows.get(key);
+    if (!c) { c = document.createElement("canvas"); c.width = c.height = src.width; const x = c.getContext("2d"); x.drawImage(src, 0, 0); x.globalCompositeOperation = "source-atop"; x.fillStyle = "rgba(40,10,70,.62)"; x.fillRect(0, 0, c.width, c.height); shadows.set(key, c); }
+    return c;
+  }
+  const ease = k => 1 - Math.pow(1 - k, 3);
+  function drawStar(x, y, r, rot) {
+    g.save(); g.translate(x, y); g.rotate(rot); g.beginPath();
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .38 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+    g.closePath(); g.fillStyle = "#DDE6F0"; g.fill(); g.lineWidth = Math.max(2, r * .12); g.strokeStyle = "#2B3A55"; g.stroke();
+    g.fillStyle = "#2B3A55"; g.beginPath(); g.arc(0, 0, r * .16, 0, 7); g.fill(); g.restore();
+  }
+  function draw(t) {
+    const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#2B1B4E"); sky.addColorStop(.62, "#7A3B6E"); sky.addColorStop(1, "#E0815A");
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    GFX.stars(g, W, H * .5, t, 30, .5, t * 2);
+    GFX.glow(g, W * .82, H * .22, H * .35, "#FFE9A8", .35); g.fillStyle = "#FFF3C4"; g.beginPath(); g.arc(W * .82, H * .22, H * .09, 0, 7); g.fill();
+    // Mountains and a pagoda roof line, then the wooden dojo floor.
+    g.fillStyle = "#3A2450"; g.beginPath(); g.moveTo(0, H * .8);
+    [[0, .62], [.14, .48], [.27, .64], [.42, .44], [.58, .66], [.72, .5], [.88, .63], [1, .52], [1, .8]].forEach(([x, y]) => g.lineTo(W * x, H * y)); g.fill();
+    const fy = H * .8; g.fillStyle = "#8A5A3C"; g.fillRect(0, fy, W, H - fy);
+    g.strokeStyle = "rgba(40,20,10,.35)"; g.lineWidth = 2; for (let x = 0; x < W; x += Math.max(40, W / 9)) { g.beginPath(); g.moveTo(x, fy); g.lineTo(x - W * .05, H); g.stroke(); }
+    g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(0, fy, W, 3);
+    J.begin(g, t);
+    const s = size(); let px = W * .24, ex = W * .76, starAt = null, shield = false;
+    if (foe && foe.enter > 0) ex += foe.enter * W * .4;
+    if (anim) {
+      const p = Math.min(1, anim.t / anim.dur), i = IMPACT[anim.k];
+      const lunge = p < i ? ease(p / i) : p < i + .2 ? 1 : 1 - (p - i - .2) / (.8 - i);
+      if (anim.k === "hit") px += lunge * (ex - px - s * .95);
+      else if (anim.k === "ouch" || anim.k === "block") ex -= lunge * (ex - px - s * .95);
+      if (anim.k === "star" && p < i) starAt = [px + (ex - px) * (p / i), fy - s * .55 - Math.sin(p / i * Math.PI) * s * .3, p * 40];
+      if (anim.k === "block" && p > i * .6 && p < i + .3) shield = true;
+    }
+    const bob = k => Math.sin(t * 3 + k) * s * .03;
+    // Shadows.
+    [[px, 1], [ex, foe && foe.dying ? Math.max(0, 1 - foe.dying) : 1]].forEach(([x, a]) => { g.globalAlpha = .3 * a; g.fillStyle = "#000"; g.beginPath(); g.ellipse(x, fy + 4, s * .42, s * .1, 0, 0, 7); g.fill(); g.globalAlpha = 1; });
+    // Your ninja.
+    const me = emojiSprite("🥷", s);
+    g.save(); g.translate(px, fy - s * .5 + bob(0)); if (hurtT > 0) { g.globalAlpha = .5 + .5 * Math.sin(t * 50); g.translate(-hurtT * s * .3, 0); }
+    g.drawImage(me, -me.width / 2, -me.height / 2); g.restore(); g.globalAlpha = 1;
+    // A katana in hand.
+    g.save(); g.translate(px + s * .32, fy - s * .48 + bob(0)); g.rotate(anim && anim.k === "hit" ? -.9 + Math.min(1, anim.t / anim.dur) * 2.4 : -.6);
+    g.strokeStyle = "#E8EEF5"; g.lineWidth = Math.max(3, s * .05); g.lineCap = "round"; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -s * .55); g.stroke();
+    g.strokeStyle = "#3A2A20"; g.lineWidth = Math.max(4, s * .07); g.beginPath(); g.moveTo(0, s * .02); g.lineTo(0, s * .16); g.stroke();
+    g.fillStyle = "#FFC94A"; g.fillRect(-s * .07, -s * .01, s * .14, s * .04); g.restore();
+    if (shield) { const sh = emojiSprite("🛡️", s * .7); g.drawImage(sh, px + s * .25 - sh.width / 2, fy - s * .55 - sh.height / 2); }
+    // The foe, facing your ninja, with its health bar and name.
+    if (foe) {
+      const fe = foe.name === "Shadow Ninja" ? shadowSprite(s) : emojiSprite(foe.em, s), dy = foe.dying;
+      g.save(); g.translate(ex, fy - s * .5 + bob(2) + dy * s * .4); g.scale(-1, 1);
+      if (dy) { g.globalAlpha = Math.max(0, 1 - dy); g.rotate(dy * .8); }
+      if (foe.flash > 0 && Math.sin(t * 60) > 0) g.globalAlpha *= .35;
+      g.drawImage(fe, -fe.width / 2, -fe.height / 2); g.restore(); g.globalAlpha = 1;
+      if (!dy) {
+        const bw = Math.min(s * 1.5, W * .3), bh = Math.max(10, s * .1), bx = ex - bw / 2, by = fy - s * 1.18;
+        g.fillStyle = "rgba(10,10,30,.55)"; roundRect(g, bx - 3, by - 3, bw + 6, bh + 6, bh); g.fill();
+        const seg = bw / foe.max;
+        for (let i = 0; i < foe.max; i++) { g.fillStyle = i < foe.hp ? (foe.hp <= 1 ? "#FF6B57" : "#5CCB5F") : "rgba(255,255,255,.15)"; roundRect(g, bx + i * seg + 1, by, seg - 2, bh, bh / 2); g.fill(); }
+        g.font = `800 ${Math.round(Math.max(13, s * .17))}px "Baloo 2", sans-serif`; g.textAlign = "center"; g.textBaseline = "bottom"; g.lineJoin = "round";
+        g.lineWidth = 4; g.strokeStyle = "#1B1030"; g.strokeText(foe.name, ex, by - 4); g.fillStyle = "#FFFDF6"; g.fillText(foe.name, ex, by - 4);
+      }
+    }
+    if (slashT > 0) {
+      g.strokeStyle = `rgba(255,255,255,${slashT / .22})`; g.lineWidth = Math.max(4, s * .08); g.lineCap = "round";
+      g.beginPath(); g.arc(ex - s * .1, fy - s * .5, s * .55, -2.3, -.2); g.stroke();
+    }
+    if (starAt) drawStar(starAt[0], starAt[1], Math.max(10, s * .17), starAt[2]);
+    // Hearts above your ninja (big kids).
+    if (PRO) { const hs = Math.max(14, s * .2); for (let i = 0; i < MAXH; i++) { const sp = emojiSprite(i < hearts ? "❤️" : "🖤", hs); g.drawImage(sp, px - hs * 1.6 + i * hs * 1.1, fy - s * 1.25); } }
+    J.end(g);
+  }
+  loop((dt, t) => {
+    J.update(dt);
+    if (J.stop > 0) J.stop -= dt;
+    else {
+      if (foe) { if (foe.enter > 0) foe.enter = Math.max(0, foe.enter - dt * 1.8); if (foe.flash > 0) foe.flash -= dt; if (foe.dying) foe.dying += dt * 1.3; }
+      if (slashT > 0) slashT -= dt; if (hurtT > 0) hurtT -= dt;
+      if (anim) { anim.t += dt; if (!anim.hit && anim.t >= anim.dur * IMPACT[anim.k]) { anim.hit = true; impact(anim); } if (anim.t >= anim.dur) { const a = anim; anim = null; finishAnim(a); } }
+    }
+    if (W) draw(t);
+  });
+  if (window.__debug) window.__debug.duel = { info: () => ({ stage, wins, hearts, foe: foe && { name: foe.name, hp: foe.hp, max: foe.max }, track, lvl, busy, answer: round && round.answer, anim: anim && anim.k }) };
+  onWin("resize", layout);
+  newFoe(); layout();
+  say("Answer right to strike!", P(.4), foe.line);
+  later(next, PRO ? 2600 : 3600);
+}
+
+/* ---------- Castle: march on the castle, tap to shoot arrows.
+   Little kid: monsters walk slowly and each one hit is counted out loud (one, two, three...); a monster that reaches the wall just bonks off (no losing).
+   Big kids: spies in disguise! Every traveler carries a number; the wave's spies carry multiples of its number. Stop the spies, let the villagers in.
+   A spy that gets in costs a heart; three hearts. ---------- */
+function gameCastle(root, tools) {
+  const { cv, g, ovl, chip, J, fit } = arcadeShell(root, tools, "castlef");
+  const MONSTERS = ["👻", "👺", "👹", "🦇"];
+  let W, H, wallY, top, s, walkers = [], arrows = [], state = "ready", wave = 0, N = 2, toSpawn = 0, spawnT = 0, hearts = 3, score = 0, count = 0, overT = 0;
+  let between = false, bonkT = 0, aim = -Math.PI / 2, uid = 0, best = store.get("castleBest", 0), lastN = 0;
+  const setChip = () => { chip.textContent = PRO ? `${"❤️".repeat(hearts)}${"🖤".repeat(3 - hearts)} ⭐ ${score}` : `🏰 ${score}`; };
+  function layout() { ({ W, H } = fit()); wallY = H * .8; top = H * .12; s = Math.max(40, Math.min(84, Math.min(W, H) * .11)); }
+  const speed = () => (wallY - top) / (PRO ? Math.max(4.6, 10 - wave * .45) : Math.max(7, 12 - wave * .5));
+  function nextN() {
+    const keira = PROFILE === "keira", early = [2, 5, 10, 3, 4], pool = keira ? [3, 4, 5, 6, 7, 8, 9] : [3, 4, 6, 7, 8, 9, 11, 12];
+    if (wave <= early.length) return early[wave - 1];
+    let n; do n = pick(pool); while (n === lastN); return n;
+  }
+  function travelerNumber(spy) {
+    if (spy) return N * ri(2, 12);
+    for (let i = 0; i < 40; i++) { const v = N * ri(1, 12) + pick([-2, -1, 1, 2, 3]); if (v > 1 && v % N) return v; }
+    return N * 3 + 1;
+  }
+  function startWave() {
+    wave++; between = false; count = 0;
+    toSpawn = PRO ? Math.min(24, 10 + wave * 2) : Math.min(14, 5 + wave); spawnT = -1.6;
+    if (PRO) { lastN = N; N = nextN(); say("Stop the spies! Spies carry multiples of", N); }
+    else say("Wave", wave);
+    J.text(W / 2, H * .38, PRO ? `Wave ${wave}: multiples of ${N}` : `Wave ${wave}`, "#FFD43B", Math.max(26, Math.min(W * .07, 46)));
+  }
+  function spawn() {
+    const spy = PRO ? Math.random() < .5 : true, x = rand(s * .7, W - s * .7);
+    walkers.push({ id: ++uid, x, x0: x, y: top - s * .2, ph: rand(0, 6), spy, n: PRO ? travelerNumber(spy) : 0, em: pick(MONSTERS), st: "walk", t: 0, v: speed() * rand(.85, 1.15) });
+  }
+  function reset() {
+    misRun(); layout(); walkers = []; arrows = []; wave = 0; N = 2; hearts = 3; score = 0; between = false; state = "ready"; setChip();
+    overlay(ovl, PRO
+      ? `<b>Castle</b><span>Spies are hiding among the travelers!</span><span>Tap travelers carrying a multiple of the wave's number. Let the others in.</span><span>Tap to start</span>`
+      : `<b>Castle</b><span>Tap the monsters before they reach the castle!</span><span>Tap to start</span>`);
+  }
+  function wake() {
+    if (state === "over") { if (performance.now() - overT > 500) reset(); return true; }
+    if (state === "ready") { state = "play"; overlay(ovl, ""); startWave(); return true; }
+    return state !== "play";
+  }
+  const archer = () => ({ x: W / 2, y: wallY - s * .55 });
+  function shoot(w) {
+    const a = archer(); w.st = "aimed";
+    aim = Math.atan2(w.y - a.y, w.x - a.x);
+    arrows.push({ x0: a.x, y0: a.y, w, t: 0, dur: .16 });
+    tone(700, { d: .06, type: "triangle", v: .08, to: 1100 }); noise(.05, .08);
+  }
+  // Pop-up text stays fully on screen near the edges.
+  const tx = x => Math.max(s * 1.8, Math.min(W - s * 1.8, x));
+  function hit(w) {
+    w.st = "gone"; w.t = 0;
+    if (!PRO) {
+      count++; score++; mis("zap");
+      J.burst(w.x, w.y, "#B68CFF", 14, 240, Math.max(3, s * .07)); J.puff(w.x, w.y, "#FFFFFF", 8, s * .25);
+      J.text(w.x, w.y - s * .6, String(count), "#FFD43B", Math.max(30, s * .6)); say(count); sfx.pop();
+    } else if (w.spy) {
+      score += 10; mis("zap"); w.reveal = "👹";
+      J.burst(w.x, w.y, "#FF6B57", 14, 260, Math.max(3, s * .06)); J.ring(w.x, w.y, "#FFFFFF", s, .35, 5); J.chime();
+      J.text(tx(w.x), w.y - s * .7, `${w.n} = ${w.n / N} × ${N}`, "#FFD43B", Math.max(20, s * .36));
+    } else {
+      score = Math.max(0, score - 5); w.reveal = "🧑‍🌾"; mis("oops");
+      J.text(tx(w.x), w.y - s * .7, `${w.n} isn't a multiple of ${N}`, "#FF9A8A", Math.max(18, s * .3)); sfx.boop(); J.shake(.15);
+      say("Oops! That was a villager.", P(.2), w.n, "is not a multiple of", N);
+    }
+    setChip(); if (score > best) { best = score; store.set("castleBest", best); }
+  }
+  // A traveler reached the wall.
+  function arrive(w) {
+    if (!PRO) {
+      // The little kid never loses: the monster bonks off the wall and runs away.
+      w.st = "bonk"; w.t = 0; J.shake(.12); tone(160, { d: .15, type: "square", v: .06, to: 90 });
+      const now = performance.now(); if (now - bonkT > 2500) { say("Bonk!"); bonkT = now; }
+      return;
+    }
+    w.st = "in"; w.t = 0;
+    if (w.spy) {
+      hearts = Math.max(0, hearts - 1); setChip(); J.shake(.5); J.flash("#FF6B57", .35); sfx.boop();
+      J.text(tx(w.x), wallY - s, `${w.n} was a spy!`, "#FF9A8A", Math.max(20, s * .34)); say("A spy got in!", P(.2), w.n, "is a multiple of", N);
+      if (hearts <= 0) later(over, 900);
+    } else { score += 2; setChip(); J.text(w.x, wallY - s * .8, "Welcome!", "#C8FFB0", Math.max(16, s * .28)); tone(880, { d: .1, type: "triangle", v: .06 }); }
+  }
+  function over() {
+    if (state !== "play") return;
+    state = "over"; overT = performance.now(); sfx.boop();
+    if (score > best) { best = score; store.set("castleBest", best); }
+    say("Game over! You scored", score, "points!");
+    overlay(ovl, `<b>⭐ ${score}</b><span>Wave ${wave} · Best ${best}</span><span>Tap to play again</span>`);
+  }
+  function waveDone() {
+    between = true; mis("wave", 1, wave); sfx.yay(); J.confetti(W / 2, H * .5, 50, 560);
+    if (PRO) score += 20; setChip();
+    say("Wave complete!");
+    J.text(W / 2, H * .4, "Wave complete!", "#7CF5FF", Math.max(28, Math.min(W * .07, 48)));
+    if (wave % 2 === 0) { state = "paused"; later(() => reward("Fantastic!", () => { state = "play"; later(startWave, 600); }), 1500); }
+    else later(() => { if (state === "play") startWave(); }, 2400);
+  }
+  function update(dt) {
+    if (!between && toSpawn > 0) { spawnT += dt; const every = PRO ? Math.max(.55, 1.3 - wave * .07) : Math.max(1.2, 2.2 - wave * .1); if (spawnT >= every) { spawnT = 0; toSpawn--; spawn(); } }
+    for (const w of walkers) {
+      w.t += dt;
+      if (w.st === "walk" || w.st === "aimed") {
+        w.y += w.v * dt; w.x = w.x0 + Math.sin(w.t * 1.6 + w.ph) * s * .3;
+        if (w.y >= wallY - s * .45) arrive(w);
+      } else if (w.st === "bonk") { w.y -= w.v * 2.2 * dt; }
+      else if (w.st === "in") { w.y += w.v * .6 * dt; }
+    }
+    arrows.forEach(a => { a.t += dt; if (a.t >= a.dur && !a.done) { a.done = true; if (a.w.st === "aimed") hit(a.w); } });
+    arrows = arrows.filter(a => !a.done);
+    walkers = walkers.filter(w => !((w.st === "gone" && w.t > .6) || (w.st === "bonk" && w.y < top - s) || (w.st === "in" && w.t > .7)));
+    if (!between && toSpawn === 0 && !walkers.length && !arrows.length && state === "play") waveDone();
+  }
+  function drawTraveler(w, t) {
+    const x = w.x, y = w.y + Math.abs(Math.sin(w.t * 7 + w.ph)) * -s * .06;
+    g.globalAlpha = .25; g.fillStyle = "#000"; g.beginPath(); g.ellipse(w.x, w.y + s * .45, s * .32, s * .08, 0, 0, 7); g.fill(); g.globalAlpha = 1;
+    if (w.st === "gone" || w.st === "in") g.globalAlpha = Math.max(0, 1 - w.t / (w.st === "gone" ? .6 : .7));
+    if (!PRO || w.reveal) {
+      const sp = emojiSprite(w.reveal || w.em, s * (w.reveal ? .95 : 1)); g.save(); g.translate(x, y); if (w.st === "bonk") g.rotate(Math.sin(w.t * 20) * .3); g.drawImage(sp, -sp.width / 2, -sp.height / 2); g.restore();
+    } else {
+      // A cloaked traveler: you can't tell spies from villagers by looks, only by their number.
+      g.fillStyle = "#6B4A8A"; g.beginPath(); g.moveTo(x, y - s * .5); g.quadraticCurveTo(x + s * .42, y - s * .3, x + s * .36, y + s * .45); g.lineTo(x - s * .36, y + s * .45); g.quadraticCurveTo(x - s * .42, y - s * .3, x, y - s * .5); g.fill();
+      g.strokeStyle = "#2E1F45"; g.lineWidth = 3; g.stroke();
+      g.fillStyle = "#1E1430"; g.beginPath(); g.ellipse(x, y - s * .2, s * .18, s * .15, 0, 0, 7); g.fill();
+      g.fillStyle = "#FFE38A"; [-1, 1].forEach(k => { g.beginPath(); g.arc(x + k * s * .07, y - s * .21, s * .03, 0, 7); g.fill(); });
+    }
+    if (PRO && w.st !== "gone" && w.st !== "in" || (PRO && w.reveal)) {
+      const r = s * .3, sx = x, sy = y + s * .18, txt = String(w.n);
+      g.fillStyle = "#F4E9D0"; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); g.lineWidth = 3; g.strokeStyle = "#7A5230"; g.stroke();
+      g.fillStyle = "#3A2A20"; g.font = `800 ${Math.round(r * (txt.length > 2 ? .85 : 1.05))}px "Baloo 2", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, sx, sy + r * .06);
+    }
+    g.globalAlpha = 1;
+  }
+  function draw(t) {
+    const sky = g.createLinearGradient(0, 0, 0, top * 1.6); sky.addColorStop(0, "#7CC8FF"); sky.addColorStop(1, "#CDEFFF"); g.fillStyle = sky; g.fillRect(0, 0, W, top * 1.6);
+    g.fillStyle = "#8FD18A"; g.beginPath(); g.moveTo(0, top); for (let i = 0; i <= 8; i++) g.lineTo(W * i / 8, top - Math.sin(i * 1.7) * top * .25 - top * .1); g.lineTo(W, top * 1.2); g.lineTo(0, top * 1.2); g.fill();
+    const grass = g.createLinearGradient(0, top, 0, wallY); grass.addColorStop(0, "#7CCB5F"); grass.addColorStop(1, "#4FA03F"); g.fillStyle = grass; g.fillRect(0, top, W, wallY - top);
+    g.fillStyle = "rgba(255,255,255,.08)"; for (let i = 0; i < 18; i++) { const x = (i * 97) % W, y = top + ((i * 61) % (wallY - top)); g.fillRect(x, y, 3, 8); }
+    J.begin(g, t);
+    walkers.forEach(w => drawTraveler(w, t));
+    arrows.forEach(a => {
+      const k = Math.min(1, a.t / a.dur), x = a.x0 + (a.w.x - a.x0) * k, y = a.y0 + (a.w.y - a.y0) * k, ang = Math.atan2(a.w.y - a.y0, a.w.x - a.x0);
+      g.save(); g.translate(x, y); g.rotate(ang); g.strokeStyle = "#5A3A20"; g.lineWidth = 3; g.beginPath(); g.moveTo(-s * .45, 0); g.lineTo(0, 0); g.stroke();
+      g.fillStyle = "#C9D3DD"; g.beginPath(); g.moveTo(s * .12, 0); g.lineTo(-s * .04, -s * .06); g.lineTo(-s * .04, s * .06); g.fill(); g.restore();
+    });
+    // The castle: stone wall with battlements, two towers and a gate.
+    const mw = Math.max(18, W / 14);
+    g.fillStyle = "#B9B3A6"; g.fillRect(0, wallY, W, H - wallY);
+    for (let x = 0; x < W; x += mw * 2) { g.fillRect(x, wallY - mw * .55, mw, mw * .6); }
+    g.strokeStyle = "rgba(60,50,40,.25)"; g.lineWidth = 2;
+    for (let y = wallY + mw * .5, r = 0; y < H; y += mw * .5, r++) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); for (let x = (r % 2) * mw * .5; x < W; x += mw) { g.beginPath(); g.moveTo(x, y - mw * .5); g.lineTo(x, y); g.stroke(); } }
+    [W * .08, W * .92].forEach(tx => {
+      const tw = Math.max(40, W * .11), th = (H - wallY) + s * .6;
+      g.fillStyle = "#A8A194"; g.fillRect(tx - tw / 2, H - th, tw, th); g.strokeStyle = "rgba(60,50,40,.35)"; g.strokeRect(tx - tw / 2, H - th, tw, th);
+      g.fillStyle = "#D2462F"; g.beginPath(); g.moveTo(tx - tw * .62, H - th); g.lineTo(tx, H - th - tw * .9); g.lineTo(tx + tw * .62, H - th); g.fill();
+      g.strokeStyle = "#5A3A20"; g.lineWidth = 2; g.beginPath(); g.moveTo(tx, H - th - tw * .9); g.lineTo(tx, H - th - tw * 1.35); g.stroke();
+      g.fillStyle = "#FFD43B"; g.beginPath(); g.moveTo(tx, H - th - tw * 1.35); g.lineTo(tx + tw * .4, H - th - tw * 1.22 + Math.sin(t * 6) * 3); g.lineTo(tx, H - th - tw * 1.1); g.fill();
+    });
+    const gw = Math.max(40, W * .1); g.fillStyle = "#5A3A20"; g.beginPath(); g.moveTo(W / 2 - gw / 2, H); g.lineTo(W / 2 - gw / 2, H - (H - wallY) * .45); g.arc(W / 2, H - (H - wallY) * .45, gw / 2, Math.PI, 0); g.lineTo(W / 2 + gw / 2, H); g.fill();
+    // The archer on the wall turns toward the last target (the bow emoji points up and to the right).
+    const a = archer(), bow = emojiSprite("🏹", s * .9);
+    g.save(); g.translate(a.x, a.y); g.rotate(aim + Math.PI / 4); g.drawImage(bow, -bow.width / 2, -bow.height / 2); g.restore();
+    // Big kids: the wave's rule stays on screen.
+    if (PRO && state !== "ready") {
+      const txt = `Spies = multiples of ${N}`, fs = Math.max(16, Math.min(W * .05, 30));
+      g.font = `800 ${fs}px "Baloo 2", sans-serif`; const tw = g.measureText(txt).width + fs * 1.2;
+      g.fillStyle = "rgba(23,58,94,.75)"; roundRect(g, W / 2 - tw / 2, top * .18, tw, fs * 1.6, fs * .8); g.fill();
+      g.fillStyle = "#FFFDF6"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, W / 2, top * .18 + fs * .82);
+    }
+    J.end(g);
+  }
+  cv.addEventListener("pointerdown", e => {
+    e.preventDefault(); if (wake()) return;
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let bestW = null, bd = s * (PRO ? .75 : .95);
+    walkers.forEach(w => { if (w.st !== "walk") return; const d = Math.hypot(w.x - x, w.y - y); if (d < bd) { bd = d; bestW = w; } });
+    if (bestW) shoot(bestW); else tone(300, { d: .05, v: .03, type: "triangle" });
+  });
+  loop((dt, t) => {
+    J.update(dt);
+    if (state === "play" && !between && pauseDue(dt)) { state = "gate"; runPause(() => { if (state === "gate") state = "play"; }); }
+    if (J.stop > 0) J.stop -= dt; else if (state === "play") update(dt);
+    draw(t);
+  });
+  if (window.__debug) window.__debug.castle = {
+    info: () => ({ state, wave, N, hearts, score, n: walkers.length, toSpawn, between, walkers: walkers.map(w => ({ st: w.st, spy: w.spy, n: w.n, x: Math.round(w.x), y: Math.round(w.y) })) }),
+    tapAll(spiesOnly = true) { walkers.forEach(w => { if (w.st === "walk" && (!PRO || !spiesOnly || w.spy)) shoot(w); }); },
+    go() { state = "play"; overlay(ovl, ""); },
+  };
+  reset();
+  say(PRO ? "Spies are hiding among the travelers!" : "Tap the monsters before they reach the castle!");
+  onWin("resize", layout);
+}
+
 /* ---------- Hub and navigation ---------- */
 const GAMES = [
   { id: "blocks", name: "Blocks", em: "🧱", run: gameBlocks },
@@ -6395,6 +7106,7 @@ const GAMES = [
   { id: "animals", name: "Animals", em: "🦁", run: (r, t) => quizGame(r, t, "animals", "animals-bg", animalRound), lv: true },
   { id: "pairs", name: "Pairs", em: "🃏", run: gameMemory, lv: true },
   { id: "paint", name: "Paint", em: "🖍️", run: gamePaint },
+  { id: "duel", name: "Ninja Duel", em: "🥷", run: gameDuel },
 ];
 const CHALLENGE = [
   { id: "robot", name: "Robot", em: "🤖", run: gameRobot, lv: true },
@@ -6411,6 +7123,8 @@ const ARCADE = [
   { id: "blocks", name: "Blocks", em: "🧱", run: gameBlocks },
   { id: "drop", name: "Drop", em: "🟪", run: gameDrop },
   { id: "hop", name: "Hop", em: "🐸", run: gameHop },
+  { id: "merge", name: "Merge", em: "🍍", run: gameMerge },
+  { id: "castle", name: "Castle", em: "🏰", run: gameCastle },
   { id: "stack", name: "Stack", em: "🏗️", run: gameStack },
   { id: "slice", name: "Slice", em: "🍉", run: gameSlice },
   { id: "flap", name: "Flap", em: "🐤", run: gameFlap },
@@ -6427,6 +7141,7 @@ const LEARN_PRO = [
   { id: "times", name: "Times", word: "9×8", run: gameTimes, lv: true },
   { id: "spell", name: "Spell", em: "🐝", run: gameSpell, lv: true },
   { id: "pairs", name: "Pairs", em: "🃏", run: gameMemory, lv: true },
+  { id: "duel", name: "Ninja Duel", em: "🥷", run: gameDuel },
 ];
 const CHALLENGE_PRO = [
   { id: "robot", name: "Robot", em: "🤖", run: gameRobot, lv: true },
@@ -6441,6 +7156,8 @@ const ARCADE_PRO = [
   { id: "flap", name: "Flap", em: "🐤", run: gameFlap },
   { id: "drop", name: "Drop", em: "🟪", run: gameDrop },
   { id: "hop", name: "Hop", em: "🐸", run: gameHop },
+  { id: "merge", name: "Merge", em: "🍍", run: gameMerge },
+  { id: "castle", name: "Castle", em: "🏰", run: gameCastle },
   { id: "snake", name: "Snake", em: "🐍", run: gameSnake },
   { id: "space", name: "Space", em: "🛸", run: gameSpace },
   { id: "maze", name: "Maze", em: "🐰", run: gameMaze, lv: true },
@@ -6479,7 +7196,7 @@ function summary(p) {
     if (rest.startsWith("skill.")) skills[rest.slice(6)] = readP(p, rest, 1); else if (rest.startsWith("lvl.")) levels[rest.slice(4)] = readP(p, rest, 1);
   });
   const days = range(0, 13).map(i => { const d0 = new Date(); d0.setHours(0, 0, 0, 0); const start = d0.getTime() - (13 - i) * day, xs = log.filter(e => e.t >= start && e.t < start + day); return { start, n: xs.length, a: acc(xs) }; });
-  return { log, week, total: log.length, weekN: week.length, weekAcc: acc(week), allAcc: acc(log), breaks: readP(p, "breaks", 0), learnN: log.filter(e => e.s === "l").length, topics, skills, levels, days };
+  return { log, week, total: log.length, weekN: week.length, weekAcc: acc(week), allAcc: acc(log), breaks: readP(p, "breaks", 0), learnN: log.filter(e => e.s === "l" || e.s === "d").length, topics, skills, levels, days };
 }
 // Notes from Claude to the parents. Updated in the code each time we work on the app together.
 const CLAUDE_NOTES = {
@@ -6691,7 +7408,7 @@ function renderReport() {
       <div class="syncbtns"><button id="syncSave">Save &amp; sync now</button></div>
       <p><b>Devices sharing progress</b> (last saved):</p><ul class="recent" id="syncDevs"></ul>
       <p class="fine">Every synced device adds up all the devices, so each kid's levels, coins, stickers, play time and brain-break clock follow them to any device. The token stays on this device and is never sent anywhere except GitHub.</p></div>
-    <div class="rcardp"><h2>Latest answers</h2><ul class="recent">${S.log.slice(-25).reverse().map(e => `<li>${e.ok ? "✅" : "❌"} ${esc(e.q)} — ${e.ok ? `<b>${esc(e.a)}</b>` : `picked <b>${esc(e.p ?? "?")}</b>, right: <b>${esc(e.a)}</b>`} <small>· ${esc(e.c)} · L${e.lv} · ${e.s === "b" ? "brain break" : e.s === "s" ? "sticker spelling" : e.s === "x" ? "boss challenge" : "learn"} · ${fmtD(e.t)}</small></li>`).join("") || "<li>Nothing yet.</li>"}</ul></div>`;
+    <div class="rcardp"><h2>Latest answers</h2><ul class="recent">${S.log.slice(-25).reverse().map(e => `<li>${e.ok ? "✅" : "❌"} ${esc(e.q)} — ${e.ok ? `<b>${esc(e.a)}</b>` : `picked <b>${esc(e.p ?? "?")}</b>, right: <b>${esc(e.a)}</b>`} <small>· ${esc(e.c)} · L${e.lv} · ${e.s === "b" ? "brain break" : e.s === "s" ? "sticker spelling" : e.s === "x" ? "boss challenge" : e.s === "d" ? "ninja duel" : "learn"} · ${fmtD(e.t)}</small></li>`).join("") || "<li>Nothing yet.</li>"}</ul></div>`;
   const R = recommendations(p, S);
   $("#repBody").querySelectorAll(".recopts button").forEach(b => b.addEventListener("click", () => { decide(p, R[Number(b.dataset.i)], b.dataset.k); sfx.tap(); const st = $("#repBody").scrollTop; renderReport(); $("#repBody").scrollTop = st; }));
   renderSyncStatus();
