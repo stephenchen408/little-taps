@@ -170,6 +170,91 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .stk.rare:not(.locked) { background: radial-gradient(circle, #fffbe8, #ffe9a8 70%, #f7c75a); }
 .stk.epic:not(.locked) { background: radial-gradient(circle, #ffffff, #eadcff 60%, #b3e6ff); }
 .stk.locked .skglow, .loot.next .skglow, .bloot:not(.got) .skglow { display: none; }
+/* Hero screen */
+.herocard { display: flex; flex-direction: column; gap: 10px; }
+.herobody { display: flex; flex-direction: column; gap: 10px; }
+.hpreview { display: flex; align-items: center; gap: 10px; background: radial-gradient(circle at 40% 45%, #fff, #e4f1ff 70%, #c9e2ff); border: 3px solid var(--ink); border-radius: 20px; padding: 6px 10px; }
+.hpreview .herosvg { width: min(44vw, 210px); height: auto; aspect-ratio: 240 / 260; flex: none; overflow: visible; }
+.hstats { display: flex; flex-direction: column; gap: 4px; font-weight: 800; font-size: clamp(.95rem, 3.9vw, 1.15rem); }
+.htabs { display: flex; gap: 8px; }
+.htabs button { flex: 1; padding: 8px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 800; font-size: 1.05rem; box-shadow: 0 3px 0 var(--ink); }
+.htabs button.on { background: var(--sun); }
+.hpane { display: flex; flex-direction: column; gap: 10px; }
+.hrow { display: flex; flex-direction: column; gap: 5px; }
+.hrow > b { font-size: 1.05rem; }
+.hopts { display: flex; flex-wrap: wrap; gap: 7px; }
+.hopt { position: relative; min-width: 66px; padding: 5px 8px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 3px 0 var(--ink); }
+.hopt.on { background: var(--sun); outline: 3px solid #fff; outline-offset: -7px; }
+.hopt .art { font-size: 40px; line-height: 1; display: grid; place-items: center; min-height: 40px; }
+.hopt .art .skglow { display: none; }
+.hopt small { font-size: .78rem; max-width: 84px; text-align: center; line-height: 1.1; }
+.hopt em { font-style: normal; font-size: .78rem; }
+.hopt.lock { opacity: .55; } .hopt.lock .art { filter: grayscale(1) brightness(.35); }
+.hopt.legend:not(.lock) { background: radial-gradient(circle, #fffbe8, #ffe08a 70%, #f4b73b); }
+.hopt.legend.on { background: radial-gradient(circle, #fffbe8, #ffd84d 60%, #f0a81c); }
+.hswatch { width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.hswatch.on { outline: 4px solid var(--ink); outline-offset: 3px; }
+.hfight { padding: 12px; border: 4px solid var(--ink); border-radius: 999px; background: linear-gradient(#ffb3b3, #e5484d); color: #fff; font-weight: 800; font-size: 1.4rem; box-shadow: 0 5px 0 var(--ink); text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.herosvg .skglow { display: none; }
+.herosvg .gart.legend { filter: url(#skLegend); }
+.herosvg .petbob { animation: petbob 1.8s ease-in-out infinite; }
+@keyframes petbob { 50% { transform: translateY(-8px); } }
+.me.hero { width: 70px; top: 0; }
+.me.hero .herosvg { width: 70px; height: 76px; display: block; overflow: visible; }
+/* Boss battle */
+.battle { position: fixed; inset: 0; z-index: 85; display: flex; flex-direction: column; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); background: linear-gradient(#2B1B4E, #5A2660); }
+.battle.bflash { animation: bflash .4s; }
+@keyframes bflash { 30% { background: #b3203a; } }
+.bbar { flex: none; display: flex; align-items: center; gap: 8px; color: #fff; }
+.bside { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; }
+.bfoe { flex-direction: column; align-items: stretch; gap: 3px; }
+.bfoe b { font-size: clamp(.95rem, 4.2vw, 1.3rem); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 0 var(--ink); }
+.bhp { position: relative; height: 20px; border: 3px solid var(--ink); border-radius: 999px; background: #3a1530; overflow: hidden; }
+.bhp i { display: block; height: 100%; width: 100%; background: linear-gradient(#ff9aa0, #e5484d 60%, #a3202a); transition: width .45s ease; }
+.bhp em { position: absolute; inset: 0; display: grid; place-items: center; font: 800 .8rem/1 "Baloo 2", sans-serif; font-style: normal; color: #fff; text-shadow: 0 1px 2px #000; }
+.bhearts { font-size: clamp(1.05rem, 5vw, 1.6rem); white-space: nowrap; }
+.bpot { font-size: 1.5rem; line-height: 1; padding: 4px 6px; border: 3px solid var(--ink); border-radius: 12px; background: #eaffd0; animation: glow 1s ease-in-out infinite; }
+.barena { flex: 0 0 40%; min-height: 0; position: relative; overflow: hidden; border: 4px solid var(--ink); border-radius: 24px; box-shadow: 0 6px 0 var(--ink);
+  background: radial-gradient(ellipse at 50% 120%, rgba(255,200,120,.5), transparent 60%), linear-gradient(#3b2a6e 0%, #8a4f9e 52%, #4a3a5c 53%, #2b2140 100%); }
+.barena { container-type: size; }
+.bhero, .bboss { position: absolute; bottom: 3%; height: 90%; height: min(90cqh, 47cqw); aspect-ratio: 1; }
+.bhero { left: 2%; } .bboss { right: 2%; }
+.bhero svg, .bboss svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.bboss.mega svg { filter: hue-rotate(-100deg) saturate(1.3) brightness(.92) drop-shadow(0 0 10px rgba(255,60,60,.85)); }
+.bboss.enter { animation: benter .9s cubic-bezier(.3,1.4,.5,1); }
+@keyframes benter { from { transform: translateX(80%) scale(.6); opacity: 0; } }
+.lunge-r { animation: lungeR .5s ease; } @keyframes lungeR { 45% { transform: translateX(55%) rotate(6deg); } }
+.lunge-l { animation: lungeL .5s ease; } @keyframes lungeL { 45% { transform: translateX(-50%) rotate(-6deg); } }
+.hurt { animation: hurt .5s; } @keyframes hurt { 20%, 60% { transform: translateX(-5%); filter: brightness(1.6) saturate(2) hue-rotate(-30deg); } 40%, 80% { transform: translateX(5%); } }
+.ko { animation: ko 1.1s forwards; } @keyframes ko { 30% { transform: translateY(-6%) rotate(-6deg); } to { transform: translateY(35%) rotate(20deg); opacity: 0; } }
+.btimer { position: absolute; right: 4%; top: 4%; width: 40%; height: 14px; border: 3px solid var(--ink); border-radius: 999px; background: rgba(255,255,255,.55); }
+.btimer i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #ffd84d, #ff7a1a); }
+.btimer span { position: absolute; left: -22px; top: 50%; transform: translateY(-50%); font-size: 18px; }
+.btimer.hot i { background: linear-gradient(90deg, #ff7a1a, #ff2a2a); animation: glow .5s infinite; }
+.bfx { position: absolute; inset: 0; pointer-events: none; }
+.bnum { position: absolute; transform: translate(-50%, -50%); font: 800 clamp(1.5rem, 7vw, 2.6rem)/1 "Baloo 2", sans-serif; -webkit-text-stroke: 2px var(--ink); paint-order: stroke; text-shadow: 0 3px 0 var(--ink); white-space: nowrap; animation: bnum 1.15s forwards; }
+.bnum.big { font-size: clamp(2rem, 10vw, 3.6rem); }
+@keyframes bnum { from { transform: translate(-50%, -50%) scale(.5); opacity: 1; } 25% { transform: translate(-50%, -70%) scale(1.15); } to { transform: translate(-50%, -160%) scale(1); opacity: 0; } }
+.bslash { position: absolute; right: 6%; bottom: 10%; width: 40%; aspect-ratio: 1; }
+.bslash svg { width: 100%; height: 100%; overflow: visible; }
+.bslash path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; filter: drop-shadow(0 0 6px #7cf5ff); stroke-dasharray: 140; stroke-dashoffset: 140; animation: bslash .45s forwards; }
+@keyframes bslash { 60% { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: 0; opacity: 0; } }
+.bbubble { position: absolute; left: 1%; bottom: 2%; height: min(92cqh, 48cqw); aspect-ratio: 1; border-radius: 50%; border: 5px solid #7cf5ff; background: radial-gradient(circle, transparent 55%, rgba(124,245,255,.45)); animation: bbubble .7s forwards; }
+@keyframes bbubble { from { transform: scale(.6); opacity: 0; } 30% { transform: scale(1.05); opacity: 1; } to { opacity: 0; } }
+.bpet { position: absolute; left: 10%; top: 10%; font-size: clamp(3rem, 14vw, 5rem); line-height: 1; animation: bpet 1.1s ease-in forwards; }
+.bpet .skglow { display: none; }
+@keyframes bpet { 50% { transform: translate(140%, 20%) scale(1.2); } to { transform: translate(260%, 40%) scale(.8); opacity: 0; } }
+.battle .gbody { flex: 1 1 auto; min-height: 0; background: var(--paper); border: 4px solid var(--ink); border-radius: 24px; padding: 10px; box-shadow: 0 6px 0 var(--ink); }
+.battle.reading .barena { flex-basis: 26%; }
+.battle > .gexplain { margin-top: -2px; }
+.battle.land { display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+.battle > * { min-width: 0; }
+.battle.land .bbar { grid-column: 1 / -1; }
+.battle.land .barena { height: 100%; }
+.battle.land > .gexplain { grid-column: 1 / -1; }
+.bend { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-size: clamp(1.1rem, 4.6vw, 1.5rem); }
+.bend p { margin: 0; font-weight: 700; }
+.bend .qdone { padding: 10px 26px; border: 3px solid var(--ink); border-radius: 999px; background: linear-gradient(#B4F0A8, var(--leaf)); font-weight: 800; font-size: 1.2rem; box-shadow: 0 3px 0 var(--ink); }
 .armory { display: flex; gap: 6px; margin: 6px 0 2px; flex-wrap: wrap; }
 .loot { width: 40px; height: 40px; display: grid; place-items: center; font-size: 26px; border: 3px solid var(--ink); border-radius: 12px; background: rgba(255,255,255,.5); }
 .loot.got { background: radial-gradient(#fff7d6, #f4b73b); box-shadow: 0 0 10px rgba(255,190,40,.8); }
@@ -865,10 +950,11 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
   </section>
 
   <section id="map" class="screen mapscr" hidden>
-    <div class="mtop"><button id="mapClose" class="tool big" aria-label="Back">✖</button><h1>🗺️ Adventure</h1><button id="shopBtn" class="pill">🛒 Shop</button><span class="pill">🪙 <b id="mapCoins">0</b></span></div>
+    <div class="mtop"><button id="mapClose" class="tool big" aria-label="Back">✖</button><h1>🗺️ Adventure</h1><button id="heroBtn" class="pill">🦸 Hero</button><button id="shopBtn" class="pill">🛒 Shop</button><span class="pill">🪙 <b id="mapCoins">0</b></span></div>
     <div class="mapinfo" id="mapInfo"></div>
     <div class="mapscroll" id="mapScroll"><div class="mapworld" id="mapWorld"></div></div>
     <div class="shop" id="shop" hidden><div class="shopcard"><div class="mtop"><h1>🛒 Shop</h1><span class="pill">🪙 <b id="shopCoins">0</b></span><button id="shopClose" class="tool big" aria-label="Close">✖</button></div><div class="shopgrid" id="shopGrid"></div></div></div>
+    <div class="shop" id="heroScr" hidden><div class="shopcard herocard"><div class="mtop"><h1>🦸 My Hero</h1><button id="heroClose" class="tool big" aria-label="Close">✖</button></div><div class="herobody" id="heroBody"></div></div></div>
   </section>
 
   <section id="report" class="screen report" hidden>
@@ -955,6 +1041,27 @@ window.LT = (() => {
     ["P","pig","🐷"],["Q","queen","👸"],["R","rainbow","🌈"],["S","sun","☀️"],["T","tree","🌳"],
     ["U","umbrella","☂️"],["V","violin","🎻"],["W","whale","🐳"],["X","x-ray","🩻"],["Y","yarn","🧶"],["Z","zebra","🦓"],
   ];
+  // Hero maker and boss battles (names are spoken, so they live here with the other voice lines).
+  const HERO_CLASSES = [["knight","Knight","🛡️"],["ninja","Ninja","🥷"],["viking","Viking","🪓"],["wizard","Wizard","🧙"]];
+  const HERO_HAIRS = [["spiky","Spiky"],["long","Long"],["curly","Curly"],["short","Short"]];
+  // What each sticker does in a boss battle. dmg: hit for each right answer (no weapon = fists, 1); block: boss hits a shield stops;
+  // hearts: extra hearts; pet: a buddy's bonus hit on every combo (3 right in a row); heal: hearts a potion gives back, once a battle.
+  const GEAR = [
+    { id: "🗡️", slot: "weapon", name: "Sword", pro: "Dagger", dmg: 2 }, { id: "svg:axe", slot: "weapon", name: "Battle Axe", dmg: 2 },
+    { id: "svg:katana", slot: "weapon", name: "Katana", dmg: 2 }, { id: "svg:mace", slot: "weapon", name: "Mace", dmg: 2 },
+    { id: "svg:nunchucks", slot: "weapon", name: "Nunchucks", dmg: 2 }, { id: "svg:shuriken", slot: "weapon", name: "Ninja Stars", dmg: 2 },
+    { id: "🏹", slot: "weapon", name: "Bow", dmg: 2 }, { id: "🔱", slot: "weapon", name: "Trident", dmg: 2 }, { id: "⚔️", slot: "weapon", name: "Twin Swords", dmg: 2 },
+    { id: "svg:wand", slot: "weapon", name: "Magic Wand", dmg: 2 }, { id: "svg:bolt", slot: "weapon", name: "Lightning Bolt", dmg: 2 },
+    { id: "🛡️", slot: "shield", name: "Shield", block: 1 },
+    { id: "svg:helmet", slot: "helmet", name: "Knight Helmet", hearts: 1 }, { id: "👑", slot: "helmet", name: "Crown", hearts: 1 },
+    { id: "svg:dragon", slot: "pet", name: "Fire Dragon", pet: 3 }, { id: "svg:robot", slot: "pet", name: "Battle Robot", pet: 2 },
+    { id: "svg:shark", slot: "pet", name: "Shark", pet: 2 }, { id: "svg:ufo", slot: "pet", name: "Alien", pet: 2 }, { id: "🐎", slot: "pet", name: "Horse", pet: 1 },
+    { id: "svg:potion", slot: "potion", name: "Potion", heal: 2 },
+  ];
+  const BOSSES = [["goblin","Goblin King"],["golem","Stone Golem"],["samurai","Shadow Samurai"],["dragon","Ice Dragon"],["wizard","Dark Wizard"]];
+  const BATTLE_PHRASES = ["Boss battle!","Combo!","Blocked!","You beat the boss!","The boss won this time. Train and try again!","Too slow! The boss attacks!",
+    "Your buddy attacks!","You drank the potion!","Make your hero first!","My hero","Fists","None","Pick your gear for the battle!","Try again!",
+    "Beat a boss to win this!","Win more stickers to unlock this!","Fight!"];
   // Little kid's letter practice after each sticker: words that start with each letter's usual sound (short vowels; X is at the end).
   const ABC_WORDS = {
     A: [["apple","🍎"],["ant","🐜"],["alligator","🐊"]], B: [["banana","🍌"],["ball","⚽"],["bear","🐻"]], C: [["cat","🐱"],["car","🚗"],["cake","🎂"]],
@@ -1348,6 +1455,9 @@ window.LT = (() => {
       add("startq:" + L1, L1 === "X" ? `Which one ends with ${nm}?` : `Which one starts with ${nm}?`);
     });
     ["Letter time!", "and"].forEach(p => add(p));
+    HERO_CLASSES.forEach(([, n]) => add(n)); HERO_HAIRS.forEach(([, n]) => add(n)); GEAR.forEach(g => { add(g.name); if (g.pro) add(g.pro); });
+    BOSSES.forEach(([k, n]) => { add(n); add("boss:" + k, `Here comes the ${n}!`); add("mboss:" + k, `Here comes the Mega ${n}!`); });
+    BATTLE_PHRASES.forEach(p => add(p));
     COLORS.forEach(c => add(c.n));
     SHAPE_INFO.forEach(([n, sides]) => { add(n); if (sides) add("sides:" + n, `${cap(an(n))} ${n} has ${numWords(sides)} sides!`); });
     [...SPELL3, ...SPELL4].forEach(([w]) => { add(w); add("spell:" + w, `Can you spell ${w}?`); });
@@ -1385,7 +1495,7 @@ window.LT = (() => {
     Object.entries(COUNTBY).forEach(([n, w]) => add("countby:" + n, `Count by ${w}!`));
     return L;
   }
-  return { READING, VOCAB_QA2, PRO_SPELL2, VOCAB_QA, SCI_FACTS, MISSIONS, missionText, PRO_WORDS, PRO_SPELL, OPPOSITES, SYNONYMS, PLURALS, SYLLABLES, ANIMAL_INFO, SCI_CLASSES, WORD_PROBLEMS, COUNTBY, LADDERS, GOODS, COIN_NAMES, COLORS, LN, LETTERS, ABC_WORDS, numWords, an, cap, PRAISE, SPELL3, SPELL4, RHYMES, SIGHT, CRITTERS, PLACES, ASK_PLACES, SHAPE_INFO,
+  return { READING, VOCAB_QA2, PRO_SPELL2, VOCAB_QA, SCI_FACTS, MISSIONS, missionText, PRO_WORDS, PRO_SPELL, OPPOSITES, SYNONYMS, PLURALS, SYLLABLES, ANIMAL_INFO, SCI_CLASSES, WORD_PROBLEMS, COUNTBY, LADDERS, GOODS, COIN_NAMES, COLORS, LN, LETTERS, ABC_WORDS, HERO_CLASSES, HERO_HAIRS, GEAR, BOSSES, numWords, an, cap, PRAISE, SPELL3, SPELL4, RHYMES, SIGHT, CRITTERS, PLACES, ASK_PLACES, SHAPE_INFO,
     VEHICLE_INFO, STICKERS, PRO_STICKERS, LOOT, PAIR_PICS, STAMPS, SEQS, range, voiceLines };
 })();
 </script>
@@ -1393,7 +1503,7 @@ window.LT = (() => {
 <script>
 (() => {
 "use strict";
-const { READING, VOCAB_QA2, PRO_SPELL2, VOCAB_QA, SCI_FACTS, MISSIONS, missionText, PRO_WORDS, PRO_SPELL, OPPOSITES, SYNONYMS, PLURALS, SYLLABLES, ANIMAL_INFO, SCI_CLASSES, WORD_PROBLEMS, LADDERS, GOODS, COLORS, LETTERS, ABC_WORDS, PRAISE, SPELL3, SPELL4, RHYMES, SIGHT, CRITTERS, PLACES, ASK_PLACES, SHAPE_INFO, VEHICLE_INFO, STICKERS, PRO_STICKERS, LOOT, PAIR_PICS, STAMPS, SEQS, range } = window.LT;
+const { READING, VOCAB_QA2, PRO_SPELL2, VOCAB_QA, SCI_FACTS, MISSIONS, missionText, PRO_WORDS, PRO_SPELL, OPPOSITES, SYNONYMS, PLURALS, SYLLABLES, ANIMAL_INFO, SCI_CLASSES, WORD_PROBLEMS, LADDERS, GOODS, COLORS, LETTERS, ABC_WORDS, HERO_CLASSES, HERO_HAIRS, GEAR, BOSSES, PRAISE, SPELL3, SPELL4, RHYMES, SIGHT, CRITTERS, PLACES, ASK_PLACES, SHAPE_INFO, VEHICLE_INFO, STICKERS, PRO_STICKERS, LOOT, PAIR_PICS, STAMPS, SEQS, range } = window.LT;
 const stickerSet = () => PRO ? PRO_STICKERS : STICKERS;
 // Drawn stickers: weapons with no emoji, plus the "epic" stickers (cool things that aren't weapons).
 // Each is 100x100, sized 1em so it scales like an emoji. Shading comes from shared gradients in one hidden <svg> (skDefs).
@@ -1418,6 +1528,11 @@ const SK_DEFS = (() => {
     lin("skBeam", [[0, "#c8ffb0", .9], [1, "#c8ffb0", 0]], 0, 1),
     rad("skBall", [[0, "#ffffff"], [.25, "#e1e8f0"], [.7, "#8394aa"], [1, "#46536a"]], .35, .3, .75),
     rad("skFire", [[0, "#fffbd0"], [.3, "#ffd23a"], [.65, "#ff7a1a"], [1, "#d12a0c"]], .5, .7, .65),
+    lin("skStone", [[0, "#d3d8e0"], [.5, "#8a92a1"], [1, "#4d5462"]]),
+    lin("skIce", [[0, "#f2fcff"], [.5, "#a8e2ff"], [1, "#5aa7dc"]]),
+    lin("skRobe", [[0, "#8a5ad6"], [.55, "#4b2590"], [1, "#24104a"]], 0, 1),
+    rad("skOrb", [[0, "#ffffff"], [.3, "#e6ffb0"], [.7, "#7dff6a"], [1, "#1e9a3a"]], .4, .35, .7),
+    `<filter id="skLegend" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#ffd84d" flood-opacity=".95"/></filter>`,
     glow("skGlowGold", "#fff2a8", "#ffd34d", "#ffb020"), glow("skGlowBlue", "#d6f6ff", "#5cc8ff", "#2a7fff"),
     glow("skGlowPurple", "#f6dcff", "#c07bff", "#7a2cff"), glow("skGlowRed", "#ffe6b8", "#ff8a3a", "#ff2a00"),
     glow("skGlowGreen", "#eaffd0", "#7dff6a", "#1ecf3a"),
@@ -1439,8 +1554,54 @@ const skBone = (x1, y1, x2, y2) => {
   const shaft = `M${x1} ${y1} L${x2} ${y2}`;
   return `<path d="${shaft}" ${skO(10)}/>${knob(x1, y1, 1)}${knob(x2, y2, -1)}<path d="${shaft}" stroke="${SK_BONE}" stroke-width="5.5" stroke-linecap="round"/>`;
 };
+// A knight's longsword, drawn upright around (50, 50); the gems take the given fill.
+const skSword = gem => { const blade = "M50 2 L57 14 L57 63 L43 63 L43 14 Z";
+  return `<path d="${blade}" fill="url(#skSteel)"/><path d="M50 12 L50 60" stroke="#8fa0b6" stroke-width="3" stroke-linecap="round"/><path d="M46 16 L46 61" stroke="#fff" stroke-width="1.8" opacity=".9" stroke-linecap="round"/>${skOut(blade, 3.2)}
+    <path d="M27 63 Q50 69 73 63 L74 70 Q50 76 26 70 Z" fill="url(#skGold)" ${skO(3)}/><circle cx="25" cy="66.5" r="4.2" fill="url(#skGold)" ${skO(2.4)}/><circle cx="75" cy="66.5" r="4.2" fill="url(#skGold)" ${skO(2.4)}/>
+    <circle cx="50" cy="69" r="4.6" fill="${gem}" ${skO(2)}/><circle cx="48.6" cy="67.6" r="1.3" fill="#fff"/>
+    <rect x="45.5" y="73" width="9" height="17" rx="2.5" fill="#5a2f12" ${skO(3)}/>${[76, 81, 86].map(y => `<path d="M46 ${y} L54 ${y + 3.5}" stroke="#2d1608" stroke-width="2.2"/>`).join("")}
+    <circle cx="50" cy="93" r="6" fill="url(#skGold)" ${skO(3)}/><circle cx="50" cy="93" r="2.6" fill="${gem}"/>`; };
 const STK_SVG = {
   // ---- Weapons ----
+  sword: `${skGlow("Blue")}<g transform="rotate(40 50 50)">${skSword("url(#skBlue)")}</g>${skSpark(84, 18, 7)}${skSpark(18, 84, 5)}`,
+  swords: `${skGlow("Gold")}<g transform="rotate(42 50 50) translate(50 50) scale(.88) translate(-50 -50)">${skSword("url(#skRed)")}</g>
+    <g transform="rotate(-42 50 50) translate(50 50) scale(.88) translate(-50 -50)">${skSword("url(#skBlue)")}</g>${skSpark(50, 12, 7)}${skSpark(16, 50, 5)}${skSpark(84, 50, 5)}`,
+  dagger: (() => {
+    const blade = "M50 6 Q59 24 57 58 L43 58 Q41 24 50 6 Z";
+    return `${skGlow("Purple")}<g transform="rotate(-38 50 52)"><path d="${blade}" fill="url(#skSteel)"/>
+      <path d="M50 12 L50 54" stroke="#8fa0b6" stroke-width="3" stroke-linecap="round"/><path d="M46.5 18 Q45 36 46 54" stroke="#fff" stroke-width="2" fill="none" opacity=".9" stroke-linecap="round"/>${skOut(blade, 3.2)}
+      <path d="M28 56 L36 60 L64 60 L72 56 L68 66 L32 66 Z" fill="url(#skGold)" ${skO(3)}/><circle cx="50" cy="63" r="4.5" fill="url(#skPurple)" ${skO(2)}/><circle cx="48.6" cy="61.6" r="1.3" fill="#fff"/>
+      <rect x="45" y="66" width="10" height="19" rx="2.5" fill="#26204a" ${skO(3)}/>${[69, 74, 79].map(y => `<path d="M45.5 ${y} L54.5 ${y + 4}" stroke="#a855f7" stroke-width="2.4"/>`).join("")}
+      <path d="M50 84 L57.5 91 L50 98 L42.5 91 Z" fill="url(#skGold)" ${skO(2.8)}/></g>${skSpark(82, 16, 7)}${skSpark(16, 30, 4)}${skSpark(86, 78, 5)}`;
+  })(),
+  shield: (() => {
+    const rim = "M50 5 Q70 13 89 11 Q91 57 50 95 Q9 57 11 11 Q30 13 50 5 Z", field = "M50 14 Q68 20 81 19 Q82 54 50 85 Q18 54 19 19 Q32 20 50 14 Z";
+    return `${skGlow("Gold")}<path d="${rim}" fill="url(#skSteel)"/><path d="M50 14 Q32 20 19 19 Q18 54 50 85 Z" fill="url(#skBlue)"/><path d="M50 14 Q68 20 81 19 Q82 54 50 85 Z" fill="url(#skRed)"/>
+      <path d="M50 14 L50 85" stroke="url(#skGold)" stroke-width="6"/>${skOut("M47 15 L47 82", 1.4)}${skOut("M53 15 L53 82", 1.4)}${skOut(field, 2.5)}
+      <circle cx="50" cy="45" r="17" fill="url(#skGold)" ${skO(3)}/><path d="${skStar(50, 45, 13, 5.5)}" fill="#fff6c2" ${skO(2)}/>
+      <path d="M22 22 Q22 42 30 58" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>
+      ${[[50, 9.5], [30, 13], [70, 13], [15.5, 30], [84.5, 30], [20, 53], [80, 53], [33, 75], [67, 75]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="url(#skGold)" ${skO(1.2)}/>`).join("")}
+      ${skOut(rim, 4)}${skSpark(88, 82, 6)}${skSpark(12, 82, 4)}`;
+  })(),
+  bow: `${skGlow("Red")}<g transform="rotate(-38 50 50)">
+    <path d="M37 6 L71 50 L37 94" stroke="${SK_INK}" stroke-width="3.6" fill="none" stroke-linejoin="round"/><path d="M37 6 L71 50 L37 94" stroke="${SK_BONE}" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+    <path d="M70 50 L9 50" stroke="${SK_INK}" stroke-width="6.5" stroke-linecap="round"/><path d="M70 50 L9 50" stroke="#c97a3c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M70 50 L82 41 L89 41 L79 50 Z M70 50 L82 59 L89 59 L79 50 Z" fill="url(#skRed)" ${skO(2.2)}/>
+    <path d="M1 50 L15 42 L11.5 50 L15 58 Z" fill="url(#skSteel)" ${skO(2.5)}/>
+    <path d="M38 6 Q29 8 30 16 Q20 34 22 50 Q20 66 30 84 Q29 92 38 94" stroke="${SK_INK}" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M38 6 Q29 8 30 16 Q20 34 22 50 Q20 66 30 84 Q29 92 38 94" stroke="url(#skWood)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M28 20 Q22 34 23.5 44" stroke="#f3c08e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <rect x="17.5" y="43" width="9" height="14" rx="3" fill="#5a2f12" ${skO(2.4)}/><path d="M18 47 L26 47 M18 51 L26 51 M18 55 L26 55" stroke="#ea4850" stroke-width="1.6"/>
+    <circle cx="38" cy="6" r="3.6" fill="url(#skGold)" ${skO(2)}/><circle cx="38" cy="94" r="3.6" fill="url(#skGold)" ${skO(2)}/></g>${skSpark(84, 18, 7)}${skSpark(80, 86, 5)}`,
+  trident: `${skGlow("Blue")}<path d="M8 82 Q16 74 24 82 Q32 90 40 82 M60 90 Q68 82 76 90 Q84 98 92 90" stroke="#7cf5ff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <g transform="rotate(28 50 54)"><rect x="46.5" y="38" width="7" height="60" rx="3" fill="url(#skGold)" ${skO(3)}/>
+    ${[62, 76].map(y => `<rect x="45" y="${y}" width="10" height="5" rx="2" fill="url(#skBlue)" ${skO(2)}/>`).join("")}
+    <path d="M50 1 L57 14 L53.5 14 L53.5 38 L46.5 38 L46.5 14 L43 14 Z" fill="url(#skGold)" ${skO(2.8)}/>
+    <path d="M28 7 L35 18 L32 18 Q32 31 46 35 L46 42 Q25 38 26 18 L22 18 Z" fill="url(#skGold)" ${skO(2.8)}/>
+    <path d="M72 7 L65 18 L68 18 Q68 31 54 35 L54 42 Q75 38 74 18 L78 18 Z" fill="url(#skGold)" ${skO(2.8)}/>
+    <path d="M30 37 Q50 47 70 37 L69 43 Q50 53 31 43 Z" fill="url(#skGold)" ${skO(2.8)}/>
+    <circle cx="50" cy="44" r="5" fill="url(#skBlue)" ${skO(2.2)}/><circle cx="48.4" cy="42.4" r="1.4" fill="#fff"/>
+    <path d="M49 6 L49 12 M27.5 12 L28.5 17" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>${skSpark(16, 24, 6)}${skSpark(86, 30, 6, "#c8fbff")}`,
   axe: (() => {
     const blade = "M44 24 C34 22 22 15 13 7 C1 24 1 54 13 70 C22 62 34 55 44 53 Z";
     const half = `<path d="${blade}" fill="url(#skSteel)"/><path d="M13 9 C4 26 4 52 13 68 C9 52 9 26 13 9 Z" fill="#fff" opacity=".95"/>
@@ -1675,7 +1836,8 @@ const STK_SVG = {
     <circle cx="51.5" cy="31" r="3.4" fill="${SK_INK}"/><circle cx="60.5" cy="31" r="3.4" fill="${SK_INK}"/><path d="M56 35 L54 38.4 L58 38.4 Z" fill="${SK_INK}"/>
     <path d="M53 40.5 L53 45.5 M56 40.5 L56 45.5 M59 40.5 L59 45.5" stroke="${SK_INK}" stroke-width="1.5"/>${skSpark(86, 80, 6)}${skSpark(36, 82, 4)}`,
 };
-const stkArt = em => { if (!String(em).startsWith("svg:")) return em; skDefs(); return `<svg class="stksvg" viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true">${STK_SVG[em.slice(4)] || ""}</svg>`; };
+const STK_EMOJI = { "🗡️": () => PRO ? "dagger" : "sword", "⚔️": "swords", "🛡️": "shield", "🏹": "bow", "🔱": "trident" };
+const stkArt = em => { const m = STK_EMOJI[em]; if (m) em = "svg:" + (typeof m === "function" ? m() : m); if (!String(em).startsWith("svg:")) return em; skDefs(); return `<svg class="stksvg" viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true">${STK_SVG[em.slice(4)] || ""}</svg>`; };
 const $ = (s, el = document) => el.querySelector(s);
 const rand = (a, b) => a + Math.random() * (b - a);
 const ri = (a, b) => Math.floor(rand(a, b + 1));
@@ -1816,7 +1978,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "34 (Dec 6, letter time for Luka after stickers)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "35 (Dec 6, heroes, gear and boss battles)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -2121,8 +2283,11 @@ const PRO_START = { robot: 6, balance: 5, words: 4, puzzle: 5, runner: 5 };
 const KEIRA_START = { numbers: 5, math: 5, story: 4, reading: 5, vocab: 5, science: 4, times: 4, spell: 4, pairs: 3, shop: 3, robot: 7, balance: 6, words: 5, puzzle: 6, runner: 6, maze: 2 };
 // Starting levels (grade bands: 1-2 = grade 3, 3-4 = grade 4, 5+ = grade 5). Keira: 5th grade; Enzo: 3rd grade, climbing as he gets them right.
 const SKILL_START = { keira: { numbers: 5, math: 5, story: 4, reading: 5, vocab: 5, science: 4 }, big: { story: 2, reading: 2 } };
-const levelOf = id => store.get("lvl." + id, PROFILE === "keira" ? (KEIRA_START[id] || PRO_START[id] || 1) : PRO ? ((SKILL_START.big || {})[id] || PRO_START[id] || 1) : 1);
-const skillOf = t => store.get("skill." + t, (SKILL_START[PROFILE] || {})[t] || 1);
+// Lowest level a player works at in a topic (the parent asked on Dec 6 for Luka to work on numbers above 10).
+const FLOORS = { little: { numbers: 2 } };
+const floorOf = k => (FLOORS[PROFILE] || {})[k] || 1;
+const levelOf = id => Math.max(floorOf(id), store.get("lvl." + id, PROFILE === "keira" ? (KEIRA_START[id] || PRO_START[id] || 1) : PRO ? ((SKILL_START.big || {})[id] || PRO_START[id] || 1) : 1));
+const skillOf = t => Math.max(floorOf(t), store.get("skill." + t, (SKILL_START[PROFILE] || {})[t] || 1));
 const setLevel = (id, v) => store.set("lvl." + id, v);
 // Shows a new sticker (or a star once the book is full), then calls next().
 function reward(lead, next) {
@@ -2652,7 +2817,7 @@ function openGate(onDone, opts = {}) {
   const ask = () => { if (round && !busy) say(...round.ask); };
   $(".ghead .tool", ov).addEventListener("click", ask);
   const drawPips = () => { pips.innerHTML = range(1, need).map(i => `<i class="${i <= got ? "on" : boss && i <= got + misses ? "miss" : ""}"></i>`).join(""); lvEl.textContent = boss ? `${got}/${boss.pass} to pass` : `Lv ${lvl}`; };
-  const setLvl = v => { if (boss) return drawPips(); const up = v > lvl; lvl = Math.max(1, v); store.set("skill." + track, lvl); drawPips(); replay(lvEl, "hop"); if (up) tone(880, { d: .12, v: .1, type: "triangle", to: 1320 }); };
+  const setLvl = v => { if (boss) return drawPips(); const up = v > lvl; lvl = Math.max(floorOf(track), v); store.set("skill." + track, lvl); drawPips(); replay(lvEl, "hop"); if (up) tone(880, { d: .12, v: .1, type: "triangle", to: 1320 }); };
   function layout() {
     const k = wrap.children.length, land = body.clientWidth > body.clientHeight * 1.1;
     body.classList.toggle("land", land);
@@ -2840,7 +3005,7 @@ const seqHTML = items => { const len = Math.max(...items.map(x => String(x).leng
 function fillBlank(el, val) { const q = $(".q", el); if (q) { q.textContent = val; q.classList.remove("q"); replay(q, "hop"); } }
 function numberRound(level) {
   const max = level <= 1 ? 10 : level === 2 ? 20 : level === 3 ? 50 : 100, k = level <= 1 ? 3 : 4;
-  const type = pick(level <= 1 ? ["find", "seq", "find"] : level <= 3 ? ["find", "seq", "tens", "bigger", "skip"] : ["find", "seq", "tens", "tens", "bigger", "skip", "skip"]);
+  const type = pick(level <= 1 ? ["find", "seq", "find"] : level === 2 ? ["find", "find", "seq", "seq", "bigger", "tens"] : level <= 3 ? ["find", "seq", "tens", "bigger", "skip"] : ["find", "seq", "tens", "tens", "bigger", "skip", "skip"]);
   if (type === "tens") {
     const n = ri(11, Math.min(99, max)), t = Math.floor(n / 10), o = n % 10;
     return {
@@ -2852,7 +3017,7 @@ function numberRound(level) {
     };
   }
   if (type === "bigger") {
-    const a = ri(10, max), b = Math.max(1, Math.min(100, a + pick([-10, -1, 1, 10, ri(-25, 25) || 3])));
+    const a = ri(level === 2 ? 11 : 10, max), b = Math.max(level === 2 ? 10 : 1, Math.min(max, a + pick(level === 2 ? [-1, 1, -2, 2, ri(-6, 6) || 3] : [-10, -1, 1, 10, ri(-25, 25) || 3])));
     if (a === b) return numberRound(level);
     const small = Math.random() < .3, ans = small ? Math.min(a, b) : Math.max(a, b), other = ans === a ? b : a;
     return {
@@ -2872,14 +3037,14 @@ function numberRound(level) {
     };
   }
   if (type === "seq") {
-    const a = Math.min(97, Math.random() < .5 ? Math.max(1, ri(1, Math.floor(max / 10)) * 10 - ri(1, 3)) : ri(1, max - 3));
+    const a = level === 2 ? ri(9, 17) : Math.min(97, Math.random() < .5 ? Math.max(1, ri(1, Math.floor(max / 10)) * 10 - ri(1, 3)) : ri(1, max - 3));
     const seq = [a, a + 1, a + 2, a + 3], p = ri(1, 3), ans = seq[p], shown = seq.map((x, i) => i === p ? "?" : x);
     return {
       prompt: seqHTML(shown), ask: [...shown.map(x => x === "?" ? "hmm" : x), "Which number is missing?"], answer: ans,
       choices: nearNumbers(ans, k, 1, 100), right: seq, wrong: c => ["That's", c, "What comes after", seq[p - 1]], onRight: el => fillBlank(el, ans),
     };
   }
-  const n = ri(level <= 1 ? 1 : 10, max);
+  const n = ri(level <= 1 ? 1 : 11, max);
   return { prompt: EAR, ask: ["Find the number", n], answer: n, choices: nearNumbers(n, k, 1, 100), right: [n], wrong: c => ["That's", c, "Find", n] };
 }
 
@@ -7071,7 +7236,7 @@ function gameDuel(root, tools) {
   const ask = () => { if (round && !busy) say(...round.ask); };
   tools.lastChild.addEventListener("click", ask);
   const hint = () => { const b = [...wrap.children].find(x => x._val === round.answer); if (b) b.classList.add("hint"); };
-  const setLvl = v => { lvl = Math.max(1, v); store.set("skill." + track, lvl); };
+  const setLvl = v => { lvl = Math.max(floorOf(track), v); store.set("skill." + track, lvl); };
   function layout() {
     const land = field.clientWidth > field.clientHeight * 1.15;
     field.classList.toggle("land", land);
@@ -7578,9 +7743,9 @@ function summary(p) {
 // Notes from Claude to the parents. Updated in the code each time we work on the app together.
 const CLAUDE_NOTES = {
   all: [["Nov 26", "Welcome to the parent dashboard. How we'll work together: the app records every answer and adapts on its own (harder after two right in a row, easier after misses, and it favors weak topics). I write notes and recommendations here. You pick choices below and leave me messages. When we work on the app, tap “Copy report for Claude” on each device the kids use and paste it into our chat. I'll review their answers, score their proficiency and update the curriculum."]],
-  little: [["Nov 26", "Luka: brain breaks are numbers to 10, letters and animal sounds, all read aloud, with at most 2 extra questions after misses. I'm watching number recognition 1–10, letter names and beginning sounds. When those are steady (80%+), next is counting objects and numbers to 20."]],
-  big: [["Nov 26", "Enzo: starts at NYS 3rd-grade content and moves up to 4th and 5th grade as he gets questions right. I'm watching multi-digit multiplication, fractions, word problems and reading inference. Goal: a steady 80%+ at 4th-grade level, then 5th-grade fractions and decimals."]],
-  keira: [["Nov 26", "Keira: starts at NYS 5th-grade level with extra word problems (your request). Word problems cover the 5th-grade test types: multi-step money, fractions with unlike denominators, fraction of a number, volume, unit conversions, remainders. I'll look at which types she misses and adjust. Reading: main idea, theme, inference and figurative language."]],
+  little: [["Dec 6", "Luka: you asked for numbers above 10 and no spelling yet. His number questions (brain breaks, the Numbers game and boss battles) now stay at 11 to 20: find the number, what's missing, bigger or smaller, tens and ones. After each sticker he gets Letter time instead of spelling: big and little letter, words that start with its sound, and a beginning-sound picture. Every letter keeps coming around, and missed ones come back sooner."], ["Nov 26", "Luka: brain breaks are numbers to 10, letters and animal sounds, all read aloud, with at most 2 extra questions after misses. I'm watching number recognition 1–10, letter names and beginning sounds. When those are steady (80%+), next is counting objects and numbers to 20."]],
+  big: [["Dec 6", "Enzo said bosses were too easy, so bosses are now real battles. He builds a hero and equips gear he has won (weapons hit harder, a shield blocks, helmets add hearts, a buddy hits on combos, a potion heals). Wrong answers and slow ones (30 seconds) let the boss hit back, and the boss can win. Boss questions use his current level, not the world's starting level."], ["Nov 26", "Enzo: starts at NYS 3rd-grade content and moves up to 4th and 5th grade as he gets questions right. I'm watching multi-digit multiplication, fractions, word problems and reading inference. Goal: a steady 80%+ at 4th-grade level, then 5th-grade fractions and decimals."]],
+  keira: [["Dec 6", "Keira: boss battles now have a fight timer; hers is 50 seconds per question (Enzo's is 30), since the harder problems take her longer. Reading questions get extra time."], ["Nov 26", "Keira: starts at NYS 5th-grade level with extra word problems (your request). Word problems cover the 5th-grade test types: multi-step money, fractions with unlike denominators, fraction of a number, volume, unit conversions, remainders. I'll look at which types she misses and adjust. Reading: main idea, theme, inference and figurative language."]],
 };
 const TARGET_GRADE = { little: null, big: 3, keira: 5 }, lvGrade = lv => lv <= 2 ? 3 : lv <= 4 ? 4 : lv <= 6 ? 5 : 6;
 const AREA_NAMES = { stickers: "Sticker spelling", numbers: "Number sense", math: "Computation", story: "Word problems", reading: "Reading", vocab: "Grammar & vocabulary", science: "Science", letters: "Letters & sounds", animals: "Animals" };
@@ -7821,6 +7986,411 @@ function reportText() {
   });
   return lines.join("\n");
 }
+// ---------- Hero and gear: each kid designs a fighter, then equips what they've won (stickers and boss loot) for boss battles ----------
+const HERO_SKIN = ["#FFE0C2", "#F6C99D", "#D9A06E", "#A86B42", "#6E4428"];
+const HERO_HAIR = ["#2D2A40", "#6B3E1E", "#C9822E", "#F2CF63", "#E5484D", "#7C5CFF"];
+const HERO_COLOR = ["#3D9BFF", "#E5484D", "#4CC764", "#A574F2", "#FF9A3C", "#3a3555"];
+const HERO_DEFAULT = { cls: 0, style: 0, skin: 1, hairC: 1, color: 0 };
+const heroOf = () => store.get("hero", null);
+const shade = (c, k) => "#" + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(c.slice(i, i + 2), 16) * k))).toString(16).padStart(2, "0")).join("");
+const GEAR_ITEMS = GEAR.map(g => ({ ...g, art: g.id }));
+// Boss prizes are legendary: stronger than the sticker version of the same thing.
+const LOOT_GEAR = LOOT.map(([art, name], i) => ({ id: "loot:" + i, art, name, legend: true,
+  ...(art === "🛡️" ? { slot: "shield", block: 2 } : art === "👑" ? { slot: "helmet", hearts: 2 } : { slot: "weapon", dmg: 3 }) }));
+const GEAR_SLOTS = ["weapon", "shield", "helmet", "pet", "potion"];
+const gearName = g => PRO && g.pro ? g.pro : g.name;
+const gearPower = g => (g.dmg || 0) * 3 + (g.block || 0) * 2 + (g.hearts || 0) * 2 + (g.pet || 0) + (g.heal || 0);
+// Gear this player can ever get (their sticker book's items plus boss prizes), and what they own now.
+const gearCatalog = () => [...GEAR_ITEMS.filter(g => stickerSet().some(s => s[0] === g.id)), ...LOOT_GEAR];
+function gearOwned() {
+  const have = new Set(store.get("stickers", [])), passed = store.get("bosses", []);
+  return [...GEAR_ITEMS.filter(g => have.has(g.id)), ...LOOT_GEAR.filter((g, i) => passed.some(w => w % LOOT.length === i))];
+}
+// What's equipped. An empty slot (never chosen) is filled with the best owned item, so new gear shows up on its own;
+// a slot the kid set to "None" stays empty.
+function equipped() {
+  const own = gearOwned(), byId = Object.fromEntries(own.map(g => [g.id, g])), sel = store.get("gear", {}) || {};
+  let changed = false;
+  GEAR_SLOTS.forEach(sl => { if (sel[sl] == null || (sel[sl] && !byId[sel[sl]])) { const best = own.filter(g => g.slot === sl).sort((a, b) => gearPower(b) - gearPower(a))[0]; if (best) { sel[sl] = best.id; changed = true; } } });
+  if (changed) store.set("gear", sel);
+  const out = {}; GEAR_SLOTS.forEach(sl => { if (sel[sl] && byId[sel[sl]]) out[sl] = byId[sel[sl]]; });
+  return out;
+}
+const heroStats = (eq = equipped()) => ({ dmg: eq.weapon ? eq.weapon.dmg : 1, hearts: 3 + (eq.helmet ? eq.helmet.hearts : 0), block: eq.shield ? eq.shield.block : 0, pet: eq.pet ? eq.pet.pet : 0, heal: eq.potion ? eq.potion.heal : 0 });
+// Gear art inside a bigger SVG: drawn stickers nest as their own 100x100 picture (without their glow); emoji ones are text.
+function gearArt(g, x, y, s) {
+  if (!g) return "";
+  let em = g.art; const m = STK_EMOJI[em]; if (m) em = "svg:" + (typeof m === "function" ? m() : m);
+  const inner = String(em).startsWith("svg:") ? `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 100 100" overflow="visible">${STK_SVG[em.slice(4)] || ""}</svg>`
+    : `<text x="${x + s / 2}" y="${y + s / 2}" font-size="${s * .78}" text-anchor="middle" dominant-baseline="central" font-family='${EMOJI_FONT}'>${em}</text>`;
+  return `<g class="gart${g.legend ? " legend" : ""}">${inner}</g>`;
+}
+// The hero, facing right: weapon in the front hand, shield on the back arm, buddy floating behind. viewBox 240 x 260.
+function heroSVG(h, gear = {}) {
+  skDefs();
+  h = { ...HERO_DEFAULT, ...(h || {}) };
+  const sk = HERO_SKIN[h.skin] || HERO_SKIN[1], hc = HERO_HAIR[h.hairC] || HERO_HAIR[1], col = HERO_COLOR[h.color] || HERO_COLOR[0];
+  const cls = (HERO_CLASSES[h.cls] || HERO_CLASSES[0])[0], style = (HERO_HAIRS[h.style] || HERO_HAIRS[0])[0], dark = shade(col, .62);
+  const helm = gear.helmet, fullHelm = helm && helm.art === "svg:helmet";
+  const sleeve = cls === "knight" ? "#c9d3df" : cls === "ninja" ? "#34304f" : col;
+  const arm = d => `<path d="${d}" fill="none" ${skO(21)}/><path d="${d}" fill="none" stroke="${sleeve}" stroke-width="14" stroke-linecap="round"/>`;
+  const T = "M64 128 Q64 108 100 106 Q136 108 136 128 L138 184 Q100 194 62 184 Z";
+  let s = `<ellipse cx="100" cy="228" rx="56" ry="8" fill="rgba(0,0,0,.22)"/>`;
+  if (gear.pet) s += `<g class="petbob">${gearArt(gear.pet, -6, 0, 72)}</g>`;
+  if (cls === "knight" || cls === "viking") s += `<path d="M68 116 Q100 104 132 116 L150 212 Q100 224 50 212 Z" fill="${cls === "viking" ? "#7a4a26" : dark}" ${skO(3.5)}/>`;
+  if (style === "long" && !fullHelm) s += `<path d="M58 70 Q52 132 70 140 L130 140 Q148 132 142 70 Z" fill="${hc}" ${skO(3.5)}/>`;
+  if (cls === "wizard") s += `<path d="M66 128 L52 216 Q100 228 148 216 L134 128 Z" fill="${col}" ${skO(3.5)}/><path d="${skStar(76, 198, 6, 2.5)}" fill="#ffd84d"/><path d="${skStar(124, 204, 5, 2)}" fill="#ffd84d"/><path d="${skStar(100, 212, 4, 1.7)}" fill="#ffd84d"/>`;
+  else s += `<rect x="80" y="176" width="17" height="34" rx="6" fill="${cls === "ninja" ? "#26223d" : shade(col, .45)}" ${skO(3)}/><rect x="103" y="176" width="17" height="34" rx="6" fill="${cls === "ninja" ? "#26223d" : shade(col, .45)}" ${skO(3)}/>
+    <rect x="72" y="204" width="28" height="16" rx="7" fill="${cls === "ninja" ? "#1d1a33" : "#5a3418"}" ${skO(3)}/><rect x="100" y="204" width="28" height="16" rx="7" fill="${cls === "ninja" ? "#1d1a33" : "#5a3418"}" ${skO(3)}/>`;
+  // Back arm and shield.
+  s += arm("M68 122 Q50 136 44 158");
+  s += gear.shield ? gearArt(gear.shield, 2, 112, 82) : `<circle cx="44" cy="160" r="10" fill="${sk}" ${skO(3)}/>`;
+  // Body by class.
+  if (cls === "knight") s += `<path d="${T}" fill="url(#skSteel)"/><path d="M86 110 L114 110 L116 190 L100 195 L84 190 Z" fill="${col}" ${skO(2.5)}/><path d="${skStar(100, 138, 9, 4)}" fill="url(#skGold)" ${skO(1.5)}/>
+    <rect x="62" y="166" width="76" height="9" rx="3" fill="#5a3418" ${skO(2.5)}/><rect x="93" y="164" width="14" height="13" rx="3" fill="url(#skGold)" ${skO(2)}/>`;
+  else if (cls === "ninja") s += `<path d="${T}" fill="#34304f"/><path d="M84 108 L100 136 L116 108" stroke="#5b5680" stroke-width="4" fill="none"/><rect x="62" y="158" width="76" height="12" rx="3" fill="${col}" ${skO(2.5)}/><path d="M118 166 L130 188 L122 190 Z" fill="${col}" ${skO(2)}/>`;
+  else if (cls === "viking") s += `<path d="${T}" fill="${col}"/><path d="M62 124 Q70 112 80 118 Q90 108 100 116 Q110 108 120 118 Q130 112 138 124 Q132 134 120 128 Q110 138 100 130 Q90 138 80 128 Q68 134 62 124 Z" fill="#8a5a33" ${skO(2.5)}/>
+    <rect x="62" y="164" width="76" height="10" rx="3" fill="#4a260e" ${skO(2.5)}/><circle cx="100" cy="169" r="8" fill="url(#skGold)" ${skO(2)}/>`;
+  else s += `<path d="${T}" fill="${col}"/><path d="M100 108 L100 190" stroke="${dark}" stroke-width="3"/><path d="M64 160 Q100 170 136 160" stroke="#f0a81c" stroke-width="5" fill="none"/><path d="${skStar(84, 136, 6, 2.5)}" fill="#ffd84d"/><path d="${skStar(118, 146, 5, 2)}" fill="#ffd84d"/>`;
+  s += skOut(T);
+  // Head.
+  s += `<rect x="90" y="96" width="20" height="14" fill="${sk}" ${skO(3)}/><circle cx="60" cy="72" r="7" fill="${sk}" ${skO(3)}/><circle cx="140" cy="72" r="7" fill="${sk}" ${skO(3)}/>
+    <circle cx="100" cy="68" r="40" fill="${sk}" ${skO(4)}/><circle cx="78" cy="84" r="6" fill="#ff8a8f" opacity=".35"/><circle cx="124" cy="84" r="6" fill="#ff8a8f" opacity=".35"/>
+    <ellipse cx="88" cy="72" rx="5.5" ry="7" fill="${SK_INK}"/><ellipse cx="116" cy="72" rx="5.5" ry="7" fill="${SK_INK}"/><circle cx="90" cy="69.5" r="2" fill="#fff"/><circle cx="118" cy="69.5" r="2" fill="#fff"/>
+    <path d="M80 58 L95 62 M124 58 L109 62" stroke="${shade(hc, .8)}" stroke-width="4.5" stroke-linecap="round"/><path d="M93 87 Q103 97 113 87 Z" fill="#9e1c27" ${skO(2.5)}/>`;
+  if (cls === "ninja" && !fullHelm) s += `<path d="M61 78 Q100 92 139 78 Q138 100 120 106 Q100 112 80 106 Q62 100 61 78 Z" fill="#34304f" ${skO(3)}/>`;
+  if (!fullHelm) {
+    if (style === "spiky") s += `<path d="M60 64 L64 38 L76 50 L80 28 L93 44 L101 22 L110 44 L121 30 L124 50 L136 40 L140 64 Q128 48 100 46 Q72 48 60 64 Z" fill="${hc}" ${skO(3.5)}/>`;
+    else if (style === "long") s += `<path d="M60 70 Q60 30 100 28 Q140 30 140 70 Q130 50 112 46 Q100 56 80 48 Q66 54 60 70 Z" fill="${hc}" ${skO(3.5)}/>`;
+    else if (style === "curly") s += [[64, 58, 11], [74, 44, 12], [90, 36, 12], [108, 35, 12], [124, 42, 12], [136, 56, 11]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}" ${skO(3)}/>`).join("");
+    else s += `<path d="M60 66 Q60 30 100 30 Q140 30 140 66 Q132 50 116 48 Q100 52 84 48 Q68 50 60 66 Z" fill="${hc}" ${skO(3.5)}/>`;
+  }
+  if (!helm) {
+    if (cls === "ninja") s += `<path d="M60 52 Q100 42 140 52 L140 61 Q100 51 60 61 Z" fill="${col}" ${skO(3)}/><path d="M62 54 Q46 48 38 58 Q48 56 56 62 Z M62 58 Q48 62 44 72 Q54 66 60 64 Z" fill="${col}" ${skO(2.5)}/>`;
+    if (cls === "viking") s += `<path d="M60 60 Q60 24 100 24 Q140 24 140 60 Z" fill="url(#skSteel)" ${skO(3.5)}/><rect x="58" y="54" width="84" height="9" rx="3" fill="url(#skGold)" ${skO(2.5)}/>
+      <path d="M64 46 Q42 40 36 16 Q50 30 66 34 Z M136 46 Q158 40 164 16 Q150 30 134 34 Z" fill="#f4f1e6" ${skO(3)}/>`;
+    if (cls === "wizard") s += `<path d="M64 56 Q90 30 106 -12 Q114 22 136 56 Z" fill="${col}" ${skO(3.5)}/><ellipse cx="100" cy="56" rx="50" ry="9" fill="${dark}" ${skO(3.5)}/><path d="${skStar(102, 28, 7, 3)}" fill="#ffd84d" ${skO(1.5)}/>`;
+  } else s += fullHelm ? gearArt(helm, 30, -8, 140) : gearArt(helm, 68, -18, 64);
+  // Front arm with the weapon (or a fist).
+  s += arm("M132 122 Q152 136 158 156");
+  if (gear.weapon) s += gearArt(gear.weapon, 124, 60, 112);
+  s += `<circle cx="158" cy="158" r="${gear.weapon ? 10 : 12}" fill="${sk}" ${skO(3)}/>`;
+  return `<svg class="herosvg" viewBox="0 -20 240 260" aria-hidden="true">${s}</svg>`;
+}
+
+// ---------- Bosses: one per world, facing left. Later worlds bring back "Mega" versions (recolored, more health). ----------
+const BOSS_SVG = {
+  goblin: `<ellipse cx="100" cy="193" rx="62" ry="7" fill="rgba(0,0,0,.28)"/>
+    <ellipse cx="79" cy="188" rx="16" ry="7" fill="#5a3418" ${skO(3)}/><ellipse cx="121" cy="188" rx="16" ry="7" fill="#5a3418" ${skO(3)}/>
+    <rect x="70" y="168" width="20" height="20" rx="6" fill="#2fa84a" ${skO(3.5)}/><rect x="110" y="168" width="20" height="20" rx="6" fill="#2fa84a" ${skO(3.5)}/>
+    <path d="M146 118 Q170 132 158 156" fill="none" ${skO(22)}/><path d="M146 118 Q170 132 158 156" fill="none" stroke="#46d160" stroke-width="15" stroke-linecap="round"/><circle cx="157" cy="157" r="11" fill="#46d160" ${skO(3)}/>
+    <path d="M50 124 Q48 184 100 186 Q152 184 150 124 Q142 98 100 96 Q58 98 50 124 Z" fill="url(#skGreen)" ${skO(4)}/>
+    <path d="M58 112 Q54 160 70 180 L86 104 Q70 104 58 112 Z M142 112 Q146 160 130 180 L114 104 Q130 104 142 112 Z" fill="url(#skWoodV)" ${skO(3)}/>
+    <rect x="50" y="150" width="100" height="12" rx="4" fill="#4a260e" ${skO(3)}/><rect x="90" y="147" width="20" height="18" rx="4" fill="url(#skGold)" ${skO(2.5)}/>
+    <g transform="rotate(-28 40 140)"><rect x="34" y="62" width="12" height="84" rx="6" fill="url(#skWood)" ${skO(3.5)}/>
+      ${[[22, 34], [58, 34], [20, 56], [60, 56], [40, 15]].map(([x, y]) => `<path d="M${x} ${y - 6} L${x + 6} ${y} L${x} ${y + 6} L${x - 6} ${y} Z" fill="url(#skSteel)" ${skO(2)}/>`).join("")}
+      <path d="M40 18 Q60 22 58 50 Q56 72 40 74 Q24 72 22 50 Q20 22 40 18 Z" fill="url(#skWoodV)" ${skO(3.5)}/><path d="M32 30 Q30 46 34 60" stroke="#f3c08e" stroke-width="2" fill="none"/></g>
+    <path d="M56 118 Q36 128 38 146" fill="none" ${skO(22)}/><path d="M56 118 Q36 128 38 146" fill="none" stroke="#46d160" stroke-width="15" stroke-linecap="round"/><circle cx="40" cy="146" r="11" fill="#46d160" ${skO(3)}/>
+    <path d="M50 60 L4 40 L46 82 Z M150 60 L196 40 L154 82 Z" fill="url(#skGreen)" ${skO(3.5)}/><path d="M44 62 L18 50 L42 72 M156 62 L182 50 L158 72" stroke="#157a34" stroke-width="2.5" fill="none"/>
+    <path d="M44 68 Q44 26 100 24 Q156 26 156 68 Q156 106 100 108 Q44 106 44 68 Z" fill="url(#skGreen)" ${skO(4)}/>
+    <path d="M58 46 Q66 36 80 32" stroke="#fff" stroke-width="4" fill="none" opacity=".45" stroke-linecap="round"/>
+    <path d="M64 60 Q77 51 90 60 Q77 69 64 60 Z M110 60 Q123 51 136 60 Q123 69 110 60 Z" fill="#ffd84d" ${skO(2.5)}/><circle cx="73" cy="60" r="3.8" fill="#c81e0a"/><circle cx="119" cy="60" r="3.8" fill="#c81e0a"/>
+    <path d="M60 50 L92 58 M140 50 L108 58" stroke="${SK_INK}" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="96" cy="76" rx="10" ry="8" fill="#2fa84a" ${skO(2.5)}/><circle cx="92" cy="79" r="1.8" fill="${SK_INK}"/><circle cx="100" cy="79" r="1.8" fill="${SK_INK}"/>
+    <path d="M70 88 Q100 98 130 88 L128 95 Q100 108 72 95 Z" fill="#4a0f18" ${skO(2.5)}/><path d="M76 95 L80 82 L86 96 Z M114 96 L120 82 L124 95 Z" fill="#fff6dc" ${skO(2)}/>
+    <circle cx="124" cy="80" r="2.6" fill="#2fa84a"/><circle cx="66" cy="84" r="2" fill="#2fa84a"/>
+    <path d="M62 36 L66 6 L82 22 L100 0 L118 22 L134 6 L138 36 Z" fill="url(#skGold)" ${skO(3.5)}/><circle cx="100" cy="24" r="4.5" fill="url(#skRed)" ${skO(2)}/><circle cx="76" cy="29" r="3.4" fill="url(#skBlue)" ${skO(1.5)}/><circle cx="124" cy="29" r="3.4" fill="url(#skBlue)" ${skO(1.5)}/>`,
+  golem: `<ellipse cx="100" cy="194" rx="70" ry="7" fill="rgba(0,0,0,.28)"/>
+    <path d="M62 156 L94 156 L92 192 L56 192 Z M106 156 L138 156 L144 192 L108 192 Z" fill="url(#skStone)" ${skO(3.5)}/>
+    <path d="M38 72 L74 54 L128 56 L164 74 L168 126 L148 166 L54 166 L34 126 Z" fill="url(#skStone)" ${skO(4)}/>
+    <path d="M60 80 L72 96 L66 112 M140 90 L128 104 L134 124 M86 148 L96 138 L108 150" stroke="#3e4552" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M74 56 Q86 48 98 56 Q92 64 80 62 Z M128 58 Q142 56 152 68 Q140 72 132 66 Z M40 118 Q48 112 54 120 Q46 126 40 124 Z" fill="url(#skGreen)" ${skO(2)}/>
+    <circle cx="100" cy="108" r="24" fill="#7cf5ff" opacity=".22"/><path d="M100 90 L115 115 L85 115 Z M100 100 L100 109" stroke="#7cf5ff" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M100 92 L113 114 L87 114 Z" stroke="#eaffff" stroke-width="1.4" fill="none"/>
+    <path d="M42 80 L16 98 L12 140 L34 146 L48 116 Z M158 80 L184 98 L188 140 L166 146 L152 116 Z" fill="url(#skStone)" ${skO(3.5)}/>
+    <path d="M2 136 L40 132 L46 168 L6 172 Z M198 136 L160 132 L154 168 L194 172 Z" fill="url(#skStone)" ${skO(3.5)}/>
+    <path d="M14 140 L15 168 M27 137 L29 167 M186 140 L185 168 M173 137 L171 167" stroke="#3e4552" stroke-width="2"/>
+    <path d="M74 20 L126 18 L138 54 L62 56 Z" fill="url(#skStone)" ${skO(4)}/><path d="M68 34 L132 31" stroke="${SK_INK}" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="86" cy="41.5" rx="12" ry="7" fill="#7cf5ff" opacity=".35"/><ellipse cx="114" cy="41.5" rx="12" ry="7" fill="#7cf5ff" opacity=".35"/>
+    <rect x="78" y="38" width="16" height="7" rx="3" fill="#7cf5ff"/><rect x="106" y="38" width="16" height="7" rx="3" fill="#7cf5ff"/>
+    <path d="M84 50 L92 47 L100 50 L108 47 L116 50" stroke="${SK_INK}" stroke-width="2.5" fill="none"/>`,
+  samurai: `<ellipse cx="100" cy="194" rx="62" ry="7" fill="rgba(0,0,0,.28)"/>
+    <rect x="70" y="176" width="22" height="16" rx="5" fill="#1d1a33" ${skO(3)}/><rect x="108" y="176" width="22" height="16" rx="5" fill="#1d1a33" ${skO(3)}/>
+    <path d="M62 138 L138 138 L148 180 L52 180 Z" fill="url(#skDark)" ${skO(3.5)}/>${[150, 162, 172].map(y => `<path d="M${58 - (y - 150) * .2} ${y} L${142 + (y - 150) * .2} ${y}" stroke="#ea4850" stroke-width="2.5"/>`).join("")}
+    <path d="M100 138 L100 180" stroke="#1d1a33" stroke-width="2.5"/>
+    <path d="M142 96 Q166 110 160 140" fill="none" ${skO(18)}/><path d="M142 96 Q166 110 160 140" fill="none" stroke="#2a2545" stroke-width="12" stroke-linecap="round"/><circle cx="160" cy="142" r="9" fill="#1d1a33" ${skO(3)}/>
+    <path d="M58 90 Q100 78 142 90 L136 142 L64 142 Z" fill="url(#skDark)" ${skO(4)}/>
+    ${[102, 114, 126].map(y => `<path d="M66 ${y} Q100 ${y - 6} 134 ${y}" stroke="#ea4850" stroke-width="2.5" fill="none"/>`).join("")}<circle cx="100" cy="112" r="8" fill="url(#skGold)" ${skO(2)}/>
+    <g transform="rotate(-24 50 128)"><path d="M46 124 L44 16 L50 6 L56 16 L54 124 Z" fill="url(#skSteelV)" ${skO(3)}/><path d="M49 22 L49 118" stroke="#fff" stroke-width="1.6"/>
+      <ellipse cx="50" cy="128" rx="12" ry="4" fill="url(#skGold)" ${skO(2.5)}/><rect x="46" y="131" width="8" height="26" rx="3" fill="#26204a" ${skO(2.5)}/></g>
+    <path d="M58 98 Q40 112 46 132" fill="none" ${skO(18)}/><path d="M58 98 Q40 112 46 132" fill="none" stroke="#2a2545" stroke-width="12" stroke-linecap="round"/><circle cx="47" cy="134" r="9" fill="#1d1a33" ${skO(3)}/>
+    <path d="M32 88 L64 84 L68 122 L36 128 Z M168 88 L136 84 L132 122 L164 128 Z" fill="url(#skDark)" ${skO(3.5)}/>
+    <path d="M35 100 L65 96 M37 112 L66 108 M165 100 L135 96 M163 112 L134 108" stroke="#ea4850" stroke-width="2.4"/>
+    <path d="M64 62 Q64 20 100 20 Q136 20 136 62 Z" fill="url(#skDark)" ${skO(4)}/><path d="M76 30 Q100 22 124 30" stroke="#625d8a" stroke-width="2.5" fill="none"/>
+    <path d="M92 26 Q72 8 62 -6 Q82 0 98 22 Z M108 26 Q128 8 138 -6 Q118 0 102 22 Z" fill="url(#skGold)" ${skO(3)}/><circle cx="100" cy="32" r="7" fill="url(#skGold)" ${skO(2.5)}/><circle cx="100" cy="32" r="3" fill="#ea4850"/>
+    <path d="M48 62 Q100 50 152 62 L160 76 Q100 64 40 76 Z" fill="url(#skDark)" ${skO(3.5)}/>
+    <path d="M70 66 L130 66 L126 98 Q100 112 74 98 Z" fill="#1a1530" ${skO(3)}/>
+    <ellipse cx="86" cy="78" rx="11" ry="6" fill="#ff3b3b" opacity=".35"/><ellipse cx="114" cy="78" rx="11" ry="6" fill="#ff3b3b" opacity=".35"/>
+    <path d="M77 74 L95 79 L80 83 Z M123 74 L105 79 L120 83 Z" fill="#ff4d4d"/>
+    <path d="M84 94 L92 90 L100 94 L108 90 L116 94" stroke="#ea4850" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`,
+  dragon: `<ellipse cx="100" cy="194" rx="66" ry="7" fill="rgba(0,0,0,.28)"/>
+    ${[0, 1].map(m => `<g${m ? ' transform="matrix(-1 0 0 1 200 0)"' : ""}><path d="M72 98 Q34 36 2 46 Q16 64 8 88 Q24 84 26 106 Q42 98 50 122 Z" fill="url(#skIce)" ${skO(3.5)}/>
+      <path d="M70 100 L14 54 M60 108 L14 86 M56 116 L28 104" stroke="#6fb6e8" stroke-width="2" fill="none"/></g>`).join("")}
+    <path d="M130 172 Q178 178 182 150 Q184 136 170 132" fill="none" ${skO(13)}/><path d="M130 172 Q178 178 182 150 Q184 136 170 132" fill="none" stroke="#5cb8f0" stroke-width="8" stroke-linecap="round"/>
+    <path d="M166 126 L176 130 L168 138 Z" fill="#f4fbff" ${skO(2)}/>
+    <path d="M64 112 Q56 188 100 190 Q144 188 136 112 Q122 94 100 94 Q78 94 64 112 Z" fill="url(#skBlue)" ${skO(4)}/>
+    <path d="M84 110 Q78 170 100 184 Q122 170 116 110 Z" fill="#dff6ff" ${skO(2.5)}/>${[126, 142, 158, 172].map(y => `<path d="M${86 + (y - 126) * .1} ${y} L${114 - (y - 126) * .1} ${y}" stroke="#9fd8f5" stroke-width="2"/>`).join("")}
+    <ellipse cx="78" cy="188" rx="16" ry="7" fill="url(#skBlue)" ${skO(3)}/><ellipse cx="122" cy="188" rx="16" ry="7" fill="url(#skBlue)" ${skO(3)}/>
+    <path d="M64 186 L66 193 L70 186 M74 187 L76 194 L80 187 M120 187 L122 194 L126 187 M130 186 L132 193 L136 186" fill="#fff" stroke="${SK_INK}" stroke-width="1.4"/>
+    <path d="M70 124 Q52 136 60 152" fill="none" ${skO(14)}/><path d="M70 124 Q52 136 60 152" fill="none" stroke="#4cb8f7" stroke-width="8" stroke-linecap="round"/>
+    <path d="M68 36 Q50 10 36 2 Q52 20 58 46 Z M132 36 Q150 10 164 2 Q148 20 142 46 Z" fill="#f4fbff" ${skO(3)}/>
+    <path d="M60 58 Q60 22 100 20 Q140 22 140 58 Q140 82 122 94 L78 94 Q60 82 60 58 Z" fill="url(#skBlue)" ${skO(4)}/>
+    <path d="M84 24 L88 12 L92 22 M96 21 L100 8 L104 21 M108 22 L112 12 L116 24" fill="#f4fbff" ${skO(2)}/>
+    <path d="M70 34 Q76 26 86 24" stroke="#fff" stroke-width="3.5" fill="none" opacity=".6" stroke-linecap="round"/>
+    <path d="M74 70 Q100 82 126 70 Q128 92 112 100 Q100 104 88 100 Q72 92 74 70 Z" fill="#9fdcff" ${skO(3)}/>
+    <ellipse cx="92" cy="82" rx="2.4" ry="1.6" fill="${SK_INK}"/><ellipse cx="108" cy="82" rx="2.4" ry="1.6" fill="${SK_INK}"/>
+    <path d="M84 94 Q100 100 116 94" stroke="${SK_INK}" stroke-width="2.5" fill="none"/><path d="M86 94.5 L89 102 L92 96 Z M108 96 L111 102 L114 94.5 Z" fill="#fff" ${skO(1.5)}/>
+    <ellipse cx="81" cy="52" rx="13" ry="8" fill="#c8fbff" opacity=".45"/><ellipse cx="119" cy="52" rx="13" ry="8" fill="#c8fbff" opacity=".45"/>
+    <path d="M70 52 Q80 44 92 52 Q80 60 70 52 Z M108 52 Q120 44 130 52 Q120 60 108 52 Z" fill="#e8fdff" ${skO(2.5)}/><ellipse cx="79" cy="52" rx="1.8" ry="4.5" fill="#1b55a8"/><ellipse cx="117" cy="52" rx="1.8" ry="4.5" fill="#1b55a8"/>
+    <path d="M66 42 L92 47 M134 42 L108 47" stroke="${SK_INK}" stroke-width="4.5" stroke-linecap="round"/>
+    ${[[60, 104, 6], [46, 110, 8], [30, 114, 6]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#eafaff" opacity=".85" ${skO(1.5)}/>`).join("")}${skSpark(18, 104, 6, "#eafaff")}`,
+  wizard: `<ellipse cx="100" cy="195" rx="50" ry="6" fill="rgba(0,0,0,.2)"/>
+    <rect x="30" y="34" width="8" height="158" rx="4" fill="url(#skWood)" ${skO(3)}/>
+    <circle cx="34" cy="26" r="22" fill="#b8ff8a" opacity=".3"/><circle cx="34" cy="26" r="12" fill="url(#skOrb)" ${skO(3)}/><path d="M24 40 Q18 24 30 12 M44 40 Q50 24 38 12" stroke="${SK_INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M100 58 Q58 68 52 120 L38 184 L56 176 L68 188 L84 178 L100 190 L116 178 L132 188 L144 176 L162 184 L148 120 Q142 68 100 58 Z" fill="url(#skRobe)" ${skO(4)}/>
+    <path d="M100 98 L100 186" stroke="#f0a81c" stroke-width="5"/><path d="M62 132 Q100 142 138 132" stroke="#f0a81c" stroke-width="5" fill="none"/>
+    <circle cx="74" cy="160" r="5" fill="none" stroke="#b8ff8a" stroke-width="2"/><path d="M124 152 L132 160 L124 168 L116 160 Z" fill="none" stroke="#b8ff8a" stroke-width="2"/>
+    <path d="M62 96 Q42 100 36 110" fill="none" ${skO(18)}/><path d="M62 96 Q42 100 36 110" fill="none" stroke="#4b2590" stroke-width="12" stroke-linecap="round"/><circle cx="34" cy="110" r="9" fill="#cfc3e8" ${skO(3)}/>
+    <path d="M138 96 Q162 102 166 118" fill="none" ${skO(18)}/><path d="M138 96 Q162 102 166 118" fill="none" stroke="#4b2590" stroke-width="12" stroke-linecap="round"/><circle cx="167" cy="121" r="9" fill="#cfc3e8" ${skO(3)}/>
+    <circle cx="172" cy="100" r="17" fill="#c07bff" opacity=".35"/><circle cx="172" cy="100" r="9" fill="url(#skOrb)" ${skO(2)}/>${skSpark(186, 86, 5, "#e6ffb0")}
+    <path d="M58 72 Q56 12 100 6 Q144 12 142 72 Q128 96 100 98 Q72 96 58 72 Z" fill="url(#skRobe)" ${skO(4)}/>
+    <ellipse cx="100" cy="64" rx="26" ry="27" fill="#0d0818" ${skO(3)}/>
+    <path d="M82 80 Q100 96 118 80 Q116 112 100 126 Q84 112 82 80 Z" fill="#dcd6ea" ${skO(3)}/><path d="M92 92 Q96 106 100 116 M108 92 Q104 106 100 116" stroke="#a9a1c2" stroke-width="1.8" fill="none"/>
+    <ellipse cx="90" cy="62" rx="10" ry="6" fill="#d4ff6a" opacity=".35"/><ellipse cx="110" cy="62" rx="10" ry="6" fill="#d4ff6a" opacity=".35"/>
+    <ellipse cx="90" cy="62" rx="6" ry="3.5" fill="#e6ff8a"/><ellipse cx="110" cy="62" rx="6" ry="3.5" fill="#e6ff8a"/>${skSpark(58, 30, 5, "#e6ffb0")}`,
+};
+function bossOf(idx) {
+  const [key, name] = BOSSES[idx % BOSSES.length], tier = Math.floor(idx / BOSSES.length);
+  return { key, name: (tier ? "Mega " : "") + name, tier, intro: (tier ? "mboss:" : "boss:") + key, hp: PRO ? Math.min(32, 14 + 3 * idx) : 6 + Math.min(4, idx) };
+}
+const bossSVG = b => { skDefs(); return `<svg viewBox="0 -10 200 210" aria-hidden="true">${BOSS_SVG[b.key]}</svg>`; };
+
+// ---------- Hero screen: design the hero (Look) and choose what to wear into battle (Gear) ----------
+let heroTab = "look", heroThen = null;
+function openHero(then) {
+  heroThen = then || null; heroTab = then && heroOf() ? "gear" : "look";
+  $("#heroScr").hidden = false; renderHero(); sfx.tap();
+  say(then ? (heroOf() ? "Pick your gear for the battle!" : "Make your hero first!") : "My hero");
+}
+function renderHero() {
+  const h = { ...HERO_DEFAULT, ...(heroOf() || {}) }, eq = equipped(), st = heroStats(eq), body = $("#heroBody");
+  const stats = `<span>⚔️ Hit ${st.dmg}${eq.weapon ? "" : " (fists)"}</span><span>❤️ ${st.hearts} hearts</span>${st.block ? `<span>🛡️ Blocks ${st.block}</span>` : ""}${st.pet ? `<span>🐾 Buddy +${st.pet}</span>` : ""}${st.heal ? `<span>🧪 Heals ${st.heal}</span>` : ""}`;
+  const opt = (k, i, on, inner, label) => `<button class="hopt${on ? " on" : ""}" data-k="${k}" data-i="${i}">${inner}${label ? `<small>${label}</small>` : ""}</button>`;
+  const sw = (k, list) => `<div class="hopts">${list.map((c, i) => `<button class="hswatch${h[k] === i ? " on" : ""}" data-k="${k}" data-i="${i}" style="background:${c}" aria-label="Color ${i + 1}"></button>`).join("")}</div>`;
+  const look = `<div class="hrow"><b>Hero</b><div class="hopts">${HERO_CLASSES.map(([, n, em], i) => opt("cls", i, h.cls === i, `<span class="art">${em}</span>`, n)).join("")}</div></div>
+    <div class="hrow"><b>Hair</b><div class="hopts">${HERO_HAIRS.map(([, n], i) => opt("style", i, h.style === i, "", n)).join("")}</div></div>
+    <div class="hrow"><b>Skin</b>${sw("skin", HERO_SKIN)}</div><div class="hrow"><b>Hair color</b>${sw("hairC", HERO_HAIR)}</div><div class="hrow"><b>Outfit color</b>${sw("color", HERO_COLOR)}</div>`;
+  const own = new Set(gearOwned().map(g => g.id)), cat = gearCatalog();
+  const statOf = g => g.dmg ? `⚔️${g.dmg}` : g.block ? `🛡️${g.block}` : g.hearts ? `❤️+${g.hearts}` : g.pet ? `🐾+${g.pet}` : g.heal ? `🧪+${g.heal}` : "";
+  const SLOTS = [["weapon", "⚔️ Weapon", "👊", "Fists"], ["shield", "🛡️ Shield"], ["helmet", "⛑️ Helmet"], ["pet", "🐾 Buddy"], ["potion", "🧪 Potion"]];
+  const gearPane = SLOTS.map(([sl, title, noneEm = "✖️", noneName = "None"]) => {
+    const cur = eq[sl] ? eq[sl].id : "";
+    return `<div class="hrow"><b>${title}</b><div class="hopts">${opt("g:" + sl, "", !cur, `<span class="art">${noneEm}</span>`, noneName)}${cat.filter(g => g.slot === sl).map(g => {
+      const mine = own.has(g.id);
+      return `<button class="hopt gear${g.id === cur ? " on" : ""}${mine ? "" : " lock"}${g.legend ? " legend" : ""}" data-k="g:${sl}" data-i="${g.id}"><span class="art">${stkArt(g.art)}</span><small>${mine ? esc(gearName(g)) : g.legend ? "🔒 Boss prize" : "🔒"}</small>${mine ? `<em>${statOf(g)}</em>` : ""}</button>`;
+    }).join("")}</div></div>`;
+  }).join("");
+  body.innerHTML = `<div class="hpreview">${heroSVG(h, eq)}<div class="hstats">${stats}</div></div>
+    <div class="htabs"><button data-t="look" class="${heroTab === "look" ? "on" : ""}">🎨 Look</button><button data-t="gear" class="${heroTab === "gear" ? "on" : ""}">⚔️ Gear</button></div>
+    <div class="hpane">${heroTab === "look" ? look : gearPane}</div>${heroThen ? `<button class="hfight">⚔️ Fight!</button>` : ""}`;
+  body.querySelectorAll(".htabs button").forEach(b => b.addEventListener("click", () => { heroTab = b.dataset.t; sfx.tap(); renderHero(); }));
+  body.querySelectorAll(".hpane [data-k]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.k, i = b.dataset.i;
+    if (k.startsWith("g:")) {
+      const sl = k.slice(2);
+      if (b.classList.contains("lock")) { sfx.boop(); replay(b, "wiggle"); say(i.startsWith("loot:") ? "Beat a boss to win this!" : "Win more stickers to unlock this!"); return; }
+      const sel = store.get("gear", {}) || {}; sel[sl] = i; store.set("gear", sel);
+      const it = cat.find(x => x.id === i); sfx.tap(); say(it ? gearName(it) : sl === "weapon" ? "Fists" : "None");
+    } else {
+      store.set("hero", { ...h, [k]: Number(i) }); sfx.tap();
+      if (k === "cls") say(HERO_CLASSES[i][1]); if (k === "style") say(HERO_HAIRS[i][1]);
+    }
+    const sc = body.scrollTop; renderHero(); body.scrollTop = sc;
+  }));
+  const f = $(".hfight", body);
+  if (f) f.addEventListener("click", () => { if (!heroOf()) store.set("hero", h); const t = heroThen; heroThen = null; $("#heroScr").hidden = true; renderMap(); t(); });
+}
+$("#heroBtn").addEventListener("click", () => openHero());
+$("#heroClose").addEventListener("click", () => { $("#heroScr").hidden = true; heroThen = null; renderMap(); });
+
+// ---------- Boss battle: right answers are attacks; the boss hits back.
+// Big kids: a wrong answer or a slow one (the boss's charge bar fills) costs a heart, so the boss can win; a shield stops hits;
+//   every third right in a row is a combo (double hit, plus the buddy's bonus). Win = boss out of health before the hero is.
+// Little kid: questions read aloud, a miss is blocked by his shield bubble and he tries the same question again (no losing).
+// First tries are logged as source "x" like the old boss challenge. ----------
+function openBattle(unit, onDone) {
+  const boss = bossOf(unit.idx), eq = equipped(), st = heroStats(eq);
+  const TRACK_FN = PRO ? { numbers: numberRoundPro, math: mathRoundPro, story: wordProblemRound, reading: readingRound, vocab: vocabRound, science: scienceRound } : Object.fromEntries(GATE_TRACKS);
+  const TIME = PRO ? (PROFILE === "keira" ? 50 : 30) : 0;
+  let hp = boss.hp, hearts = st.hearts, block = st.block, potion = st.heal, streak = 0, got = 0, n = 0, wrongHere = 0;
+  let round = null, track = "", busy = true, over = false, tLeft = 0, tMax = 0, unlockAt = 0;
+  stopSpeech();
+  const ov = document.createElement("div"); ov.className = "battle";
+  ov.innerHTML = `<div class="bbar"><button class="tool big bquit" aria-label="Leave the battle">🏃</button>
+      <div class="bside bme"><span class="bhearts"></span><button class="bpot" hidden aria-label="Drink the potion">🧪</button></div>
+      <div class="bside bfoe"><b>${boss.name}</b><span class="bhp"><i></i><em></em></span></div>
+      <button class="tool big bear" aria-label="Say it again">🔊</button></div>
+    <div class="barena"><div class="bhero">${heroSVG(heroOf(), eq)}</div><div class="bboss enter${boss.tier ? " mega" : ""}">${bossSVG(boss)}</div>
+      ${TIME ? `<div class="btimer" aria-hidden="true"><span>⚡</span><i></i></div>` : ""}<div class="bfx"></div></div>
+    <div class="gbody"><div class="prompt"></div><div class="choices"></div></div>`;
+  document.body.appendChild(ov);
+  const q = s => ov.querySelector(s), heroEl = q(".bhero"), bossEl = q(".bboss"), fx = q(".bfx"), promptEl = q(".prompt"), wrap = q(".choices"), body = q(".gbody");
+  const anim = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+  const pop = (text, x, y, color, big) => { const s = document.createElement("span"); s.className = "bnum" + (big ? " big" : ""); s.textContent = text; s.style.left = x + "%"; s.style.top = y + "%"; s.style.color = color || "#ffd84d"; fx.appendChild(s); setTimeout(() => s.remove(), 1200); };
+  const drawHearts = () => {
+    q(".bhearts").textContent = !PRO ? "🛡️" : "❤️".repeat(Math.max(0, hearts)) + "🖤".repeat(Math.max(0, st.hearts - hearts)) + (block ? " 🛡️" + (block > 1 ? "×" + block : "") : "");
+    q(".bpot").hidden = !(PRO && potion && hearts < st.hearts && !over);
+  };
+  const drawHP = () => { q(".bhp i").style.width = Math.max(0, hp / boss.hp * 100) + "%"; q(".bhp em").textContent = `${Math.max(0, hp)} / ${boss.hp}`; };
+  const ask = () => { if (round && !busy) say(...round.ask); };
+  q(".bear").addEventListener("click", ask);
+  function layout() {
+    ov.classList.toggle("land", ov.clientWidth > ov.clientHeight * 1.15);
+    const k = wrap.children.length, land = body.clientWidth > body.clientHeight * 1.1;
+    body.classList.toggle("land", land);
+    wrap.style.gridTemplateColumns = `repeat(${k === 2 ? 2 : land ? (k === 4 ? 2 : k) : (k === 3 ? 1 : 2)}, 1fr)`;
+    if (round && round.relayout) round.relayout(promptEl);
+  }
+  window.addEventListener("resize", layout);
+  function close(res) { if (!ov.isConnected) return; window.removeEventListener("resize", layout); ov.remove(); stopSpeech(); onDone(res); if (syncReady()) setTimeout(() => syncNow(true), 1500); }
+  q(".bquit").addEventListener("click", () => { if (!over) close({ ran: true, got, n }); });
+  q(".bpot").addEventListener("click", () => {
+    if (!potion || over) return;
+    hearts = Math.min(st.hearts, hearts + potion); potion = 0; drawHearts(); sfx.yay(); pop("+❤️", 24, 30, "#ff8a8f", true); say("You drank the potion!");
+  });
+  function slash() { const s = document.createElement("div"); s.className = "bslash"; s.innerHTML = `<svg viewBox="0 0 100 100"><path d="M10 82 Q44 6 92 20"/></svg>`; fx.appendChild(s); setTimeout(() => s.remove(), 500); }
+  function heroHits(dmg, combo) {
+    anim(heroEl, "lunge-r"); tone(260, { d: .12, v: .08, type: "sawtooth", to: 900 });
+    later(() => {
+      slash(); anim(bossEl, "hurt"); tone(140, { d: .18, v: .18, type: "square", to: 60 });
+      hp -= dmg; drawHP(); pop("-" + dmg, 68, 28, combo ? "#ff7ad9" : "#ffd84d", combo);
+      if (combo) pop("Combo!", 40, 8, "#7cf5ff", true);
+    }, 230);
+  }
+  function petHits(dmg) {
+    const p = document.createElement("div"); p.className = "bpet"; p.innerHTML = stkArt(eq.pet.art); fx.appendChild(p);
+    say("Your buddy attacks!"); tone(500, { d: .2, v: .08, type: "triangle", to: 1200 });
+    later(() => { anim(bossEl, "hurt"); hp -= dmg; drawHP(); pop("-" + dmg, 72, 40, "#9dff8a", true); }, 550);
+    setTimeout(() => p.remove(), 1100);
+  }
+  function bossHits() {
+    anim(bossEl, "lunge-l"); tone(180, { d: .15, v: .1, type: "sawtooth", to: 90 });
+    later(() => {
+      if (!PRO || block > 0) {
+        if (PRO) block--;
+        const b = document.createElement("div"); b.className = "bbubble"; fx.appendChild(b); setTimeout(() => b.remove(), 700);
+        pop("Blocked!", 26, 18, "#7cf5ff", true); tone(900, { d: .1, v: .1, type: "triangle", to: 1400 });
+      } else {
+        hearts--; anim(heroEl, "hurt"); anim(ov, "bflash"); pop("-❤️", 24, 26, "#ff5f6a", true); tone(120, { d: .25, v: .2, type: "square", to: 50 });
+      }
+      drawHearts();
+    }, 230);
+  }
+  function next() {
+    if (over) return;
+    track = unit.boss[n % unit.boss.length];
+    const make = TRACK_FN[track], lvl = Math.max(floorOf(track), unit.lv, PRO ? skillOf(track) : 0);
+    busy = false; wrongHere = 0; tMax = 0;
+    round = pickRound(make, lvl, track, round && round._c);
+    if ((unit.topics || []).length) for (let tries = 0; tries < 40 && !topicIn(round._c, unit.topics); tries++) round = pickRound(make, lvl, track, round._c);
+    showPrompt(promptEl, round); ov.classList.toggle("reading", round.kind === "long");
+    const ear = $(".ear", promptEl); if (ear) ear.addEventListener("click", ask);
+    wrap.innerHTML = "";
+    const cols = shuffle(COLORS);
+    round.choices.forEach((ch, i) => {
+      const b = document.createElement("button"), text = String(ch);
+      b._val = ch; b.className = "choice wait pop-in" + (round.kind ? " " + round.kind : ""); b.style.animationDelay = i * 80 + "ms";
+      b.style.setProperty("--c", cols[i % cols.length].c); b.style.setProperty("--len", Math.max(1, [...text].length));
+      b.innerHTML = `<span>${text}</span>`; b.setAttribute("aria-label", round.label ? round.label(ch) : text);
+      b.addEventListener("pointerdown", e => { e.preventDefault(); answer(ch, b); });
+      wrap.appendChild(b);
+    });
+    layout();
+    let lock;
+    if (PRO) lock = Math.min(3000, Math.max(1200, askText(round.ask).length * 40));
+    else { say(...round.ask); lock = Math.min(2600, Math.max(700, partTimes(round.ask).slice(-1)[0] * 800)); }
+    const r0 = round;
+    later(() => { if (round !== r0) return; wrap.querySelectorAll(".choice").forEach(x => x.classList.remove("wait")); unlockAt = performance.now(); if (TIME) { tMax = TIME * (round.kind === "long" ? 1.8 : 1); tLeft = tMax; } }, lock);
+  }
+  function explain(ch, guessed) {
+    const right = [...wrap.children].find(x => x._val === round.answer); if (right) right.classList.add("yes");
+    wrap.querySelectorAll(".choice").forEach(x => x !== right && !x.classList.contains("no") && x.classList.add("fade"));
+    if (round.onRight) round.onRight(promptEl);
+    const why = round.right.length === 1 && !round.full ? ["The answer is", ...round.right] : round.right;
+    const lead = ch == null ? ["Too slow! The boss attacks!", P(.3)] : guessed ? ["Slow down and read carefully.", P(.3)] : [];
+    const bar = document.createElement("div"); bar.className = "gexplain";
+    bar.innerHTML = `<p>${ch == null ? "<b>Too slow!</b> " : guessed ? "<b>Slow down and read carefully.</b> " : ""}${askText(why)}</p><button class="gotit" disabled>Got it ▶</button>`;
+    ov.appendChild(bar); say(...lead, ...why);
+    const go = $(".gotit", bar);
+    later(() => { go.disabled = false; replay(go, "hop"); }, 1500);
+    go.addEventListener("click", () => { bar.remove(); if (hearts <= 0) lose(); else next(); });
+  }
+  function answer(ch, b) {
+    if (busy || over || b.classList.contains("wait")) return;
+    if (ch !== round.answer) {
+      streak = 0;
+      if (!PRO) {
+        if (!wrongHere) { n++; logAnswer("x", track, round, false, ch); }
+        wrongHere++; b.classList.remove("pop-in"); b.classList.add("no"); replay(b, "wiggle"); sfx.boop(); bossHits();
+        say(...(round.wrong ? round.wrong(ch) : ["That's", ch]), P(.3), "Try again!");
+        if (wrongHere >= 2) { const r = [...wrap.children].find(x => x._val === round.answer); if (r) r.classList.add("hint"); }
+        return;
+      }
+      busy = true; tMax = 0; n++; logAnswer("x", track, round, false, ch);
+      b.classList.remove("pop-in"); b.classList.add("no"); replay(b, "wiggle"); sfx.boop(); bossHits();
+      return explain(ch, performance.now() - unlockAt < 1500);
+    }
+    busy = true; tMax = 0;
+    if (!wrongHere) { got++; n++; logAnswer("x", track, round, true, null); }
+    streak++;
+    b.classList.remove("pop-in"); b.classList.add("yes"); wrap.querySelectorAll(".choice").forEach(x => x !== b && x.classList.add("fade"));
+    const combo = streak % 3 === 0, dmg = st.dmg * (combo ? 2 : 1);
+    heroHits(dmg, combo); say(combo ? "Combo!" : praise());
+    let wait = 1100;
+    if (combo && st.pet) { later(() => { if (hp > 0) petHits(st.pet); }, 900); wait = 2100; }
+    later(() => { if (hp <= 0) win(); else next(); }, wait);
+  }
+  function timeout() {
+    busy = true; tMax = 0; n++; streak = 0; logAnswer("x", track, round, false, "(time ran out)");
+    bossHits(); explain(null, false);
+  }
+  function win() {
+    over = true; drawHearts(); anim(bossEl, "ko"); celebrate(); sfx.yay(); say("You beat the boss!");
+    pop("Victory!", 34, 30, "#ffd84d", true);
+    later(() => close({ won: true, got, n }), 2600);
+  }
+  function lose() {
+    over = true; drawHearts(); anim(heroEl, "ko"); sfx.boop(); say("The boss won this time. Train and try again!");
+    body.innerHTML = `<div class="bend"><b>${boss.name} won this time</b><p>You got ${got} right. Answer brain-break questions to level up, then come back stronger!</p><button class="qdone">OK ▶</button></div>`;
+    $(".qdone", body).addEventListener("click", () => close({ won: false, got, n }));
+  }
+  let last = performance.now();
+  (function tick(now) {
+    if (!ov.isConnected) return;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    if (TIME && !busy && !over && tMax > 0) {
+      tLeft -= dt; q(".btimer i").style.width = Math.min(100, 100 - Math.max(0, tLeft) / tMax * 100) + "%";
+      q(".btimer").classList.toggle("hot", tLeft < tMax * .25);
+      if (tLeft <= 0) timeout();
+    } else if (TIME && !tMax) q(".btimer i").style.width = "0%";
+    requestAnimationFrame(tick);
+  })(last);
+  drawHearts(); drawHP(); layout();
+  say("Boss battle!", P(.3), boss.intro);
+  later(next, 2400);
+  if (window.__debug) window.__debug.battle = { info: () => ({ hp, hearts, block, potion, got, n, streak, over, busy, answer: round && round.answer, tLeft }), answer: right => { const b = [...wrap.children].find(x => right ? x._val === round.answer : x._val !== round.answer); if (b) { b.classList.remove("wait"); answer(b._val, b); } } };
+}
+
 // ---------- Adventure map ----------
 const AVATARS = [["🐘💥👻", 0], ["🦑💥🐋", 0], ["🐼", 0], ["🦄", 60], ["🐶", 40], ["🐱", 40], ["🐰", 60], ["🦊", 80], ["🐼", 100], ["🐸", 120], ["🐵", 150], ["🛡️", 150], ["🗡️", 200], ["🦁", 200], ["🐯", 200],
   ["⚔️", 250], ["🐧", 250], ["🐙", 300], ["🦖", 350], ["🏹💥🐺", 350], ["🐲", 400], ["🤖", 450], ["🧙💥👹", 450], ["👽", 500], ["🤺💥🐉", 550], ["🦸", 600], ["🧙", 700], ["🐉", 900], ["👑", 1200]];
@@ -7831,7 +8401,8 @@ function renderMap() {
     <small>📚 ${unit.skills}</small>
     <div class="armory" aria-label="Boss loot">${U.map((u, i) => { const l = LOOT[i % LOOT.length]; return `<span class="loot${i < passed ? " got" : i === passed ? " next" : ""}" title="${l[1]}">${i <= passed ? `<i>${stkArt(l[0])}</i>` : "🔒"}</span>`; }).join("")}</div>
     <small>${passed < U.length ? `⚔️ World ${unit.idx + 1} boss drops: <b>${LOOT[unit.idx % LOOT.length][1]}</b>` : "🏆 Every boss beaten!"}</small>
-    ${L.capped ? `<button class="bossgo">⚔️ Take the boss challenge! (${unit.pass} of 5 to pass)</button>` : `<small>${L.need - L.rest} XP to level ${L.lv + 1} · ⚔️ boss at level ${L.cap} · Earn XP: right answers +10 · brain breaks +30 · missions +50</small>`}`;
+    ${heroOf() ? "" : `<small>🦸 Tap <b>Hero</b> to make your hero for boss battles!</small>`}
+    ${L.capped ? `<button class="bossgo">⚔️ Fight the ${bossOf(unit.idx).name}!</button>` : `<small>${L.need - L.rest} XP to level ${L.lv + 1} · ⚔️ boss at level ${L.cap} · Earn XP: right answers +10 · brain breaks +30 · missions +50</small>`}`;
   const pos = n => ({ x: 50 + 30 * Math.sin(n * .85), y: H - 70 - (n - 1) * gap });
   let html = "";
   for (let w = 0; w * 10 < N; w++) { // world bands, bottom to top
@@ -7846,25 +8417,29 @@ function renderMap() {
     const p = pos(n), isBoss = n % 10 === 0, chest = n % 5 === 0 && !isBoss, cls = n < L.lv ? "done" : n === L.lv ? "cur" : "lock";
     const icon = isBoss ? `<span class="bloot${n / 10 <= passed ? " got" : ""}">${stkArt(LOOT[(n / 10 - 1) % LOOT.length][0])}</span>` : chest ? (n <= L.lv ? "📦" : "🎁") : n < L.lv ? "⭐" : n;
     html += `<div class="node ${cls}${chest ? " chest" : ""}${isBoss ? " boss" : ""}${isBoss && n === L.cap && L.capped ? " ready" : ""}" style="left:${p.x}%;top:${p.y}px">${icon}</div>`;
-    if (n === L.lv) html += `<div class="me${isDuo(avatarOf()) ? " duo" : ""}" style="left:${p.x}%;top:${p.y - 54}px">${avatarOf()}</div>`;
+    if (n === L.lv) html += heroOf() ? `<div class="me hero" style="left:${p.x}%;top:${p.y - 80}px">${heroSVG(heroOf(), equipped())}</div>` : `<div class="me${isDuo(avatarOf()) ? " duo" : ""}" style="left:${p.x}%;top:${p.y - 54}px">${avatarOf()}</div>`;
   }
   world.style.height = H + "px"; world.innerHTML = html;
   [...world.querySelectorAll(".node.ready"), ...$("#mapInfo").querySelectorAll(".bossgo")].forEach(b => b.addEventListener("click", startBoss));
   const sc = $("#mapScroll"); sc.scrollTop = pos(L.lv).y - sc.clientHeight * .6;
 }
 function startBoss() {
-  const unit = curUnit(); if (!progressInfo().capped || $("#map").querySelector(".gate")) return;
+  const unit = curUnit(); if (!progressInfo().capped || document.querySelector(".battle")) return;
   audio(); sfx.tap();
-  openGate(res => {
-    const pass = res.got >= unit.pass, log = store.get("bossLog", []);
+  // First the hero screen: make a hero (first time) or pick gear, then "Fight!" starts the battle.
+  openHero(() => openBattle(unit, res => {
+    if (res.ran) { renderMap(); return; }
+    const pass = !!res.won, log = store.get("bossLog", []), foe = bossOf(unit.idx);
     log.push({ w: unit.idx, t: Date.now(), got: res.got, n: res.n, pass }); store.set("bossLog", log);
     if (pass) {
       store.set("bosses", [...store.get("bosses", []), unit.idx]); applyUnitFloors();
-      const nx = curUnit(), l = LOOT[unit.idx % LOOT.length]; celebrate(); sfx.yay(); say("World complete!", P(.3), "Boss loot!", l[1]);
-      award(60, 25); showLoot(l, `World ${unit.idx + 1} complete! Next: ${nx.name}`);
-    } else { banner(`So close! ${res.got} of ${res.n}`, `You need ${unit.pass}. Practice in brain breaks, then try again!`); sfx.boop(); say("So close! Try again."); }
+      // The boss's prize goes straight onto the hero.
+      const li = unit.idx % LOOT.length, lg = LOOT_GEAR[li], sel = store.get("gear", {}) || {}; sel[lg.slot] = lg.id; store.set("gear", sel);
+      const nx = curUnit(), l = LOOT[li]; celebrate(); sfx.yay(); say("World complete!", P(.3), "Boss loot!", l[1]);
+      award(60, 25); showLoot(l, `You beat the ${foe.name}! Your hero is wearing it now. Next: ${nx.name}`);
+    } else { banner(`The ${foe.name} won this time`, `Level up in brain breaks, then try again!`); sfx.boop(); }
     renderMap(); updateHud();
-  }, { boss: unit, host: $("#map") });
+  }));
 }
 // Boss loot: a big reveal of the legendary weapon, tap to close.
 function showLoot(l, sub) {
