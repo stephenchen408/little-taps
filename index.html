@@ -165,6 +165,11 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .rcard.lootcard { max-width: min(92vw, 460px); }
 .rcard.lootcard .rt:last-of-type { font-size: clamp(1.3rem, 6vw, 2rem); }
 .stksvg { display: block; overflow: visible; }
+.rcard.epic { background: radial-gradient(circle at 50% 30%, #fbf5ff, #dcc6ff 55%, #8fd8ff); }
+.rcard.epic .big { filter: drop-shadow(0 0 18px rgba(170,110,255,.9)) drop-shadow(0 8px 0 rgba(23,58,94,.22)); }
+.stk.rare:not(.locked) { background: radial-gradient(circle, #fffbe8, #ffe9a8 70%, #f7c75a); }
+.stk.epic:not(.locked) { background: radial-gradient(circle, #ffffff, #eadcff 60%, #b3e6ff); }
+.stk.locked .skglow, .loot.next .skglow, .bloot:not(.got) .skglow { display: none; }
 .armory { display: flex; gap: 6px; margin: 6px 0 2px; flex-wrap: wrap; }
 .loot { width: 40px; height: 40px; display: grid; place-items: center; font-size: 26px; border: 3px solid var(--ink); border-radius: 12px; background: rgba(255,255,255,.5); }
 .loot.got { background: radial-gradient(#fff7d6, #f4b73b); box-shadow: 0 0 10px rgba(255,190,40,.8); }
@@ -981,9 +986,11 @@ window.LT = (() => {
   const SHAPE_INFO = [["circle"],["oval"],["square",4],["rectangle",4],["triangle",3],["diamond",4],["pentagon",5],["hexagon",6],["octagon",8],["trapezoid",4],["semicircle"],["star"],["heart"]];
   const VEHICLE_INFO = [["car","Beep beep!"],["truck","Honk honk!"],["bus","All aboard!"],["fire truck","Nee naw, nee naw!"],["train","Choo choo!"],
     ["boat","Toot toot!"],["rocket","Three, two, one, blast off!"],["airplane","Zoom!"],["tractor","Putt putt putt!"],["helicopter","Whirr whirr!"]];
-  // Weapons, knights and ninjas come first (the kids' favorites). "svg:" stickers are drawn by the app (no emoji for them).
+  // Weapons, knights and ninjas come first (the kids' favorites), then the epic stickers (flag 2). "svg:" stickers are drawn by the app.
   const STICKERS = [["🗡️","sword",1],["🛡️","shield",1],["🏹","bow",1],["svg:axe","axe",1],["svg:shuriken","ninja star",1],["svg:ninja","ninja",1],
     ["svg:helmet","knight",1],["👑","crown",1],["🏰","castle",1],["🗝️","key",1],["💰","gold",1],["🐎","horse",1],
+    ["svg:dragon","fire dragon",2],["svg:robot","robot",2],["svg:chest","treasure",2],["svg:potion","potion",2],["svg:gem","gem",2],["svg:bolt","lightning",2],
+    ["svg:truck","monster truck",2],["svg:ufo","alien",2],["svg:shark","shark",2],["svg:wand","magic wand",2],["svg:controller","video game",2],["svg:pirate","pirate flag",2],
     ["🦁","lion"],["🐯","tiger"],["🐼","panda"],["🐨","koala"],["🦊","fox"],["🐸","frog"],["🐙","octopus"],["🦄","unicorn"],["🐲","dragon"],["🦖","dinosaur"],
     ["🐬","dolphin"],["🦋","butterfly"],["🐝","bee"],["🐢","turtle"],["🦉","owl"],["🐧","penguin"],["🦒","giraffe"],["🐘","elephant"],["🦓","zebra"],["🐳","whale"],
     ["🚀","rocket"],["🚒","fire truck"],["🚂","train"],["🚁","helicopter"],["✈️","airplane"],["🚜","tractor"],["🏎️","race car"],["⛵","sailboat"],["🚌","bus"],["🚓","police car"],
@@ -992,6 +999,8 @@ window.LT = (() => {
   const PRO_STICKERS = [["svg:shuriken","shuriken",1],["svg:katana","katana",1],["svg:nunchucks","nunchucks",1],["svg:axe","battle axe",1],
     ["svg:mace","mace",1],["svg:helmet","helmet",1],["svg:catapult","catapult",1],["svg:ninja","ninja",1],["🗡️","dagger",1],["⚔️","sword fight",1],
     ["🛡️","shield",1],["🏹","bow and arrow",1],["🔱","trident",1],["🤺","fencing",1],["🐎","stallion",1],["💰","treasure",1],["📜","scroll",1],["🗝️","skeleton key",1],
+    ["svg:dragon","fire dragon",2],["svg:robot","battle robot",2],["svg:chest","treasure chest",2],["svg:potion","magic potion",2],["svg:gem","crystal",2],["svg:bolt","lightning bolt",2],
+    ["svg:truck","monster truck",2],["svg:ufo","flying saucer",2],["svg:shark","megalodon",2],["svg:wand","magic wand",2],["svg:controller","controller",2],["svg:pirate","jolly roger",2],
     ["🐊","crocodile"],["🦏","rhinoceros"],["🦛","hippopotamus"],["🦘","kangaroo"],["🦩","flamingo"],["🦚","peacock"],["🐆","leopard"],
     ["🦔","hedgehog"],["🐿️","squirrel"],["🦋","butterfly"],["🐞","ladybug"],["🦂","scorpion"],["🐉","dragon"],["🦄","unicorn"],["🧜","mermaid"],["🧙","wizard"],
     ["🚁","helicopter"],["🚀","spaceship"],["🛰️","satellite"],["🚂","locomotive"],["🚑","ambulance"],["🚲","bicycle"],["🛹","skateboard"],["🚤","speedboat"],
@@ -1026,7 +1035,7 @@ window.LT = (() => {
     "Fill a row or a column to clear it!","Line!","Two lines!","Three lines!","Wow, so many lines!","No more room! You scored","points!","That's your best score ever!","Your best score is",
     "Watch out, some pieces don't belong.","That piece doesn't belong.","That one goes somewhere else.",
     "Watch how to write","Now you try! Start at the green dot.","Start at the green dot.",
-    "Vehicle stamps!","All clean!","Let's paint!","rainbow","Your sticker book!","Play games to win stickers!","You earned a weapon!","Boss loot!","Your armory!","hundred",
+    "Vehicle stamps!","All clean!","Let's paint!","rainbow","Your sticker book!","Play games to win stickers!","You earned a weapon!","You earned an epic sticker!","Boss loot!","Your armory!","hundred",
   ];
   // ---- Challenge games (ages 6-10) ----
   const LADDERS = [
@@ -1356,39 +1365,287 @@ window.LT = (() => {
 "use strict";
 const { READING, VOCAB_QA2, PRO_SPELL2, VOCAB_QA, SCI_FACTS, MISSIONS, missionText, PRO_WORDS, PRO_SPELL, OPPOSITES, SYNONYMS, PLURALS, SYLLABLES, ANIMAL_INFO, SCI_CLASSES, WORD_PROBLEMS, LADDERS, GOODS, COLORS, LETTERS, PRAISE, SPELL3, SPELL4, RHYMES, SIGHT, CRITTERS, PLACES, ASK_PLACES, SHAPE_INFO, VEHICLE_INFO, STICKERS, PRO_STICKERS, LOOT, PAIR_PICS, STAMPS, SEQS, range } = window.LT;
 const stickerSet = () => PRO ? PRO_STICKERS : STICKERS;
-// Drawn stickers for weapons that have no emoji. Each is 100x100, sized 1em so it scales like an emoji.
-const SK_INK = "#2d2a40", SK_STEEL = "#dfe6ee", SK_STEEL2 = "#9aa8b8", SK_GOLD = "#f4b73b", SK_WOOD = "#b06a35", SK_WOOD2 = "#7a4321", SK_RED = "#e5484d";
-const STK_SVG = {
-  shuriken: `<g transform="rotate(12 50 50)"><path d="M50 4 L61 39 L96 50 L61 61 L50 96 L39 61 L4 50 L39 39 Z" fill="${SK_STEEL}" stroke="${SK_INK}" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M50 4 L61 39 L50 50 Z M96 50 L61 61 L50 50 Z M50 96 L39 61 L50 50 Z M4 50 L39 39 L50 50 Z" fill="${SK_STEEL2}"/><circle cx="50" cy="50" r="9" fill="${SK_INK}"/><circle cx="47" cy="47" r="2.5" fill="#fff" opacity=".6"/></g>`,
-  katana: `<g transform="rotate(-40 50 50) translate(50 50) scale(1.12) translate(-50 -50)"><path d="M37 41 Q70 33 100 42 Q93 56 37 59 Z" fill="${SK_STEEL}" stroke="${SK_INK}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M41 55 Q70 52 95 47" stroke="${SK_STEEL2}" stroke-width="3.5" fill="none"/><ellipse cx="35" cy="50" rx="5.5" ry="16" fill="${SK_GOLD}" stroke="${SK_INK}" stroke-width="3"/>
-    <rect x="5" y="42" width="27" height="16" rx="5" fill="#3d2f6b" stroke="${SK_INK}" stroke-width="3"/><path d="M9 42 L14 58 L19 42 L24 58 L29 42" stroke="#fff" stroke-width="2.5" fill="none" opacity=".85"/>
-    <rect x="0" y="43" width="7" height="14" rx="2.5" fill="${SK_GOLD}" stroke="${SK_INK}" stroke-width="2.5"/></g>`,
-  nunchucks: `<path d="M34 20 Q50 6 66 20" stroke="${SK_INK}" stroke-width="4" fill="none" stroke-dasharray="5 4" stroke-linecap="round"/>
-    <g transform="rotate(-24 28 52)"><rect x="19" y="20" width="18" height="66" rx="9" fill="${SK_WOOD}" stroke="${SK_INK}" stroke-width="3.5"/><rect x="19" y="34" width="18" height="6" fill="${SK_WOOD2}"/><rect x="19" y="68" width="18" height="6" fill="${SK_WOOD2}"/></g>
-    <g transform="rotate(24 72 52)"><rect x="63" y="20" width="18" height="66" rx="9" fill="${SK_WOOD}" stroke="${SK_INK}" stroke-width="3.5"/><rect x="63" y="34" width="18" height="6" fill="${SK_WOOD2}"/><rect x="63" y="68" width="18" height="6" fill="${SK_WOOD2}"/></g>`,
-  axe: `<rect x="45" y="12" width="10" height="84" rx="5" fill="${SK_WOOD}" stroke="${SK_INK}" stroke-width="3.5"/>
-    <path d="M45 22 Q14 14 8 40 Q14 66 45 58 Z" fill="${SK_STEEL}" stroke="${SK_INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M55 22 Q86 14 92 40 Q86 66 55 58 Z" fill="${SK_STEEL}" stroke="${SK_INK}" stroke-width="3.5" stroke-linejoin="round"/>
-    <path d="M14 40 Q18 24 34 24 M86 40 Q82 24 66 24" stroke="${SK_STEEL2}" stroke-width="3" fill="none"/><rect x="42" y="34" width="16" height="12" rx="3" fill="${SK_GOLD}" stroke="${SK_INK}" stroke-width="3"/><path d="M50 4 L56 14 L44 14 Z" fill="${SK_STEEL}" stroke="${SK_INK}" stroke-width="3" stroke-linejoin="round"/>`,
-  mace: `<path d="M58 42 L20 90" stroke="${SK_INK}" stroke-width="13" stroke-linecap="round"/><path d="M58 42 L20 90" stroke="${SK_WOOD}" stroke-width="7" stroke-linecap="round"/>
-    ${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M64 10 L70 22 L58 22 Z" transform="rotate(${a} 64 36)" fill="${SK_STEEL2}" stroke="${SK_INK}" stroke-width="3" stroke-linejoin="round"/>`).join("")}
-    <circle cx="64" cy="36" r="17" fill="${SK_STEEL}" stroke="${SK_INK}" stroke-width="3.5"/><circle cx="58" cy="30" r="5" fill="#fff" opacity=".7"/>`,
-  helmet: `<path d="M50 14 Q60 0 82 4 Q66 8 60 18" fill="${SK_RED}" stroke="${SK_INK}" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M22 34 Q22 12 50 12 Q78 12 78 34 L78 82 Q50 94 22 82 Z" fill="${SK_STEEL}" stroke="${SK_INK}" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M28 30 Q30 18 46 16" stroke="#fff" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/><rect x="28" y="40" width="44" height="7" rx="3.5" fill="${SK_INK}"/>
-    <path d="M50 47 L50 84" stroke="${SK_STEEL2}" stroke-width="4"/>${[0, 1, 2].map(i => `<circle cx="38" cy="${60 + i * 8}" r="2.5" fill="${SK_INK}"/><circle cx="62" cy="${60 + i * 8}" r="2.5" fill="${SK_INK}"/>`).join("")}`,
-  catapult: `<rect x="10" y="64" width="80" height="11" rx="4" fill="${SK_WOOD}" stroke="${SK_INK}" stroke-width="3.5"/><path d="M38 64 L50 38 L62 64" fill="none" stroke="${SK_INK}" stroke-width="9" stroke-linejoin="round"/><path d="M38 64 L50 38 L62 64" fill="none" stroke="${SK_WOOD2}" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M24 62 L78 24" stroke="${SK_INK}" stroke-width="9" stroke-linecap="round"/><path d="M24 62 L78 24" stroke="${SK_WOOD}" stroke-width="4" stroke-linecap="round"/>
-    <path d="M70 20 Q80 32 92 20 Z" fill="${SK_WOOD2}" stroke="${SK_INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="81" cy="14" r="8" fill="#a3a9b4" stroke="${SK_INK}" stroke-width="3"/>
-    <circle cx="26" cy="80" r="10" fill="${SK_WOOD2}" stroke="${SK_INK}" stroke-width="3.5"/><circle cx="74" cy="80" r="10" fill="${SK_WOOD2}" stroke="${SK_INK}" stroke-width="3.5"/><circle cx="26" cy="80" r="3" fill="${SK_GOLD}"/><circle cx="74" cy="80" r="3" fill="${SK_GOLD}"/>`,
-  ninja: `<path d="M80 34 Q96 30 98 44 Q90 38 82 42 Z M80 38 Q94 44 92 58 Q86 48 80 46 Z" fill="${SK_RED}" stroke="${SK_INK}" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="50" cy="52" r="38" fill="#33304a" stroke="${SK_INK}" stroke-width="4"/><rect x="14" y="30" width="70" height="9" rx="4" fill="${SK_RED}" stroke="${SK_INK}" stroke-width="2.5"/>
-    <rect x="20" y="44" width="60" height="20" rx="10" fill="#f6c99d" stroke="${SK_INK}" stroke-width="3"/>
-    <ellipse cx="38" cy="54" rx="6" ry="5" fill="#fff"/><ellipse cx="62" cy="54" rx="6" ry="5" fill="#fff"/><circle cx="39" cy="55" r="3" fill="${SK_INK}"/><circle cx="61" cy="55" r="3" fill="${SK_INK}"/>
-    <path d="M30 46 L44 50 M70 46 L56 50" stroke="${SK_INK}" stroke-width="3.5" stroke-linecap="round"/>`,
+// Drawn stickers: weapons with no emoji, plus the "epic" stickers (cool things that aren't weapons).
+// Each is 100x100, sized 1em so it scales like an emoji. Shading comes from shared gradients in one hidden <svg> (skDefs).
+const SK_INK = "#2d2a40", SK_BONE = "#f4f1e6";
+const SK_DEFS = (() => {
+  const st = s => s.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a != null ? ` stop-opacity="${a}"` : ""}/>`).join("");
+  const lin = (id, s, x2 = 1, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${st(s)}</linearGradient>`;
+  const rad = (id, s, cx = .5, cy = .5, r = .5) => `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${st(s)}</radialGradient>`;
+  const glow = (id, a, b, c) => rad(id, [[0, a, .95], [.45, b, .5], [1, c, 0]]);
+  return [
+    lin("skSteel", [[0, "#ffffff"], [.35, "#e3eaf3"], [.68, "#a9b8ca"], [1, "#6c7f96"]]),
+    lin("skSteelV", [[0, "#ffffff"], [.45, "#dbe3ee"], [1, "#7d8ea3"]], 0, 1),
+    lin("skGold", [[0, "#fff6c2"], [.35, "#ffd84d"], [.7, "#f0a81c"], [1, "#b86a08"]]),
+    lin("skWood", [[0, "#e6a064"], [.5, "#b0652e"], [1, "#6e3a17"]], 1, 0),
+    lin("skWoodV", [[0, "#e6a064"], [.5, "#b0652e"], [1, "#6e3a17"]], 0, 1),
+    lin("skRed", [[0, "#ffa0a4"], [.45, "#ea4850"], [1, "#9e1c27"]]),
+    lin("skBlue", [[0, "#c4f1ff"], [.4, "#4cb8f7"], [1, "#1b55a8"]]),
+    lin("skPurple", [[0, "#f0c9ff"], [.45, "#a855f7"], [1, "#4c1d95"]]),
+    lin("skGreen", [[0, "#dcffa8"], [.45, "#46d160"], [1, "#157a34"]]),
+    lin("skDark", [[0, "#625d8a"], [.5, "#36325a"], [1, "#1d1a33"]]),
+    lin("skShark", [[0, "#b6cce0"], [.6, "#7491ae"], [1, "#4f6b88"]], 0, 1),
+    lin("skBeam", [[0, "#c8ffb0", .9], [1, "#c8ffb0", 0]], 0, 1),
+    rad("skBall", [[0, "#ffffff"], [.25, "#e1e8f0"], [.7, "#8394aa"], [1, "#46536a"]], .35, .3, .75),
+    rad("skFire", [[0, "#fffbd0"], [.3, "#ffd23a"], [.65, "#ff7a1a"], [1, "#d12a0c"]], .5, .7, .65),
+    glow("skGlowGold", "#fff2a8", "#ffd34d", "#ffb020"), glow("skGlowBlue", "#d6f6ff", "#5cc8ff", "#2a7fff"),
+    glow("skGlowPurple", "#f6dcff", "#c07bff", "#7a2cff"), glow("skGlowRed", "#ffe6b8", "#ff8a3a", "#ff2a00"),
+    glow("skGlowGreen", "#eaffd0", "#7dff6a", "#1ecf3a"),
+  ].join("");
+})();
+function skDefs() {
+  if (!document.body || document.getElementById("skdefs")) return;
+  document.body.insertAdjacentHTML("beforeend", `<svg id="skdefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>${SK_DEFS}</defs></svg>`);
+}
+const skO = (w = 3.5) => `stroke="${SK_INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const skOut = (d, w = 3.5) => `<path d="${d}" fill="none" ${skO(w)}/>`;
+const skGlow = c => `<circle class="skglow" cx="50" cy="50" r="49" fill="url(#skGlow${c})"/>`;
+// A four-point twinkle.
+const skSpark = (x, y, s = 6, c = "#fff") => `<path d="M${x} ${y - s} Q${x} ${y} ${x + s} ${y} Q${x} ${y} ${x} ${y + s} Q${x} ${y} ${x - s} ${y} Q${x} ${y} ${x} ${y - s}Z" fill="${c}" stroke="${SK_INK}" stroke-width="1.2" stroke-linejoin="round"/>`;
+const skStar = (cx, cy, R, r) => "M" + Array.from({ length: 10 }, (_, i) => { const a = (-90 + i * 36) * Math.PI / 180, d = i % 2 ? r : R; return `${(cx + d * Math.cos(a)).toFixed(1)} ${(cy + d * Math.sin(a)).toFixed(1)}`; }).join(" L") + " Z";
+const skBone = (x1, y1, x2, y2) => {
+  const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, px = -uy * 3.4, py = ux * 3.4;
+  const knob = (x, y, s) => [1, -1].map(k => `<circle cx="${(x - ux * s * 2 + px * k).toFixed(1)}" cy="${(y - uy * s * 2 + py * k).toFixed(1)}" r="4.2" fill="${SK_BONE}" ${skO(2.2)}/>`).join("");
+  const shaft = `M${x1} ${y1} L${x2} ${y2}`;
+  return `<path d="${shaft}" ${skO(10)}/>${knob(x1, y1, 1)}${knob(x2, y2, -1)}<path d="${shaft}" stroke="${SK_BONE}" stroke-width="5.5" stroke-linecap="round"/>`;
 };
-const stkArt = em => String(em).startsWith("svg:") ? `<svg class="stksvg" viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true">${STK_SVG[em.slice(4)] || ""}</svg>` : em;
+const STK_SVG = {
+  // ---- Weapons ----
+  axe: (() => {
+    const blade = "M44 24 C34 22 22 15 13 7 C1 24 1 54 13 70 C22 62 34 55 44 53 Z";
+    const half = `<path d="${blade}" fill="url(#skSteel)"/><path d="M13 9 C4 26 4 52 13 68 C9 52 9 26 13 9 Z" fill="#fff" opacity=".95"/>
+      <path d="M24 29 L31 38.5 L24 48" stroke="#6c7f96" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19 18 Q30 23.5 41 26" stroke="#fff" stroke-width="2.6" fill="none" opacity=".8" stroke-linecap="round"/>${skOut(blade)}`;
+    return `${skGlow("Gold")}<g transform="rotate(-20 50 52)">
+      <rect x="45" y="16" width="10" height="80" rx="5" fill="url(#skWood)" ${skO()}/>
+      ${[63, 71, 79].map(y => `<path d="M45.5 ${y} L54.5 ${y + 6}" stroke="#4a260e" stroke-width="3.5"/>`).join("")}
+      <circle cx="50" cy="96" r="6" fill="url(#skGold)" ${skO(3)}/>
+      <g>${half}</g><g transform="matrix(-1 0 0 1 100 0)">${half}</g>
+      <rect x="39" y="23" width="22" height="31" rx="6" fill="url(#skGold)" ${skO(3)}/>
+      <path d="M50 28.5 L56.5 38.5 L50 48.5 L43.5 38.5 Z" fill="url(#skRed)" ${skO(2.5)}/><path d="M47.5 34 L50 30.5 L52.5 34" stroke="#fff" stroke-width="1.8" fill="none" opacity=".9"/>
+      <path d="M50 1 L57 16 L50 24 L43 16 Z" fill="url(#skSteel)" ${skO(3)}/></g>${skSpark(86, 18, 7)}${skSpark(14, 86, 5)}`;
+  })(),
+  shuriken: (() => {
+    const blade = "M50 50 L39 41 Q45 22 52 3 Q60 28 60 43 Z";
+    return `${skGlow("Blue")}<path d="M12 36 A40 40 0 0 1 36 12 M88 64 A40 40 0 0 1 64 88" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".85"/>
+      <g transform="rotate(20 50 50)">${[0, 90, 180, 270].map(a => `<g transform="rotate(${a} 50 50)"><path d="${blade}" fill="url(#skSteel)"/>
+        <path d="M50 50 L52 3 Q60 28 60 43 Z" fill="#5c6e86" opacity=".5"/><path d="M46.5 36 Q48.5 21 51 10" stroke="#fff" stroke-width="2.2" fill="none" opacity=".9" stroke-linecap="round"/>${skOut(blade, 3)}</g>`).join("")}
+      <circle cx="50" cy="50" r="13" fill="url(#skGold)" ${skO(3)}/><circle cx="50" cy="50" r="6" fill="url(#skDark)" ${skO(2.5)}/><circle cx="45.5" cy="45" r="2.6" fill="#fff" opacity=".9"/></g>
+      ${skSpark(84, 16, 7)}`;
+  })(),
+  katana: (() => {
+    const blade = "M33 44 Q68 38 99 32 Q97 41 89 45 Q62 53 33 57 Z";
+    return `${skGlow("Blue")}<path d="M10 30 L34 18 M6 46 L22 38" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+      <g transform="rotate(-38 50 50)"><path d="${blade}" fill="url(#skSteelV)"/>
+      <path d="M36 52.5 Q42 49 48 51.5 Q54 48.5 60 50.5 Q66 47.5 72 48.5 Q78 45.5 84 46 Q88 44 93 43" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M36 46 Q68 40 95 34.5" stroke="#fff" stroke-width="1.8" fill="none" opacity=".85"/>${skOut(blade, 3.2)}
+      <rect x="29" y="42" width="6.5" height="16" rx="1.5" fill="url(#skGold)" ${skO(2.5)}/>
+      <ellipse cx="26" cy="50" rx="5.5" ry="17" fill="url(#skGold)" ${skO(3)}/><ellipse cx="26" cy="40.5" rx="1.6" ry="3" fill="#7a4a08"/><ellipse cx="26" cy="59.5" rx="1.6" ry="3" fill="#7a4a08"/>
+      <rect x="2" y="43" width="22" height="14" rx="4" fill="#26204a" ${skO(3)}/>
+      ${[3, 8, 13, 18].map(x => `<path d="M${x} 44 L${x + 5} 56 M${x + 5} 44 L${x} 56" stroke="#ea4850" stroke-width="2.6"/><circle cx="${x + 2.5}" cy="45.6" r="1" fill="#fff"/><circle cx="${x + 2.5}" cy="54.4" r="1" fill="#fff"/>`).join("")}
+      <rect x="-3" y="44.5" width="6.5" height="11" rx="2" fill="url(#skGold)" ${skO(2.5)}/></g>${skSpark(80, 9, 8)}${skSpark(90, 30, 4)}`;
+  })(),
+  nunchucks: (() => {
+    const q = t => [(1 - t) ** 2 * 33 + 2 * (1 - t) * t * 50 + t * t * 67, (1 - t) ** 2 * 21 + 2 * (1 - t) * t * 0 + t * t * 21];
+    const links = Array.from({ length: 7 }, (_, i) => {
+      const t = (i + .5) / 7, [x, y] = q(t), [x2, y2] = q(t + .01), a = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
+      return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${i % 2 ? 3.6 : 4}" ry="${i % 2 ? 1.6 : 2.6}" transform="rotate(${a.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i % 2 ? "url(#skSteel)" : "none"}" ${skO(2)}/>`;
+    }).join("");
+    const rod = (x, ang) => `<g transform="rotate(${ang} ${x} 23)"><rect x="${x - 9}" y="23" width="18" height="64" rx="8" fill="url(#skWood)" ${skO()}/>
+      <path d="M${x - 3} 34 Q${x - 1} 50 ${x - 4} 62 M${x + 3} 66 Q${x + 5} 74 ${x + 2} 82" stroke="#7a4321" stroke-width="1.6" fill="none"/>
+      <rect x="${x - 9}" y="40" width="18" height="18" fill="url(#skRed)" ${skO(2.5)}/>${[44, 50, 56].map(y => `<path d="M${x - 9} ${y} L${x + 9} ${y - 5}" stroke="#9e1c27" stroke-width="1.6"/>`).join("")}
+      <rect x="${x - 10}" y="20" width="20" height="9" rx="3" fill="url(#skGold)" ${skO(2.8)}/><rect x="${x - 10}" y="81" width="20" height="9" rx="3" fill="url(#skGold)" ${skO(2.8)}/>
+      <circle cx="${x}" cy="19" r="3.4" fill="none" ${skO(2.4)}/></g>`;
+    return `${skGlow("Gold")}${links}${rod(33, 24)}${rod(67, -24)}${skSpark(50, 32, 6)}${skSpark(88, 14, 6)}${skSpark(12, 14, 4)}`;
+  })(),
+  mace: `${skGlow("Red")}<g transform="translate(60 38) rotate(36)">
+      <rect x="-5.5" y="12" width="11" height="54" rx="5" fill="url(#skWood)" ${skO()}/>
+      ${[38, 45, 52].map(y => `<path d="M-5 ${y} L5 ${y + 5}" stroke="#4a260e" stroke-width="3.5"/>`).join("")}
+      <rect x="-8.5" y="14" width="17" height="8" rx="3" fill="url(#skGold)" ${skO(2.8)}/><circle cx="0" cy="68" r="6" fill="url(#skGold)" ${skO(3)}/></g>
+    ${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M60 3 L67.5 21 L52.5 21 Z" transform="rotate(${a} 60 38)" fill="url(#skSteel)" ${skO(2.8)}/>`).join("")}
+    <circle cx="60" cy="38" r="20" fill="url(#skBall)" ${skO()}/>
+    <path d="M40.5 40 Q60 50 79.5 40" stroke="url(#skGold)" stroke-width="5" fill="none"/>${skOut("M41 37.5 Q60 47.5 79 37.5", 1.6)}${skOut("M41 42.5 Q60 52.5 79 42.5", 1.6)}
+    <ellipse cx="52" cy="29" rx="6.5" ry="4" transform="rotate(-30 52 29)" fill="#fff" opacity=".9"/>${skSpark(18, 22, 6)}${skSpark(88, 78, 5)}`,
+  helmet: (() => {
+    const helm = "M20 36 Q20 10 50 10 Q80 10 80 36 L80 80 Q66 92 50 92 Q34 92 20 80 Z";
+    return `${skGlow("Blue")}<path d="M50 14 C52 2 70 -3 92 5 C82 7 76 11 74 17 C84 15 92 20 96 29 C84 24 70 24 60 26 Z" fill="url(#skRed)" ${skO(3)}/>
+      <path d="M56 15 Q70 6 87 6.5 M61 21 Q76 17 90 23" stroke="#9e1c27" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="${helm}" fill="url(#skSteel)"/><path d="M63 11 Q80 14 80 36 L80 80 Q73 87 63 90 Z" fill="#5c6e86" opacity=".4"/>
+      <path d="M27 31 Q28 18 41 14" stroke="#fff" stroke-width="4.5" fill="none" opacity=".9" stroke-linecap="round"/>
+      <rect x="46.5" y="10" width="7" height="82" fill="url(#skGold)" ${skO(2.2)}/><rect x="20" y="31" width="60" height="7" rx="2" fill="url(#skGold)" ${skO(2.2)}/>
+      <rect x="23" y="41" width="54" height="10" rx="5" fill="#120f24" ${skO(2.5)}/>
+      <ellipse cx="37" cy="46" rx="8" ry="4.2" fill="#7cf5ff" opacity=".35"/><ellipse cx="63" cy="46" rx="8" ry="4.2" fill="#7cf5ff" opacity=".35"/>
+      <path d="M31 46.5 Q37 43 43 45.5 Q37 48.5 31 46.5Z M69 46.5 Q63 43 57 45.5 Q63 48.5 69 46.5Z" fill="#c8fbff"/>
+      ${[0, 1, 2].map(i => `<circle cx="${35 - i}" cy="${61 + i * 8}" r="2.4" fill="${SK_INK}"/><circle cx="${65 + i}" cy="${61 + i * 8}" r="2.4" fill="${SK_INK}"/>`).join("")}
+      ${skOut(helm, 4)}${[26, 38, 62, 74].map(x => `<circle cx="${x}" cy="${x < 50 ? 84 + (x - 26) / 4 : 84 + (74 - x) / 4}" r="2" fill="url(#skGold)" ${skO(1.2)}/>`).join("")}${skSpark(14, 16, 6)}`;
+  })(),
+  catapult: `${skGlow("Red")}<rect x="8" y="62" width="84" height="12" rx="4" fill="url(#skWoodV)" ${skO()}/>
+    <path d="M14 68 L86 68" stroke="#7a4321" stroke-width="1.8"/>
+    <path d="M36 64 L50 36 L64 64" fill="none" stroke="${SK_INK}" stroke-width="10" stroke-linejoin="round"/><path d="M36 64 L50 36 L64 64" fill="none" stroke="#b0652e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M22 62 L72 28" stroke="${SK_INK}" stroke-width="9" stroke-linecap="round"/><path d="M22 62 L72 28" stroke="#c97a3c" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="50" cy="40" r="5" fill="url(#skGold)" ${skO(2.5)}/>
+    <path d="M76 1 Q82 9 87 7 Q91 17 85 25 Q77 31 68 25 Q62 17 66 9 Q70 13 72 11 Q70 5 76 1 Z" fill="url(#skFire)" ${skO(2.5)}/>
+    <path d="M64 26 Q74 40 88 26 L84 22 Q74 31 68 22 Z" fill="url(#skWoodV)" ${skO(3)}/>
+    <circle cx="76" cy="22" r="7.5" fill="url(#skBall)" ${skO(2.5)}/><path d="M73 19 L76 22 L74 25 M79 20 L80 23" stroke="#46536a" stroke-width="1.4" fill="none"/>
+    ${[[24, 80], [76, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="url(#skWoodV)" ${skO()}/><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#6e3a17" stroke-width="2"/>
+      <path d="M${x - 10} ${y} L${x + 10} ${y} M${x} ${y - 10} L${x} ${y + 10}" stroke="#6e3a17" stroke-width="2.6"/><circle cx="${x}" cy="${y}" r="3.6" fill="url(#skGold)" ${skO(1.8)}/>`).join("")}
+    ${skSpark(90, 40, 5)}${skSpark(56, 8, 4, "#fff2a8")}`,
+  ninja: `${skGlow("Purple")}<path d="M78 33 Q92 26 99 35 Q90 35 84 40 Z M78 40 Q95 43 97 57 Q88 48 80 46 Z" fill="url(#skRed)" ${skO(2.5)}/>
+    <g transform="rotate(-35 22 32)"><rect x="17" y="2" width="8" height="26" rx="3" fill="#26204a" ${skO(2.5)}/>
+      ${[5, 11, 17].map(y => `<path d="M17.5 ${y} L24.5 ${y + 5} M24.5 ${y} L17.5 ${y + 5}" stroke="#ea4850" stroke-width="2"/>`).join("")}<rect x="13" y="26" width="16" height="4.5" rx="2" fill="url(#skGold)" ${skO(2)}/></g>
+    <path d="M12 99 Q15 74 50 72 Q85 74 88 99 Z" fill="url(#skDark)" ${skO()}/><path d="M50 74 L42 99 M50 74 L58 99" stroke="#625d8a" stroke-width="2"/>
+    <circle cx="50" cy="47" r="33" fill="url(#skDark)" ${skO(4)}/>
+    <path d="M24 34 Q28 23 40 17" stroke="#fff" stroke-width="4" fill="none" opacity=".3" stroke-linecap="round"/>
+    <path d="M18 33 Q50 23 82 33 L82 41 Q50 31 18 41 Z" fill="url(#skRed)" ${skO(2.5)}/>
+    <rect x="42" y="25.5" width="16" height="10" rx="2" fill="url(#skGold)" ${skO(2)}/><path d="${skStar(50, 30.5, 4, 1.7)}" fill="#9e1c27"/>
+    <rect x="22" y="44" width="56" height="20" rx="10" fill="#f6c99d" ${skO(3)}/>
+    <path d="M29 54 Q37 49.5 44 55 Q37 59.5 29 54Z M71 54 Q63 49.5 56 55 Q63 59.5 71 54Z" fill="#fff" ${skO(1.6)}/>
+    <circle cx="38.5" cy="55" r="3" fill="${SK_INK}"/><circle cx="61.5" cy="55" r="3" fill="${SK_INK}"/><circle cx="37.5" cy="54" r="1" fill="#fff"/><circle cx="60.5" cy="54" r="1" fill="#fff"/>
+    <path d="M27 46.5 L45 51 M73 46.5 L55 51" stroke="${SK_INK}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M28 70 Q50 78 72 70" stroke="#625d8a" stroke-width="2" fill="none"/>${skSpark(86, 14, 6)}`,
+
+  // ---- Epic stickers: cool things that aren't weapons ----
+  dragon: `${skGlow("Red")}<path d="M55 57 Q38 49 23 54 Q9 49 2 62 Q10 62 7 71 Q16 66 20 77 Q28 67 37 71 Q45 64 55 66 Z" fill="url(#skFire)" ${skO(2.5)}/>
+    <path d="M52 60 Q38 56 27 60 Q19 60 14 65 Q24 64 28 70 Q36 63 52 64 Z" fill="#fff3a0"/>
+    <path d="M74 60 Q80 80 72 99 L99 99 Q100 70 92 50 Z" fill="url(#skGreen)" ${skO()}/>
+    <path d="M80 70 Q86 68 92 71 M78 80 Q85 78 92 81 M76 90 Q84 88 92 91" stroke="#157a34" stroke-width="2" fill="none"/>
+    <path d="M66 25 Q69 8 82 2 Q76 12 77 26 Z" fill="url(#skGold)" ${skO(3)}/><path d="M80 28 Q89 13 99 12 Q91 21 90 32 Z" fill="url(#skGold)" ${skO(3)}/>
+    ${[[95, 46], [97, 56], [97, 66]].map(([x, y]) => `<path d="M${x - 2} ${y - 4} L${x + 4} ${y} L${x - 2} ${y + 4} Z" fill="url(#skGold)" ${skO(2)}/>`).join("")}
+    <path d="M52 62 Q62 64 84 62 Q86 67 82 71 Q66 75 54 69 Q50 66 52 62 Z" fill="#2fa84a" ${skO(3)}/>
+    <path d="M46 56 Q70 58 86 60 L84 62 Q62 64 52 62 Z" fill="#7a1020"/>
+    <path d="M46 56 Q46 48 54 46 Q58 24 78 22 Q96 24 96 44 Q96 56 86 60 Q70 58 46 56 Z" fill="url(#skGreen)" ${skO()}/>
+    <path d="M50.5 56.6 L52.5 60.6 L54.5 56.9 Z M58.5 57.2 L60.5 61.2 L62.5 57.5 Z M66.5 57.8 L68.5 61.4 L70.5 58.1 Z M56 63.6 L58 59.8 L60 63.5 Z M65 63.3 L67 59.8 L69 63.2 Z" fill="#fff" ${skO(1.2)}/>
+    <ellipse cx="52.5" cy="50" rx="2.2" ry="1.5" fill="${SK_INK}"/>
+    <path d="M60 32 Q65 25 74 24.5" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+    <path d="M69 37 Q77 32 86 36 Q80 42.5 72 41 Z" fill="#ffd84d" ${skO(2.4)}/><ellipse cx="79" cy="37.6" rx="1.5" ry="3.4" fill="${SK_INK}"/>
+    <path d="M65 32.5 L89 29.5" stroke="${SK_INK}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M84 56 Q96 60 93 72 Q88 64 80 64 Z" fill="url(#skGold)" ${skO(2.2)}/>${skSpark(14, 30, 5, "#fff2a8")}`,
+  robot: `${skGlow("Blue")}<path d="M50 14 L50 6" ${skO(3)}/><circle cx="50" cy="5" r="7" fill="#ff6b6b" opacity=".35"/><circle cx="50" cy="5" r="4" fill="url(#skRed)" ${skO(2)}/>
+    <g transform="rotate(-25 21 58)"><rect x="14" y="30" width="14" height="30" rx="7" fill="url(#skSteel)" ${skO(3)}/><circle cx="21" cy="29" r="8.5" fill="url(#skSteel)" ${skO(3)}/><path d="M16 27 L26 27 M16 31 L26 31" stroke="#6c7f96" stroke-width="1.6"/></g>
+    <rect x="78" y="56" width="14" height="24" rx="7" fill="url(#skSteel)" ${skO(3)}/>
+    <rect x="75" y="78" width="20" height="12" rx="3" fill="url(#skDark)" ${skO(2.8)}/><ellipse cx="85" cy="92" rx="7" ry="3" fill="#7cf5ff" opacity=".8" ${skO(1.6)}/>
+    <rect x="30" y="86" width="14" height="12" rx="3" fill="url(#skDark)" ${skO(2.8)}/><rect x="56" y="86" width="14" height="12" rx="3" fill="url(#skDark)" ${skO(2.8)}/>
+    <rect x="44" y="47" width="12" height="7" fill="#7d8ea3" ${skO(2)}/>
+    <rect x="22" y="52" width="56" height="38" rx="10" fill="url(#skBlue)" ${skO()}/><path d="M28 60 Q30 56 36 55" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/>
+    <rect x="34" y="58" width="32" height="20" rx="5" fill="#14213d" ${skO(2.5)}/>
+    <circle cx="50" cy="68" r="9" fill="#7cf5ff" opacity=".35"/><circle cx="50" cy="68" r="6" fill="#7cf5ff" ${skO(2)}/><path d="M51 63.5 L47.5 68.5 L50.5 68.5 L49 72.5 L53 67 L50 67 Z" fill="#fff"/>
+    <circle cx="38" cy="84" r="2.4" fill="#ff6b6b"/><circle cx="45" cy="84" r="2.4" fill="#ffd84d"/><circle cx="52" cy="84" r="2.4" fill="#4cd964"/>
+    <rect x="19" y="23" width="8" height="15" rx="2.5" fill="url(#skGold)" ${skO(2.5)}/><rect x="73" y="23" width="8" height="15" rx="2.5" fill="url(#skGold)" ${skO(2.5)}/>
+    <rect x="26" y="13" width="48" height="35" rx="9" fill="url(#skSteel)" ${skO()}/>
+    <rect x="31" y="20" width="38" height="16" rx="8" fill="#14213d" ${skO(2.5)}/>
+    <rect x="36.5" y="24" width="10" height="8" rx="3" fill="#7cf5ff"/><rect x="53.5" y="24" width="10" height="8" rx="3" fill="#7cf5ff"/>
+    <path d="M35 22.5 L41 22.5" stroke="#fff" stroke-width="1.6" opacity=".7" stroke-linecap="round"/>
+    <rect x="38" y="39.5" width="24" height="5" rx="2" fill="url(#skDark)" ${skO(1.6)}/>${[44, 50, 56].map(x => `<path d="M${x} 40 L${x} 44" stroke="#9fb0c4" stroke-width="1.4"/>`).join("")}
+    ${skSpark(86, 16, 6)}${skSpark(12, 84, 4)}`,
+  chest: `<ellipse class="skglow" cx="50" cy="38" rx="48" ry="40" fill="url(#skGlowGold)"/>
+    <path d="M18 42 L23 15 Q50 5 77 15 L82 42 Z" fill="url(#skWoodV)" ${skO()}/>
+    <path d="M30 42 L33.5 11.5 L40 9.8 L37 42 Z M70 42 L66.5 11.5 L60 9.8 L63 42 Z" fill="url(#skGold)" ${skO(2)}/>
+    <ellipse cx="50" cy="40" rx="36" ry="16" fill="#fff4b0" opacity=".85"/>
+    ${[[28, 45], [39, 40], [52, 37], [64, 40], [74, 45], [45, 47], [58, 47]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="url(#skGold)" ${skO(2)}/><circle cx="${x}" cy="${y}" r="3.8" fill="none" stroke="#b86a08" stroke-width="1.5"/>`).join("")}
+    <path d="M34 26 L40 33 L34 41 L28 33 Z" fill="url(#skRed)" ${skO(2)}/><path d="M66 24 L72 31 L66 39 L60 31 Z" fill="url(#skBlue)" ${skO(2)}/>
+    <path d="M50 18 L56 26 L50 34 L44 26 Z" fill="url(#skGreen)" ${skO(2)}/><path d="M48 22 L50 20 L52 22" stroke="#fff" stroke-width="1.6" fill="none"/>
+    <rect x="16" y="46" width="68" height="44" rx="5" fill="url(#skWoodV)" ${skO()}/>
+    <path d="M18 61 L82 61 M18 75 L82 75" stroke="#6e3a17" stroke-width="2.4"/>
+    <rect x="16" y="46" width="10" height="44" rx="3" fill="url(#skGold)" ${skO(2.5)}/><rect x="74" y="46" width="10" height="44" rx="3" fill="url(#skGold)" ${skO(2.5)}/>
+    <rect x="13" y="43" width="74" height="8" rx="3" fill="url(#skGold)" ${skO(2.5)}/>
+    <rect x="43" y="49" width="14" height="17" rx="3" fill="url(#skGold)" ${skO(2.5)}/><circle cx="50" cy="55" r="2.5" fill="${SK_INK}"/><rect x="49" y="56" width="2" height="5.5" fill="${SK_INK}"/>
+    ${skSpark(18, 18, 7)}${skSpark(84, 20, 6)}${skSpark(50, 4, 5, "#fff2a8")}`,
+  potion: `${skGlow("Green")}<rect x="42" y="14" width="16" height="19" fill="#e8f7ff" opacity=".7"/>
+    <circle cx="50" cy="64" r="30" fill="#e8f7ff" opacity=".45"/>
+    <path d="M23 55 Q36 49 50 55 Q64 61 77 55 A28.5 28.5 0 1 1 23 55 Z" fill="url(#skGreen)"/>
+    <path d="M23 55 Q36 49 50 55 Q64 61 77 55" stroke="#dcffa8" stroke-width="2.5" fill="none"/>
+    ${[[38, 70, 3.5], [58, 77, 2.5], [47, 83, 2], [63, 66, 3], [44, 61, 1.8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".75"/>`).join("")}
+    ${skSpark(55, 72, 6, "#f3ffd8")}
+    <path d="M29 57 Q29 46 39 41" stroke="#fff" stroke-width="5" fill="none" opacity=".9" stroke-linecap="round"/><circle cx="30.5" cy="65" r="2.6" fill="#fff" opacity=".9"/>
+    <circle cx="50" cy="64" r="30" fill="none" ${skO()}/><path d="M42 33.5 L42 14 M58 14 L58 33.5" ${skO(3)}/>
+    <rect x="37" y="28" width="26" height="7" rx="3.5" fill="#bfe7ff" ${skO(3)}/>
+    <rect x="39.5" y="4" width="21" height="12" rx="3" fill="url(#skWoodV)" ${skO(3)}/><path d="M44 7 L44 13 M50 7 L50 13 M56 7 L56 13" stroke="#7a4321" stroke-width="1.6"/>
+    <circle cx="69" cy="12" r="3.4" fill="#b8ff8a" ${skO(1.6)}/><circle cx="76" cy="5" r="2.4" fill="#b8ff8a" ${skO(1.4)}/><circle cx="66" cy="2" r="1.8" fill="#b8ff8a" ${skO(1.2)}/>
+    ${skSpark(18, 30, 6)}${skSpark(84, 40, 5)}`,
+  gem: `${skGlow("Purple")}<path d="M38 22 L62 22 L68 40 L32 40 Z" fill="#f6d6ff"/><path d="M30 22 L38 22 L32 40 L12 40 Z" fill="#dda2ff"/>
+    <path d="M62 22 L70 22 L88 40 L68 40 Z" fill="#a24bf0"/><path d="M12 40 L32 40 L50 92 Z" fill="#c070ff"/><path d="M32 40 L68 40 L50 92 Z" fill="#e5b3ff"/>
+    <path d="M68 40 L88 40 L50 92 Z" fill="#6a22b8"/><path d="M41 40 L50 92 L59 40 Z" fill="#fff" opacity=".25"/>
+    <path d="M32 40 L50 92 M68 40 L50 92 M12 40 L88 40 M38 22 L32 40 M62 22 L68 40" stroke="${SK_INK}" stroke-width="1.6" opacity=".55"/>
+    <path d="M40 25 L51 25 L47 36 L36.5 36 Z" fill="#fff" opacity=".9"/>
+    ${skOut("M30 22 L70 22 L88 40 L50 92 L12 40 Z", 3.8)}${skSpark(66, 30, 6)}${skSpark(16, 18, 7)}${skSpark(86, 70, 6)}${skSpark(24, 76, 4, "#f6dcff")}`,
+  bolt: `${skGlow("Blue")}<path d="M14 22 L23 29 L16 32 L25 39" stroke="#7cf5ff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80 68 L89 62 L85 73 L94 70" stroke="#7cf5ff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M58 2 L22 54 L46 54 L35 98 L80 40 L55 40 L69 2 Z" fill="#fff6a0" opacity=".6" transform="translate(50 50) scale(1.12) translate(-50 -50)"/>
+    <path d="M58 2 L22 54 L46 54 L35 98 L80 40 L55 40 L69 2 Z" fill="url(#skGold)"/>
+    <path d="M69 2 L55 40 L80 40 L35 98 L58 46 L46 46 Z" fill="#e08a10" opacity=".45"/>
+    <path d="M57 8 L30 50 L42 50" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+    ${skOut("M58 2 L22 54 L46 54 L35 98 L80 40 L55 40 L69 2 Z", 4)}${skSpark(84, 16, 7)}${skSpark(16, 80, 6, "#c8fbff")}`,
+  truck: `${skGlow("Red")}<circle cx="27" cy="20" r="4" fill="#c9ced8" ${skO(1.6)}/><circle cx="21" cy="12" r="3" fill="#c9ced8" ${skO(1.4)}/>
+    <path d="M26 60 L31 56 L21 52 L31 48 L23 44 M74 60 L79 56 L69 52 L79 48 L71 44" stroke="url(#skGold)" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+    <rect x="29" y="25" width="5.5" height="15" rx="1.5" fill="url(#skSteel)" ${skO(2)}/>
+    <path d="M7 56 L11 41 L33 38 L42 21 L70 21 L80 38 L93 40 L95 56 Z" fill="url(#skRed)" ${skO()}/>
+    <path d="M45 25 L55 25 L55 37 L38 37 Z" fill="#bfe7ff" ${skO(2.5)}/><path d="M59 25 L68 25 L76 37 L59 37 Z" fill="#bfe7ff" ${skO(2.5)}/>
+    <path d="M47 28 L44 34 M62 28 L60 33" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M13 51 Q22 44 30 48 Q36 41 44 47 Q52 40 61 46 Q70 41 78 47 Q70 51 60 51 Q48 53 36 52 Q24 55 13 51 Z" fill="url(#skGold)" ${skO(1.6)}/>
+    <rect x="46" y="16" width="5" height="4" rx="1" fill="#ffd84d" ${skO(1.4)}/><rect x="54" y="16" width="5" height="4" rx="1" fill="#ffd84d" ${skO(1.4)}/><rect x="62" y="16" width="5" height="4" rx="1" fill="#ffd84d" ${skO(1.4)}/>
+    <rect x="89" y="43" width="6" height="5" rx="1.5" fill="#fff7b0" ${skO(2)}/><path d="M96 41 L100 38 M97 46 L101 46" stroke="#fff7b0" stroke-width="2" stroke-linecap="round"/>
+    ${[[27, 76], [73, 76]].map(([x, y]) => `${Array.from({ length: 12 }, (_, i) => `<rect x="-3.5" y="-20" width="7" height="6" rx="1.5" fill="#2b2b3a" ${skO(1.8)} transform="translate(${x} ${y}) rotate(${i * 30})"/>`).join("")}
+      <circle cx="${x}" cy="${y}" r="17" fill="#34344a" ${skO()}/><circle cx="${x}" cy="${y}" r="9" fill="url(#skSteel)" ${skO(2.5)}/>
+      ${[0, 72, 144, 216, 288].map(a => `<circle cx="${(x + 5.5 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(y + 5.5 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="1.3" fill="${SK_INK}"/>`).join("")}
+      <circle cx="${x}" cy="${y}" r="3" fill="url(#skGold)" ${skO(1.4)}/><path d="M${x - 12} ${y - 7} Q${x - 9} ${y - 12} ${x - 4} ${y - 14}" stroke="#6e6e88" stroke-width="2" fill="none" stroke-linecap="round"/>`).join("")}
+    ${skSpark(88, 14, 6)}`,
+  ufo: `${skGlow("Green")}<path d="M38 60 L18 99 L82 99 L62 60 Z" fill="url(#skBeam)"/>
+    ${[[30, 88], [62, 80], [48, 94], [70, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join("")}
+    <ellipse cx="50" cy="61" rx="18" ry="5.5" fill="url(#skDark)" ${skO(2.5)}/>
+    <path d="M30 46 Q30 17 50 17 Q70 17 70 46 Z" fill="#bfe7ff" opacity=".7"/>
+    <path d="M44 27 L41 20 M56 27 L59 20" ${skO(2)}/><circle cx="41" cy="19" r="2.4" fill="#ffd84d" ${skO(1.6)}/><circle cx="59" cy="19" r="2.4" fill="#ffd84d" ${skO(1.6)}/>
+    <ellipse cx="50" cy="36" rx="10" ry="11" fill="url(#skGreen)" ${skO(2.2)}/>
+    <ellipse cx="45.5" cy="35" rx="3.2" ry="4.8" transform="rotate(-25 45.5 35)" fill="${SK_INK}"/><ellipse cx="54.5" cy="35" rx="3.2" ry="4.8" transform="rotate(25 54.5 35)" fill="${SK_INK}"/>
+    <circle cx="44.5" cy="33.5" r="1.1" fill="#fff"/><circle cx="53.5" cy="33.5" r="1.1" fill="#fff"/><path d="M47 42 Q50 44 53 42" stroke="${SK_INK}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M36 40 Q36 26 46 21" stroke="#fff" stroke-width="3" fill="none" opacity=".9" stroke-linecap="round"/>
+    ${skOut("M30 46 Q30 17 50 17 Q70 17 70 46", 3)}
+    <ellipse cx="50" cy="51" rx="45" ry="13" fill="url(#skSteel)" ${skO()}/>
+    <path d="M8 49 Q50 40 92 49" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8"/>
+    ${[[17, 54.5, "#ffd84d"], [29, 58, "#ff5fa2"], [42, 59.8, "#7cf5ff"], [58, 59.8, "#ffd84d"], [71, 58, "#ff5fa2"], [83, 54.5, "#7cf5ff"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="5" fill="${c}" opacity=".35"/><circle cx="${x}" cy="${y}" r="3.2" fill="${c}" ${skO(1.5)}/>`).join("")}
+    ${skSpark(14, 20, 6)}${skSpark(88, 26, 5)}`,
+  shark: `${skGlow("Blue")}<g transform="rotate(-12 50 50)">
+    <path d="M46 28 Q52 8 65 3 Q60 16 64 29 Z" fill="url(#skShark)" ${skO(3)}/>
+    <path d="M8 46 Q22 26 50 26 Q74 26 88 40 L99 29 Q96 46 99 63 L88 54 Q72 70 46 68 Q24 66 8 46 Z" fill="url(#skShark)"/>
+    <path d="M12 50 Q26 64 46 66 Q66 66 84 56 Q62 59 44 57 Q26 55 12 50 Z" fill="#f4f8fc"/>
+    <path d="M30 31 Q46 26.5 62 28.5" stroke="#fff" stroke-width="2.6" fill="none" opacity=".7" stroke-linecap="round"/>
+    <path d="M52 39 Q50 45 52 51 M57 39 Q55 45 57 51 M62 39 Q60 45 62 51" stroke="#3e5874" stroke-width="2" fill="none" stroke-linecap="round"/>
+    ${skOut("M8 46 Q22 26 50 26 Q74 26 88 40 L99 29 Q96 46 99 63 L88 54 Q72 70 46 68 Q24 66 8 46 Z")}
+    <path d="M7 45 Q18 40 30 45 Q19 55 10 51 Z" fill="#7a1020" ${skO(2.5)}/>
+    <path d="M11 44 L13 48 L15.5 43.5 Z M17.5 42.8 L19.5 47 L22 42.9 Z M24 43.4 L25.5 47.3 L27.5 44.2 Z M13 51.6 L15.5 48 L17.5 52.3 Z M19.5 52.4 L22 48.7 L24 51.6 Z" fill="#fff" ${skO(1)}/>
+    <path d="M44 62 Q40 76 30 82 Q46 80 57 64 Z" fill="url(#skShark)" ${skO(3)}/>
+    <circle cx="34" cy="38" r="3.6" fill="${SK_INK}"/><circle cx="33" cy="37" r="1.2" fill="#fff"/><path d="M27.5 32.5 L40 35" stroke="${SK_INK}" stroke-width="3.2" stroke-linecap="round"/></g>
+    <path d="M2 86 Q12 78 22 86 Q32 94 42 86 Q52 78 62 86 Q72 94 82 86 Q91 79 99 86 L99 99 L2 99 Z" fill="url(#skBlue)" ${skO(3)}/>
+    <path d="M10 86 Q16 82 22 86 M50 86 Q56 82 62 86" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    ${[[16, 74, 3], [82, 72, 2.6], [90, 80, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#c4f1ff" ${skO(1.4)}/>`).join("")}${skSpark(86, 12, 6)}`,
+  wand: `${skGlow("Purple")}<path d="M52 22 Q34 8 22 20 Q12 34 28 38" stroke="#f0c9ff" stroke-width="3.5" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/>
+    <g transform="rotate(40 45 65)"><rect x="40" y="34" width="10" height="62" rx="5" fill="url(#skDark)" ${skO()}/>
+      <path d="M43 42 L43 88" stroke="#8b85b8" stroke-width="2" stroke-linecap="round"/>
+      <rect x="38.5" y="34" width="13" height="8" rx="3" fill="url(#skGold)" ${skO(2.5)}/><rect x="38.5" y="86" width="13" height="8" rx="3" fill="url(#skGold)" ${skO(2.5)}/></g>
+    <path d="${skStar(67, 31, 25, 10.5)}" fill="#fff2a8" opacity=".55" transform="translate(67 31) scale(1.18) translate(-67 -31)"/>
+    <path d="${skStar(67, 31, 24, 10)}" fill="url(#skGold)" ${skO()}/>
+    <path d="M60 22 L66 14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+    ${skSpark(24, 16, 6, "#7cf5ff")}${skSpark(92, 10, 5, "#ff9ade")}${skSpark(90, 56, 6, "#fff2a8")}${skSpark(46, 6, 4)}${skSpark(14, 46, 4, "#ff9ade")}`,
+  controller: (() => {
+    const body = "M22 34 Q50 28 78 34 Q92 36 96 58 Q100 80 86 82 Q76 84 70 70 Q50 66 30 70 Q24 84 14 82 Q0 80 4 58 Q8 36 22 34 Z";
+    return `${skGlow("Blue")}<path d="${body}" fill="url(#skPurple)"/><path d="M18 40 Q50 32 82 40" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+      <rect x="42" y="36" width="16" height="3.5" rx="1.75" fill="#7cf5ff" ${skO(1.2)}/>
+      <path d="M22.5 43 L29.5 43 L29.5 49 L35.5 49 L35.5 56 L29.5 56 L29.5 62 L22.5 62 L22.5 56 L16.5 56 L16.5 49 L22.5 49 Z" fill="#26204a" ${skO(2.2)}/>
+      <path d="M26 45.5 L27.8 48 L24.2 48 Z" fill="#9fb0c4"/>
+      ${[[75, 44, "#ffd84d"], [83, 52, "#ff5f6a"], [75, 60, "#4cd964"], [67, 52, "#4cb8f7"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="5" fill="${c}" ${skO(2)}/><circle cx="${x - 1.6}" cy="${y - 1.6}" r="1.4" fill="#fff" opacity=".9"/>`).join("")}
+      <circle cx="40" cy="62" r="6.5" fill="url(#skDark)" ${skO(2.5)}/><circle cx="40" cy="62" r="3.5" fill="#625d8a"/><circle cx="60" cy="62" r="6.5" fill="url(#skDark)" ${skO(2.5)}/><circle cx="60" cy="62" r="3.5" fill="#625d8a"/>
+      <rect x="43" y="46" width="5" height="3" rx="1.5" fill="#26204a"/><rect x="52" y="46" width="5" height="3" rx="1.5" fill="#26204a"/>
+      ${skOut(body)}${skSpark(86, 16, 7)}${skSpark(14, 18, 5)}`;
+  })(),
+  pirate: `${skGlow("Red")}<rect x="11" y="6" width="7" height="92" rx="3.5" fill="url(#skWood)" ${skO(3)}/><circle cx="14.5" cy="6" r="5" fill="url(#skGold)" ${skO(2.5)}/>
+    <path d="M18 12 Q40 3 60 12 Q78 21 95 12 L90 25 L96 35 L89 47 L95 62 Q78 70 60 62 Q40 53 18 62 Z" fill="url(#skDark)" ${skO()}/>
+    <path d="M22 18 Q40 11 58 18" stroke="#fff" stroke-width="2.5" fill="none" opacity=".3" stroke-linecap="round"/>
+    ${skBone(40, 24, 72, 50)}${skBone(72, 24, 40, 50)}
+    <circle cx="56" cy="31" r="12" fill="${SK_BONE}" ${skO(2.5)}/><rect x="49" y="37" width="14" height="9" rx="3" fill="${SK_BONE}" ${skO(2.5)}/>
+    <circle cx="56" cy="31" r="10.5" fill="${SK_BONE}"/>
+    <circle cx="51.5" cy="31" r="3.4" fill="${SK_INK}"/><circle cx="60.5" cy="31" r="3.4" fill="${SK_INK}"/><path d="M56 35 L54 38.4 L58 38.4 Z" fill="${SK_INK}"/>
+    <path d="M53 40.5 L53 45.5 M56 40.5 L56 45.5 M59 40.5 L59 45.5" stroke="${SK_INK}" stroke-width="1.5"/>${skSpark(86, 80, 6)}${skSpark(36, 82, 4)}`,
+};
+const stkArt = em => { if (!String(em).startsWith("svg:")) return em; skDefs(); return `<svg class="stksvg" viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true">${STK_SVG[em.slice(4)] || ""}</svg>`; };
 const $ = (s, el = document) => el.querySelector(s);
 const rand = (a, b) => a + Math.random() * (b - a);
 const ri = (a, b) => Math.floor(rand(a, b + 1));
@@ -1529,7 +1786,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "32 (Dec 6, shorter brain breaks for Keira)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "33 (Dec 6, cooler sticker art and epic stickers)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -1842,18 +2099,18 @@ function reward(lead, next) {
   const have = store.get("stickers", []);
   store.set("stars", store.get("stars", 0) + 1);
   const left = stickerSet().filter(s => !have.includes(s[0])), arms = left.filter(s => s[2]);
-  const s = left.length ? pick(arms.length && Math.random() < .7 ? arms : left) : null; // weapons first, most of the time
+  const s = left.length ? pick(arms.length && Math.random() < .7 ? arms : left) : null; // weapons and epic stickers first, most of the time
   if (s) { have.push(s[0]); store.set("stickers", have); }
   const ov = document.createElement("div");
   ov.className = "reward";
-  ov.innerHTML = `<div class="rcard${s && s[2] ? " weapon" : ""}"><div class="big">${s ? stkArt(s[0]) : "⭐"}</div><div class="rt">${s ? (s[2] ? "⚔️ New weapon!" : "New sticker!") : "You earned a star!"}</div>${s ? spellHTML(s[1]) : ""}<div class="rquiz" hidden></div></div>`;
+  ov.innerHTML = `<div class="rcard${s && s[2] ? (s[2] === 2 ? " epic" : " weapon") : ""}"><div class="big">${s ? stkArt(s[0]) : "⭐"}</div><div class="rt">${s ? (s[2] === 2 ? "✨ Epic sticker!" : s[2] ? "⚔️ New weapon!" : "New sticker!") : "You earned a star!"}</div>${s ? spellHTML(s[1]) : ""}<div class="rquiz" hidden></div></div>`;
   stage.appendChild(ov);
   sfx.yay(); celebrate();
   let closed = false;
   const close = () => { if (closed) return; closed = true; ov.remove(); if (next) next(); };
   if (!s) { say(lead, "You earned a star!"); const t0 = performance.now(); ov.addEventListener("pointerdown", () => { if (performance.now() - t0 > 1500) close(); }); later(close, 3200); return; }
   // The sticker's name is read and spelled with each letter lighting up, then they spell it themselves.
-  const total = spellAloud($(".sword", ov), [lead, s[2] ? "You earned a weapon!" : "You earned a sticker!"], s[1]);
+  const total = spellAloud($(".sword", ov), [lead, s[2] === 2 ? "You earned an epic sticker!" : s[2] ? "You earned a weapon!" : "You earned a sticker!"], s[1]);
   later(() => spellQuiz(ov, s[1], close), total * 1000 + 400);
 }
 // Sticker spelling test, right after the word was spelled for them.
@@ -6389,9 +6646,9 @@ function gameBook(root) {
   const set = stickerSet(), got = set.filter(([em]) => have.includes(em)).length;
   root.innerHTML = `<div class="field book"><div class="bookhead">${got} of ${set.length} stickers</div><div class="bookgrid"></div></div>`;
   const gridEl = $(".bookgrid", root);
-  set.forEach(([em, name]) => {
+  set.forEach(([em, name, kind]) => {
     const got = have.includes(em), b = document.createElement("button");
-    b.className = "stk" + (got ? "" : " locked"); b.innerHTML = `<span>${stkArt(em)}</span>`; b.setAttribute("aria-label", got ? name : "locked sticker");
+    b.className = "stk" + (got ? "" : " locked") + (kind === 2 ? " epic" : kind ? " rare" : ""); b.innerHTML = `<span>${stkArt(em)}</span>`; b.setAttribute("aria-label", got ? name : "locked sticker");
     b.addEventListener("click", () => { if (got) { replay(b, "hop"); sfx.tap(); say(name); } else { sfx.boop(); say("Play games to win stickers!"); } });
     gridEl.appendChild(b);
   });
