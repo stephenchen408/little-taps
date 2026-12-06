@@ -212,6 +212,16 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .qtile:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .qtile.used { visibility: hidden; }
 .qtile.hint { animation: glow 1s ease-in-out infinite; }
+.qtile.ok { background: linear-gradient(#B4F0A8, var(--leaf)); }
+.qtile.fade { opacity: .3; }
+.rcard .rname { font-size: clamp(1.6rem, 7vw, 2.6rem); font-weight: 800; color: var(--ink); text-transform: capitalize; }
+.rcard.abc .rname { font-size: clamp(1.1rem, 5vw, 1.6rem); }
+.abc .qtile { width: min(78px, 20vw); height: min(78px, 20vw); font-size: min(2.6rem, 11vw); }
+.abc .qtile.pic { font-size: min(2.8rem, 12vw); }
+.abcpair { display: flex; gap: .35em; justify-content: center; align-items: baseline; border: 0; background: none; padding: 0; font: 800 clamp(3.2rem, 15vw, 6rem)/1 "Baloo 2", sans-serif; color: var(--ink); cursor: pointer; }
+.abcpair span:last-child { color: #3D9BFF; }
+.abcwords { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; font-weight: 800; font-size: clamp(1rem, 4.6vw, 1.35rem); }
+.abcwords u { text-decoration: none; color: #FF5A4E; font-size: 1.25em; }
 .qbtns button { padding: 8px 16px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 800; font-size: 1rem; box-shadow: 0 3px 0 var(--ink); }
 .qbtns .qdone { background: linear-gradient(#B4F0A8, var(--leaf)); font-size: 1.2rem; padding: 10px 24px; }
 .confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
@@ -961,6 +971,18 @@ window.LT = (() => {
     ["P","pig","🐷"],["Q","queen","👸"],["R","rainbow","🌈"],["S","sun","☀️"],["T","tree","🌳"],
     ["U","umbrella","☂️"],["V","violin","🎻"],["W","whale","🐳"],["X","x-ray","🩻"],["Y","yarn","🧶"],["Z","zebra","🦓"],
   ];
+  // Little kid's letter practice after each sticker: words that start with each letter's usual sound (short vowels; X is at the end).
+  const ABC_WORDS = {
+    A: [["apple","🍎"],["ant","🐜"],["alligator","🐊"]], B: [["banana","🍌"],["ball","⚽"],["bear","🐻"]], C: [["cat","🐱"],["car","🚗"],["cake","🎂"]],
+    D: [["dog","🐶"],["duck","🦆"],["drum","🥁"]], E: [["elephant","🐘"],["egg","🥚"],["envelope","✉️"]], F: [["fish","🐟"],["frog","🐸"],["fox","🦊"]],
+    G: [["grapes","🍇"],["goat","🐐"],["gift","🎁"]], H: [["horse","🐴"],["hat","🎩"],["house","🏠"]], I: [["insect","🐞"],["iguana","🦎"],["igloo","🧊"]],
+    J: [["juice","🧃"],["jeans","👖"],["jet","🛩️"]], K: [["key","🔑"],["kite","🪁"],["kangaroo","🦘"]], L: [["lion","🦁"],["leaf","🍃"],["lemon","🍋"]],
+    M: [["moon","🌙"],["monkey","🐵"],["mouse","🐭"]], N: [["nose","👃"],["nut","🥜"],["net","🥅"]], O: [["octopus","🐙"],["otter","🦦"],["ox","🐂"]],
+    P: [["pig","🐷"],["pizza","🍕"],["panda","🐼"]], Q: [["queen","👸"],["question","❓"]], R: [["rainbow","🌈"],["rabbit","🐰"],["robot","🤖"]],
+    S: [["sun","☀️"],["snake","🐍"],["sock","🧦"]], T: [["tree","🌳"],["tiger","🐯"],["turtle","🐢"]], U: [["umbrella","☂️"],["up","⬆️"],["upside down","🙃"]],
+    V: [["violin","🎻"],["volcano","🌋"],["van","🚐"]], W: [["whale","🐳"],["watermelon","🍉"],["worm","🪱"]], X: [["fox","🦊"],["box","📦"],["six","6️⃣"]],
+    Y: [["yarn","🧶"],["yo-yo","🪀"],["yellow","🟡"]], Z: [["zebra","🦓"],["zero","0️⃣"],["zipper","🤐"]],
+  };
   const ONES = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
   const TENS = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
   const numWords = n => n < 20 ? ONES[n] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : "") : "one hundred";
@@ -1334,6 +1356,14 @@ window.LT = (() => {
       add("pop:" + L1, `Pop every ${nm}! Big and little!`);
       add("starts:" + L1, `${cap(word)}. What letter does ${word} start with?`); add("startsWith:" + L1, `${cap(word)} starts with ${nm}!`);
     });
+    Object.entries(ABC_WORDS).forEach(([L1, ws]) => {
+      const nm = LN[L1], list = ws.map(w => w[0]);
+      ws.forEach(([w]) => add(w));
+      const said = list.length > 2 ? list.slice(0, -1).join(", ") + ", and " + list[list.length - 1] : list.join(" and ");
+      add("sound:" + L1, L1 === "X" ? `${cap(nm)} is at the end of ${said}!` : `${cap(nm)} is for ${said}! Hear how they start?`);
+      add("startq:" + L1, L1 === "X" ? `Which one ends with ${nm}?` : `Which one starts with ${nm}?`);
+    });
+    ["Letter time!", "and"].forEach(p => add(p));
     COLORS.forEach(c => add(c.n));
     SHAPE_INFO.forEach(([n, sides]) => { add(n); if (sides) add("sides:" + n, `${cap(an(n))} ${n} has ${numWords(sides)} sides!`); });
     [...SPELL3, ...SPELL4].forEach(([w]) => { add(w); add("spell:" + w, `Can you spell ${w}?`); });
@@ -1371,7 +1401,7 @@ window.LT = (() => {
     Object.entries(COUNTBY).forEach(([n, w]) => add("countby:" + n, `Count by ${w}!`));
     return L;
   }
-  return { READING, VOCAB_QA2, PRO_SPELL2, VOCAB_QA, SCI_FACTS, MISSIONS, missionText, PRO_WORDS, PRO_SPELL, OPPOSITES, SYNONYMS, PLURALS, SYLLABLES, ANIMAL_INFO, SCI_CLASSES, WORD_PROBLEMS, COUNTBY, LADDERS, GOODS, COIN_NAMES, COLORS, LN, LETTERS, numWords, an, cap, PRAISE, SPELL3, SPELL4, RHYMES, SIGHT, CRITTERS, PLACES, ASK_PLACES, SHAPE_INFO,
+  return { READING, VOCAB_QA2, PRO_SPELL2, VOCAB_QA, SCI_FACTS, MISSIONS, missionText, PRO_WORDS, PRO_SPELL, OPPOSITES, SYNONYMS, PLURALS, SYLLABLES, ANIMAL_INFO, SCI_CLASSES, WORD_PROBLEMS, COUNTBY, LADDERS, GOODS, COIN_NAMES, COLORS, LN, LETTERS, ABC_WORDS, numWords, an, cap, PRAISE, SPELL3, SPELL4, RHYMES, SIGHT, CRITTERS, PLACES, ASK_PLACES, SHAPE_INFO,
     VEHICLE_INFO, STICKERS, PRO_STICKERS, LOOT, PAIR_PICS, STAMPS, SEQS, range, voiceLines };
 })();
 </script>
@@ -1379,7 +1409,7 @@ window.LT = (() => {
 <script>
 (() => {
 "use strict";
-const { READING, VOCAB_QA2, PRO_SPELL2, VOCAB_QA, SCI_FACTS, MISSIONS, missionText, PRO_WORDS, PRO_SPELL, OPPOSITES, SYNONYMS, PLURALS, SYLLABLES, ANIMAL_INFO, SCI_CLASSES, WORD_PROBLEMS, LADDERS, GOODS, COLORS, LETTERS, PRAISE, SPELL3, SPELL4, RHYMES, SIGHT, CRITTERS, PLACES, ASK_PLACES, SHAPE_INFO, VEHICLE_INFO, STICKERS, PRO_STICKERS, LOOT, PAIR_PICS, STAMPS, SEQS, range } = window.LT;
+const { READING, VOCAB_QA2, PRO_SPELL2, VOCAB_QA, SCI_FACTS, MISSIONS, missionText, PRO_WORDS, PRO_SPELL, OPPOSITES, SYNONYMS, PLURALS, SYLLABLES, ANIMAL_INFO, SCI_CLASSES, WORD_PROBLEMS, LADDERS, GOODS, COLORS, LETTERS, ABC_WORDS, PRAISE, SPELL3, SPELL4, RHYMES, SIGHT, CRITTERS, PLACES, ASK_PLACES, SHAPE_INFO, VEHICLE_INFO, STICKERS, PRO_STICKERS, LOOT, PAIR_PICS, STAMPS, SEQS, range } = window.LT;
 const stickerSet = () => PRO ? PRO_STICKERS : STICKERS;
 // Drawn stickers: weapons with no emoji, plus the "epic" stickers (cool things that aren't weapons).
 // Each is 100x100, sized 1em so it scales like an emoji. Shading comes from shared gradients in one hidden <svg> (skDefs).
@@ -1802,7 +1832,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "33 (Dec 6, cooler sticker art and epic stickers)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "34 (Dec 6, letter time for Luka after stickers)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -2119,17 +2149,99 @@ function reward(lead, next) {
   if (s) { have.push(s[0]); store.set("stickers", have); }
   const ov = document.createElement("div");
   ov.className = "reward";
-  ov.innerHTML = `<div class="rcard${s && s[2] ? (s[2] === 2 ? " epic" : " weapon") : ""}"><div class="big">${s ? stkArt(s[0]) : "⭐"}</div><div class="rt">${s ? (s[2] === 2 ? "✨ Epic sticker!" : s[2] ? "⚔️ New weapon!" : "New sticker!") : "You earned a star!"}</div>${s ? spellHTML(s[1]) : ""}<div class="rquiz" hidden></div></div>`;
+  ov.innerHTML = `<div class="rcard${s && s[2] ? (s[2] === 2 ? " epic" : " weapon") : ""}"><div class="big">${s ? stkArt(s[0]) : "⭐"}</div><div class="rt">${s ? (s[2] === 2 ? "✨ Epic sticker!" : s[2] ? "⚔️ New weapon!" : "New sticker!") : "You earned a star!"}</div>${s ? (PRO ? spellHTML(s[1]) : `<div class="rname">${s[1]}</div>`) : ""}<div class="rquiz" hidden></div></div>`;
   stage.appendChild(ov);
   sfx.yay(); celebrate();
   let closed = false;
   const close = () => { if (closed) return; closed = true; ov.remove(); if (next) next(); };
   if (!s) { say(lead, "You earned a star!"); const t0 = performance.now(); ov.addEventListener("pointerdown", () => { if (performance.now() - t0 > 1500) close(); }); later(close, 3200); return; }
-  // The sticker's name is read and spelled with each letter lighting up, then they spell it themselves.
-  const total = spellAloud($(".sword", ov), [lead, s[2] === 2 ? "You earned an epic sticker!" : s[2] ? "You earned a weapon!" : "You earned a sticker!"], s[1]);
+  const earned = s[2] === 2 ? "You earned an epic sticker!" : s[2] ? "You earned a weapon!" : "You earned a sticker!";
+  if (!PRO) {
+    // Little kid: no spelling yet. He hears the sticker's name, then practices one letter: big and little, and its sound.
+    const parts = [lead, earned, P(.3), s[1]], times = partTimes(parts);
+    say(...parts);
+    later(() => letterQuiz(ov, pickAbc(s[1]), close), times[times.length - 1] * 1000 + 500);
+    return;
+  }
+  // Big kids: the sticker's name is read and spelled with each letter lighting up, then they spell it themselves.
+  const total = spellAloud($(".sword", ov), [lead, earned], s[1]);
   later(() => spellQuiz(ov, s[1], close), total * 1000 + 400);
 }
-// Sticker spelling test, right after the word was spelled for them.
+// Which letter the little kid practices next: the one he hasn't seen for the longest, with letters he missed coming back sooner,
+// and a small nudge toward the first letter of the sticker he just won. Over a few weeks every letter keeps coming around.
+function pickAbc(word) {
+  const st = store.get("abcStat", {}), r = st.r || 0, first = String(word)[0].toUpperCase();
+  let best = "A", top = -Infinity;
+  Object.keys(ABC_WORDS).forEach(L => {
+    const x = st[L] || { last: -99, miss: 0 }, v = (r - x.last) + x.miss * 6 + (L === first ? 3 : 0) + Math.random();
+    if (v > top) { top = v; best = L; }
+  });
+  return best;
+}
+// Letters that look alike, used as the wrong choices so he really looks.
+const ABC_LOOKALIKE = { b: "dpq", d: "bpq", p: "qbd", q: "pdg", m: "nw", n: "mhu", u: "nv", w: "mv", i: "lj", l: "it", h: "nk", f: "tj", t: "fl", g: "qy", y: "vg", v: "wy",
+  c: "eo", e: "ca", a: "eo", o: "ca", s: "zc", z: "sx", r: "nh", k: "hx", x: "kz", j: "ig", B: "DPR", D: "BOP", P: "RBF", R: "PBK", E: "FB", F: "EP", M: "NW", N: "MH",
+  W: "MV", V: "WY", O: "QC", Q: "OG", C: "GO", G: "CQ", I: "LT", L: "IT", T: "IL", U: "VO", K: "XR", X: "KY", Y: "VX", H: "NA", A: "HV", S: "ZG", Z: "SN", J: "IL" };
+// The little kid's letter turn after a sticker: hear the letter and three words that start with its sound,
+// find big L, find little l, then pick the picture that starts with it. A wrong tap says what he picked and the right tile glows after two.
+function letterQuiz(ov, L, done) {
+  if (!ov.isConnected) return;
+  const card = $(".rcard", ov), q = $(".rquiz", ov), lo = L.toLowerCase(), words = ABC_WORDS[L], endX = L === "X";
+  const others = Object.entries(ABC_WORDS).filter(([K]) => K !== L).flatMap(([, ws]) => ws).filter(([w], i, all) => (endX ? !w.includes("x") : w[0].toUpperCase() !== L) && all.findIndex(o => o[0] === w) === i);
+  const target = pick(words);
+  const decoys = (pool, n) => shuffle(pool).slice(0, n);
+  const lookalikes = c => [...(ABC_LOOKALIKE[c] || "")].filter(x => x !== c);
+  const letterOpts = c => { const same = c === c.toUpperCase() ? "ABCDEFGHIJKLMNOPRSTUVWYZ" : "abcdefghijklmnoprstuvwyz";
+    const near = decoys(lookalikes(c), 1), far = decoys([...same].filter(x => x !== c && !near.includes(x)), 2 - near.length); return shuffle([c, ...near, ...far]); };
+  const STEPS = [
+    { ask: ["Find", "big " + L], answer: L, opts: letterOpts(L), name: x => "big " + x.toUpperCase(), concept: "Big and little letters" },
+    { ask: ["Find", "little " + L], answer: lo, opts: letterOpts(lo), name: x => "little " + x.toUpperCase(), concept: "Big and little letters" },
+    { ask: ["startq:" + L], answer: target[0], opts: shuffle([target, ...decoys(others, 2)]).map(w => w[0]), name: x => x, concept: "Beginning sounds" },
+  ];
+  const emOf = w => (words.find(x => x[0] === w) || others.find(x => x[0] === w))[1];
+  let step = 0, wrongHere = 0, missed = false, finished = false, busy = true;
+  card.classList.add("quizzing", "abc");
+  q.hidden = false;
+  q.innerHTML = `<b class="qt">🔤 Letter time!</b><button class="abcpair" aria-label="Hear the letter"><span>${L}</span><span>${lo}</span></button>
+    <div class="abcwords">${words.map(([w, em]) => `<span>${em} ${endX ? w.replace("x", "<u>x</u>") : `<u>${w[0]}</u>${w.slice(1)}`}</span>`).join("")}</div>
+    <div class="qtiles"></div><div class="qbtns"><button class="qhear" aria-label="Hear it again">🔊 Hear it</button></div>`;
+  const tilesEl = $(".qtiles", q), intro = ["Letter time!", P(.3), "sound:" + L];
+  $(".abcpair", q).addEventListener("click", () => { if (!finished) say("big " + L, "and", "little " + L, P(.3), "sound:" + L); });
+  $(".qhear", q).addEventListener("click", () => { if (!finished) say(...STEPS[step].ask); });
+  function show() {
+    const st = STEPS[step]; wrongHere = 0; busy = false;
+    tilesEl.innerHTML = st.opts.map(o => `<button class="qtile${step === 2 ? " pic" : ""} pop-in" data-v="${o}">${step === 2 ? emOf(o) : o}</button>`).join("");
+    tilesEl.querySelectorAll(".qtile").forEach(t => t.addEventListener("pointerdown", e => { e.preventDefault(); tap(t); }));
+  }
+  function tap(t) {
+    if (busy || finished) return;
+    const st = STEPS[step], v = t.dataset.v;
+    if (v !== st.answer) {
+      if (!wrongHere) { missed = true; logAnswer("s", "letters", { ask: st.ask, answer: st.answer, _lv: 0, _concept: st.concept }, false, v); }
+      wrongHere++; replay(t, "wiggle"); sfx.boop(); say("That's", st.name(v), P(.2), ...st.ask);
+      if (wrongHere >= 2) { const h = [...tilesEl.children].find(x => x.dataset.v === st.answer); if (h) h.classList.add("hint"); }
+      return;
+    }
+    if (!wrongHere) logAnswer("s", "letters", { ask: st.ask, answer: st.answer, _lv: 0, _concept: st.concept }, true, v);
+    busy = true; t.classList.add("ok"); replay(t, "hop"); sfx.note(step + 3);
+    [...tilesEl.children].forEach(x => x !== t && x.classList.add("fade"));
+    const said = [st.name(v)];
+    if (step < STEPS.length - 1) { step++; say(...said, P(.4), ...STEPS[step].ask); later(show, 900); return; }
+    win(said);
+  }
+  function win(said) {
+    finished = true; sfx.yay(); celebrate();
+    const st = store.get("abcStat", {}), x = st[L] || { miss: 0 };
+    st.r = (st.r || 0) + 1; st[L] = { last: st.r, miss: missed ? Math.min(3, x.miss + 1) : Math.max(0, x.miss - 1) }; store.set("abcStat", st);
+    say(...said, P(.4), "big " + L, "and", "little " + L, P(.2), pick(PRAISE));
+    $(".qbtns", q).innerHTML = `<button class="qdone">Done ▶</button>`;
+    $(".qdone", q).addEventListener("click", done);
+    later(done, 5000);
+  }
+  say(...intro, P(.4), ...STEPS[0].ask);
+  later(show, Math.max(1200, partTimes(intro).slice(-1)[0] * 1000));
+}
+// Sticker spelling test (big kids), right after the word was spelled for them.
 // Big kids: the word hides; they fill every slot, then correct letters stay (green) and wrong ones go blank to try again.
 //   From the second check on, each miss also reveals one letter as a clue, so nobody gets stuck.
 // Little kid: the word stays as a model and he copies it letter by letter; the right tile glows after two wrong taps.
