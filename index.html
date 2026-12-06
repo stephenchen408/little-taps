@@ -1529,7 +1529,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "30 (Dec 5, Merge, Ninja Duel and Castle games)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "31 (Dec 6, real fruit shapes in Merge)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -6421,12 +6421,41 @@ function gameMerge(root, tools) {
   const setChip = () => { chip.textContent = `⭐ ${score}`; };
   function layout() {
     ({ W, H } = fit());
-    // The next animal waits beside the jar when there is room (landscape), otherwise above the held one.
+    // The next fruit waits beside the jar when there is room (landscape), otherwise above the held one.
     let head = .3; S = Math.min(W * .94, (H - 10) / (head + JH + FOOT)); side = (W - S) / 2 > S * .22;
     if (!side) { head = .44; S = Math.min(W * .94, (H - 10) / (head + JH + FOOT)); }
     jx = (W - S) / 2; jy = (H - (head + JH + FOOT) * S) / 2 + head * S;
   }
   const sprite = emojiSprite;
+  // Each fruit is drawn as its own shape (no bubble). Emoji fill their box differently on each device, so measure the
+  // visible part of each glyph once and size it to fill its circle.
+  const fits = new Map(), imgs = new Map();
+  function fitOf(em) {
+    let f = fits.get(em); if (f) return f;
+    const n = 96, d = n * 1.6, c = document.createElement("canvas"); c.width = c.height = d;
+    const x = c.getContext("2d", { willReadFrequently: true });
+    x.font = `${n}px ${EMOJI_FONT}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(em, d / 2, d / 2);
+    const a = x.getImageData(0, 0, d, d).data; let x0 = d, y0 = d, x1 = -1, y1 = -1;
+    for (let y = 0; y < d; y++) for (let i = 0; i < d; i++) if (a[(y * d + i) * 4 + 3] > 60) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) return { s: 1, cx: 0, cy: 0 };   // font not drawn yet: try again next frame
+    // Size by the geometric mean so a tall fruit (pineapple) isn't shrunk to fit its crown.
+    f = { s: Math.sqrt((x1 - x0 + 1) * (y1 - y0 + 1)) / n, cx: ((x0 + x1 + 1) / 2 - d / 2) / n, cy: ((y0 + y1 + 1) / 2 - d / 2) / n };
+    fits.set(em, f); return f;
+  }
+  // A crisp fruit picture for tier t at full size R (css px), with a soft shadow baked in.
+  function fruitImg(t, R) {
+    const em = MERGE_CHAIN[t][0], f = fitOf(em), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const pf = Math.max(8, Math.round(2 * R / f.s * dpr)), key = t + ":" + pf;
+    let c = imgs.get(key);
+    if (!c) {
+      const d = Math.ceil(pf * 1.7); c = document.createElement("canvas"); c.width = c.height = d;
+      const x = c.getContext("2d"); x.font = `${pf}px ${EMOJI_FONT}`; x.textAlign = "center"; x.textBaseline = "middle";
+      x.shadowColor = "rgba(8,30,50,.4)"; x.shadowBlur = pf * .05; x.shadowOffsetY = pf * .035;
+      x.fillText(em, d / 2 - f.cx * pf, d / 2 - f.cy * pf);
+      c.css = d / dpr; if (imgs.size > 60) imgs.clear(); if (fits.has(em)) imgs.set(key, c);
+    }
+    return c;
+  }
   function reset() {
     misRun(); layout(); balls = []; born = []; score = 0; merges = 0; bestT = 0; fullT = 0; rewarded = new Set(); coolT = 0; aimX = .5;
     held = { t: 0 }; nextT = pickDrop(); state = "ready"; setChip();
@@ -6546,14 +6575,8 @@ function gameMerge(root, tools) {
     if (fullT > (PRO ? 2.4 : 1.8)) { fullT = 0; if (PRO) over(); else popTop(); }
   }
   function drawBall(x, y, t, r, ang, alpha = 1) {
-    const [em, , col] = MERGE_CHAIN[t], px = X(x), py = Y(y), R = r * S;
-    g.globalAlpha = alpha;
-    const gr = g.createRadialGradient(px - R * .35, py - R * .4, R * .1, px, py, R);
-    gr.addColorStop(0, "#FFFFFF"); gr.addColorStop(.35, col); gr.addColorStop(1, GFX.rgba(col, .85));
-    g.fillStyle = gr; g.beginPath(); g.arc(px, py, R, 0, 7); g.fill();
-    g.lineWidth = Math.max(2, R * .08); g.strokeStyle = "rgba(23,58,94,.55)"; g.stroke();
-    const sp = sprite(em, R * (PRO ? 1.25 : 1.35));
-    g.save(); g.translate(px, py); g.rotate(ang); if (PRO) g.globalAlpha = alpha * .5; g.drawImage(sp, -sp.width / 2, -sp.height / 2); g.restore();
+    const px = X(x), py = Y(y), R = r * S, img = fruitImg(t, rad(t) * S), sz = img.css * r / rad(t);
+    g.save(); g.globalAlpha = alpha; g.translate(px, py); g.rotate(ang); g.drawImage(img, -sz / 2, -sz / 2, sz, sz); g.restore();
     if (PRO) {
       const v = String(val(t)), fs = Math.max(10, R * (v.length <= 2 ? .95 : v.length === 3 ? .72 : .56));
       g.globalAlpha = alpha; g.font = `800 ${Math.round(fs)}px "Baloo 2", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
@@ -6576,7 +6599,7 @@ function gameMerge(root, tools) {
     g.setLineDash([S * .03, S * .025]); g.lineWidth = 3;
     g.strokeStyle = warn ? `rgba(255,80,80,${.5 + .5 * Math.sin(t * 18)})` : "rgba(255,255,255,.35)";
     g.beginPath(); g.moveTo(x0, Y(LINE)); g.lineTo(x1, Y(LINE)); g.stroke(); g.setLineDash([]);
-    // Aim guide from the held animal down to the floor.
+    // Aim guide from the held fruit down to the floor.
     if (held && state !== "over") {
       const r = rad(held.t), ax = Math.max(r, Math.min(1 - r, aimX));
       g.strokeStyle = "rgba(255,255,255,.3)"; g.lineWidth = 2; g.setLineDash([6, 8]);
@@ -6587,7 +6610,7 @@ function gameMerge(root, tools) {
       const k = b.grow < 1 ? GFX.ease.outBack(b.grow) : 1;
       drawBall(b.x, b.y, b.t, rad(b.t) * (.6 + .4 * k), b.a);
     }
-    // Next animal, top right.
+    // Next fruit, beside or above the jar.
     const nr = Math.min(rad(nextT), side ? .07 : .05), nx = side ? 1.14 : .94, ny = side ? .08 : -.36, nb = side ? .085 : .062;
     g.fillStyle = "rgba(8,30,50,.35)"; g.beginPath(); g.arc(X(nx), Y(ny), nb * S, 0, 7); g.fill();
     drawBall(nx, ny, nextT, nr, 0, .9);
