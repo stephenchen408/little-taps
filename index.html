@@ -1529,7 +1529,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "31 (Dec 6, real fruit shapes in Merge)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "32 (Dec 6, shorter brain breaks for Keira)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -2268,7 +2268,8 @@ function openGate(onDone, opts = {}) {
   let roll = Math.random() * tw.reduce((a, b) => a + b, 0), ti = 0; while (ti < tracks.length - 1 && (roll -= tw[ti]) > 0) ti++;
   const forced = store.get("gateNext", null); if (forced != null) { ti = forced % tracks.length; store.set("gateNext", null); } // used by automated tests
   let [track, make] = boss ? [boss.boss[0], TRACK_FN[boss.boss[0]]] : tracks[ti];
-  const Q = boss ? 5 : PRO ? 4 : 3, MAXQ = boss ? 5 : Q + (PRO ? 4 : 2), src = boss ? "x" : "b";
+  // Keira's harder problems take her longer, so her breaks are shorter: 2 problems, up to 3 more for misses.
+  const keira = PROFILE === "keira", Q = boss ? 5 : keira ? 2 : PRO ? 4 : 3, MAXQ = boss ? 5 : Q + (keira ? 3 : PRO ? 4 : 2), src = boss ? "x" : "b";
   if (!boss) store.set("gateLast", track);
   // got = right on the first try; every miss adds one more problem (up to 4 more), so guessing makes the break longer.
   // Difficulty adapts as it goes: two right in a row = a harder problem next; two misses in a row = a bit easier.
