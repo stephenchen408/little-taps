@@ -183,6 +183,42 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .stk.rare:not(.locked) { background: radial-gradient(circle, #fffbe8, #ffe9a8 70%, #f7c75a); }
 .stk.epic:not(.locked) { background: radial-gradient(circle, #ffffff, #eadcff 60%, #b3e6ff); }
 .stk.locked .skglow, .loot.next .skglow, .bloot:not(.got) .skglow { display: none; }
+/* Work it out (step-by-step) and scratch paper */
+.stepsbox { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.stepsbox.alldone .slist { animation: glow .7s; }
+.shead { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: clamp(1.05rem, 4.4vw, 1.35rem); }
+.sscr { flex: none; padding: 6px 12px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 800; font-size: .95rem; box-shadow: 0 3px 0 var(--ink); }
+.sscr.solo { position: absolute; right: 6px; top: 6px; z-index: 3; padding: 6px 10px; font-size: 1.3rem; }
+.prompt { position: relative; }
+.slist { flex: 1 1 auto; min-height: 70px; overflow: auto; display: flex; flex-direction: column; gap: 6px; padding: 4px; }
+.wstep { flex: none; border: 3px dashed rgba(23,58,94,.3); border-radius: 16px; padding: 6px 10px; background: rgba(255,255,255,.55); opacity: .6; }
+.wstep.on { opacity: 1; border: 3px solid var(--ink); background: #fff; box-shadow: 0 0 0 4px var(--sun); }
+.wstep.done { opacity: 1; border: 3px solid #4cc764; background: #eafbe4; }
+.wstep.helped { border-color: #f0a81c; background: #fff6dc; }
+.wsl { display: block; font-weight: 800; font-size: clamp(.9rem, 3.7vw, 1.05rem); color: #3d5a80; line-height: 1.2; }
+.whelp { font-style: normal; color: #b06a00; }
+.wsx { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 2px; font: 800 clamp(1.35rem, 6vw, 2.1rem)/1.15 "Baloo 2", sans-serif; font-variant-numeric: tabular-nums; }
+.wsx i { font-style: normal; color: #D2462F; }
+.wref { color: #9aa8b8; } .wref.got { color: #157a34; }
+.wsin { min-width: 3ch; padding: 0 10px; border: 3px solid var(--ink); border-radius: 10px; background: #fffbe8; text-align: center; }
+.wsin.empty::after { content: "?"; color: #c4b99a; }
+.wstep.on .wsin { background: #fff3b0; }
+.wstep.bad .wsin { background: #ffd9d2; }
+.wstep:not(.on):not(.done) .wsin { border-style: dashed; }
+.wsu { font-size: .62em; color: #3d5a80; }
+.spad { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.spad button { height: clamp(40px, 6.6vh, 58px); border: 3px solid var(--ink); border-radius: 12px; background: linear-gradient(#fff, #EEE7D8); font: 800 clamp(1.25rem, 5vw, 1.7rem)/1 "Baloo 2", sans-serif; box-shadow: 0 3px 0 var(--ink); }
+.spad button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.spad .sgo { grid-column: 1 / -1; background: linear-gradient(#B4F0A8, var(--leaf)); }
+.gbody.land .stepsbox, .quiz.land .stepsbox { flex-basis: 55%; }
+.scratch { position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; gap: 8px; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); background: rgba(23,58,94,.75); }
+.scq { flex: none; max-height: 30vh; overflow: auto; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; padding: 8px 12px; font-weight: 700; font-size: clamp(1rem, 4vw, 1.35rem); line-height: 1.3; }
+.scratch canvas { flex: 1 1 auto; min-height: 0; width: 100%; border: 4px solid var(--ink); border-radius: 18px; touch-action: none; background-color: #fff;
+  background-image: linear-gradient(#d4e6f8 1.5px, transparent 1.5px), linear-gradient(90deg, #d4e6f8 1.5px, transparent 1.5px); background-size: 38px 38px; }
+.scbar { flex: none; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.scbar button { min-width: 52px; height: 52px; padding: 0 12px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; font-size: 1.5rem; box-shadow: 0 3px 0 var(--ink); }
+.scbar button.on { background: var(--sun); }
+.scbar .scdone { font: 800 1.2rem/1 "Baloo 2", sans-serif; background: linear-gradient(#B4F0A8, var(--leaf)); padding: 0 20px; }
 /* Hero screen */
 .herocard { display: flex; flex-direction: column; gap: 10px; }
 .herobody { display: flex; flex-direction: column; gap: 10px; }
@@ -1030,7 +1066,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
     <div class="vcgrid" id="vcGrid"></div>
     <p id="vcList" class="ver"></p>
     <h3>Brain breaks</h3>
-    <p>Arcade games pause for a short brain break: 3 questions for the little kid, 4 for the big kid, plus one more for each miss. The timer counts arcade play time across all games and keeps running when they switch games, go home or close the app; it only resets when a break is finished. Questions get harder or easier as they go.</p>
+    <p>Arcade games pause for a short brain break: 3 questions for Luka, 4 for Enzo and 2 for Keira, plus one more for each miss. The timer counts arcade play time across all games and keeps running when they switch games, go home or close the app; it only resets when a break is finished. Questions get harder or easier as they go.</p>
     <div class="seg" id="gateMins" style="margin-bottom:8px"><button data-m="1">Every 1 min</button><button data-m="2">2 min</button><button data-m="3">3 min</button><button data-m="0">Off</button></div>
     <p id="skills"></p>
     <h3>Progress</h3>
@@ -1994,7 +2030,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "35 (Dec 6, heroes, gear and boss battles)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "36 (Dec 6, step-by-step math and scratch paper for Keira)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -2545,6 +2581,7 @@ function conceptOf(r, track) {
 }
 const labelOf = (r, v) => String(r.label ? r.label(v) : v);
 function logAnswer(src, track, r, ok, picked) {
+  if (ok && r._stepHelp) { ok = false; picked = `worked it out in steps, ${r._stepHelp} step${r._stepHelp > 1 ? "s" : ""} shown`; }
   const log = store.get("log", []);
   log.push({ t: Date.now(), s: src, k: track, c: r._c || conceptOf(r, track), lv: r._lv || 0, ok: ok ? 1 : 0,
     q: askText(r.ask || []).slice(0, 140), a: labelOf(r, r.answer), p: picked == null ? null : labelOf(r, picked) });
@@ -2885,7 +2922,7 @@ function openGate(onDone, opts = {}) {
       });
       wrap.appendChild(b);
     });
-    layout(); drawPips();
+    layout(); drawPips(); stepify(round, wrap, promptEl, track);
     // Answers unlock after a moment to read (big kid) or to hear the question (little kid), so it can't be tapped through.
     let lock;
     const title = boss ? "Boss challenge!" : "Brain break!";
@@ -2992,7 +3029,7 @@ function quizGame(root, tools, id, bg, makeRound) {
       });
       wrap.appendChild(b);
     });
-    layout(); drawChip();
+    layout(); drawChip(); stepify(round, wrap, promptEl, id);
     if (!PRO) say(...round.ask); armIdle();
   }
   next();
@@ -3007,6 +3044,117 @@ function showPrompt(promptEl, round) {
   const text = PRO && !/class="wp"/.test(round.prompt) ? askText(round.ask) : "";
   promptEl.classList.toggle("withq", !!text);
   promptEl.innerHTML = text ? `<div class="qtext">${text.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</div><div class="pbody">${round.prompt}</div>` : round.prompt;
+}
+// ---------- Work it out: multi-step problems one step at a time, plus scratch paper ----------
+// For players listed here (the parent asked on Dec 6 for Keira, who finds multi-step mental math frustrating), a problem that has steps
+// shows a "Work it out" panel in place of the answer buttons. She types the result of each step on a number pad; each result carries
+// into the next step, so she still does all the math, just organized. A step missed twice shows its answer and moves on.
+// Finishing taps the right answer for her. The answer counts as right in the record only if no step had to be shown.
+const STEPS_FOR = { keira: true };
+const MATHY = new Set(["math", "story", "numbers"]);
+let scratchOpen = false;
+function unstep(wrap) {
+  wrap.hidden = false;
+  const old = wrap.parentNode && wrap.parentNode.querySelector(":scope > .stepsbox"); if (old) old.remove();
+}
+function stepify(round, wrap, promptEl, track) {
+  unstep(wrap);
+  const old = promptEl.querySelector(".sscr.solo"); if (old) old.remove();
+  if (!STEPS_FOR[PROFILE]) return false;
+  const S = round.steps && round.steps.length > 1 ? round.steps : null;
+  if (!S) {
+    // No steps, but still math: just the scratch paper.
+    if (MATHY.has(track)) { const b = document.createElement("button"); b.className = "sscr solo"; b.textContent = "✏️"; b.setAttribute("aria-label", "Scratch paper"); b.addEventListener("click", () => openScratch(round)); promptEl.appendChild(b); }
+    return false;
+  }
+  round._stepsOn = true; round._stepHelp = 0;
+  const fmtV = (st, v) => st.m ? money(v) : fmtN(v);
+  const tok = x => x && typeof x === "object" ? `<b class="wref" data-r="${x.r}">?</b>` : /^[+−×÷]$/.test(x) ? `<i>${x}</i>` : `<b>${typeof x === "number" ? fmtN(x) : x}</b>`;
+  const box = document.createElement("div"); box.className = "stepsbox";
+  box.innerHTML = `<div class="shead"><b>🧮 Work it out</b><button class="sscr">✏️ Scratch paper</button></div>
+    <div class="slist">${S.map((st, i) => `<div class="wstep${i ? "" : " on"}" data-i="${i}"><span class="wsl">Step ${i + 1}: ${st.t}</span>
+      <div class="wsx">${st.x.map(tok).join("")}<i>${st.eq || "="}</i><span class="wsin empty"></span>${st.u ? `<span class="wsu">${st.u}</span>` : ""}</div></div>`).join("")}</div>
+    <div class="spad">${["7", "8", "9", "⌫", "4", "5", "6", ".", "1", "2", "3", "0"].map(k => `<button data-k="${k}" aria-label="${k === "⌫" ? "Delete" : k}">${k}</button>`).join("")}<button class="sgo" data-k="go">Check ✓</button></div>`;
+  wrap.hidden = true; wrap.after(box);
+  let cur = 0, typed = "", tries = 0, locked = false;
+  const stepEl = i => box.querySelector(`.wstep[data-i="${i}"]`), inEl = () => stepEl(cur).querySelector(".wsin");
+  const show = () => { const el = inEl(); el.textContent = typed; el.classList.toggle("empty", !typed); stepEl(cur).classList.remove("bad"); };
+  function accept(helped) {
+    const st = S[cur], el = stepEl(cur);
+    el.classList.remove("on", "bad"); el.classList.add("done"); if (helped) el.classList.add("helped");
+    inEl().textContent = fmtV(st, st.ans); inEl().classList.remove("empty"); replay(el, "hop"); sfx.note(cur + 2);
+    box.querySelectorAll(`.wref[data-r="${cur}"]`).forEach(r => { r.textContent = fmtV(st, st.ans); r.classList.add("got"); replay(r, "hop"); });
+    cur++; typed = ""; tries = 0; locked = false;
+    if (cur >= S.length) return finish();
+    const nx = stepEl(cur); nx.classList.add("on"); nx.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function check() {
+    if (locked || !typed || cur >= S.length) return;
+    const st = S[cur], v = parseFloat(typed.replace(/[$,]/g, "")), want = st.m ? st.ans / 100 : st.ans;
+    if (Math.abs(v - want) < 1e-6) return accept(false);
+    tries++; sfx.boop(); const el = stepEl(cur); el.classList.add("bad"); replay(el, "wiggle");
+    if (tries >= 2) { // show this step's answer, then carry on
+      locked = true; round._stepHelp++;
+      el.querySelector(".wsl").insertAdjacentHTML("beforeend", ` <em class="whelp">It's ${fmtV(st, st.ans)}. Look at how, then keep going!</em>`);
+      later(() => accept(true), 2200);
+    } else { typed = ""; later(show, 500); }
+  }
+  function key(k) {
+    if (locked || cur >= S.length) return;
+    if (k === "go") return check();
+    if (k === "⌫") typed = typed.slice(0, -1);
+    else if (k === "." ? !typed.includes(".") : typed.replace(".", "").length < 7) typed += k;
+    sfx.tap(); show();
+  }
+  box.querySelectorAll(".spad button").forEach(b => b.addEventListener("pointerdown", e => { e.preventDefault(); key(b.dataset.k); }));
+  box.querySelector(".shead .sscr").addEventListener("click", () => openScratch(round));
+  const onKey = e => {
+    if (!box.isConnected) return window.removeEventListener("keydown", onKey);
+    if (scratchOpen) return;
+    if (/^[0-9.]$/.test(e.key)) key(e.key); else if (e.key === "Backspace") key("⌫"); else if (e.key === "Enter") key("go"); else return;
+    e.preventDefault();
+  };
+  window.addEventListener("keydown", onKey);
+  function finish() {
+    box.classList.add("alldone");
+    later(() => {
+      if (!box.isConnected) return;
+      unstep(wrap);
+      const b = [...wrap.children].find(x => x._val === round.answer);
+      if (b) { b.classList.remove("wait", "fade"); b.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true })); }
+    }, 700);
+  }
+  return true;
+}
+// Scratch paper: a big grid sheet to write on with a finger or pencil. The drawing stays with the problem until it changes.
+function openScratch(round) {
+  if (scratchOpen) return;
+  scratchOpen = true;
+  const ov = document.createElement("div"); ov.className = "scratch";
+  const qtext = round._qa || askText(round.ask || []);
+  ov.innerHTML = `<div class="scq">${esc(qtext)}</div><canvas></canvas>
+    <div class="scbar"><button data-c="#2d2a40" class="on" aria-label="Pencil">✏️</button><button data-c="#3D9BFF" aria-label="Blue">🔵</button><button data-c="#E5484D" aria-label="Red">🔴</button>
+    <button data-e aria-label="Eraser">🧽</button><button data-clear aria-label="Clear">🗑️</button><button class="scdone">Done ✓</button></div>`;
+  document.body.appendChild(ov);
+  const cv = ov.querySelector("canvas"), g = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const r = cv.getBoundingClientRect(); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); g.scale(dpr, dpr);
+  if (round._scratch) { const img = new Image(); img.onload = () => g.drawImage(img, 0, 0, r.width, r.height); img.src = round._scratch; }
+  let color = "#2d2a40", erase = false, last = null;
+  g.lineCap = "round"; g.lineJoin = "round";
+  const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cv.addEventListener("pointerdown", e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} last = pt(e); g.beginPath(); g.arc(last[0], last[1], erase ? 12 : 2, 0, 7); g.globalCompositeOperation = erase ? "destination-out" : "source-over"; g.fillStyle = color; g.fill(); });
+  cv.addEventListener("pointermove", e => {
+    if (!last) return; const p = pt(e);
+    g.globalCompositeOperation = erase ? "destination-out" : "source-over"; g.strokeStyle = color; g.lineWidth = erase ? 26 : (e.pressure && e.pointerType === "pen" ? 2 + e.pressure * 4 : 4);
+    g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke(); last = p;
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => cv.addEventListener(ev, () => { last = null; }));
+  ov.querySelectorAll(".scbar [data-c], .scbar [data-e]").forEach(b => b.addEventListener("click", () => {
+    ov.querySelectorAll(".scbar .on").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    erase = b.hasAttribute("data-e"); if (!erase) color = b.dataset.c; sfx.tap();
+  }));
+  ov.querySelector("[data-clear]").addEventListener("click", () => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.restore(); sfx.flip(); });
+  ov.querySelector(".scdone").addEventListener("click", () => { round._scratch = cv.toDataURL(); ov.remove(); scratchOpen = false; sfx.tap(); });
 }
 const someOf = (answer, pool, k) => { const s = new Set([answer]); for (const x of shuffle(pool)) { if (s.size >= k) break; s.add(x); } return shuffle([...s]); };
 
@@ -3244,6 +3392,21 @@ function numberRoundPro(level) {
     onRight: el => fillBlank(el, ans),
   };
 }
+// Step-by-step work for multi-step problems (shown to players in STEPS_FOR). Each step has a label (t), the expression (x: numbers,
+// signs, text and R(i) = the answer of step i), its answer (ans; money steps are in cents with m: true), the sign before the box (eq, "=" or "→")
+// and words after the box (u).
+const R = i => ({ r: i });
+function mulSteps(a, b) {
+  if (b < 10) { const t = a - a % 10, o = a % 10; return t && o ? [{ t: `The tens: ${t} × ${b}`, x: [t, "×", b], ans: t * b }, { t: `The ones: ${o} × ${b}`, x: [o, "×", b], ans: o * b }, { t: "Add them up", x: [R(0), "+", R(1)], ans: a * b }] : null; }
+  const o = b % 10, t = b - o;
+  return o ? [{ t: `${a} × the ones (${o})`, x: [a, "×", o], ans: a * o }, { t: `${a} × the tens (${t})`, x: [a, "×", t], ans: a * t }, { t: "Add them up", x: [R(0), "+", R(1)], ans: a * b }] : null;
+}
+// Division by "taking out" a big chunk of groups first (partial quotients), the way NY schools teach it.
+function divSteps(n, d, q, rem = 0, what = "groups") {
+  const T = Math.floor(q / 10) * 10; if (!T || T === q) return null;
+  return [{ t: `Take out ${T} ${what} of ${d}`, x: [d, "×", T], ans: d * T }, { t: "What's left?", x: [n, "−", R(0)], ans: n - d * T },
+    { t: `How many more ${what} of ${d} fit in that?`, x: [R(1), "÷", d], eq: rem ? "→" : "=", ans: q - T, u: rem ? what : "" }, { t: `Add up the ${what}`, x: [T, "+", R(2)], ans: q }];
+}
 function mathRoundPro(level) {
   // Levels: 1-2 facts and 2-digit; 3 = 3-digit and word problems; 4 = 2-digit x 1-digit, remainders, equivalent fractions;
   // 5 = 2-digit x 2-digit, long division, adding fractions, decimals, area; 6+ = order of operations, perimeter, fractions of a number, comparing fractions.
@@ -3258,16 +3421,17 @@ function mathRoundPro(level) {
   const r1 = x => Math.round(x * 10) / 10;
   if (type === "mul21" || type === "mul22") {
     const a = type === "mul22" ? ri(11, 39) : ri(12, 99), b = type === "mul22" ? ri(11, 29) : ri(3, 9), ans = a * b;
-    return { prompt: eq(a, "×", b), ask: ["What is", a, "times", b], answer: ans, choices: uniq4(ans, [ans + 10, ans - 10, a * (b - 1), ans + b, ans - a]), right: [a, "times", b, "is", ans], wrong: () => ["Not quite."], onRight: el => fillBlank(el, ans) };
+    return { prompt: eq(a, "×", b), ask: ["What is", a, "times", b], answer: ans, choices: uniq4(ans, [ans + 10, ans - 10, a * (b - 1), ans + b, ans - a]), right: [a, "times", b, "is", ans], wrong: () => ["Not quite."], onRight: el => fillBlank(el, ans), steps: mulSteps(a, b) };
   }
   if (type === "divbig") {
     const b = ri(3, 9), q = ri(12, 99), a = b * q;
-    return { prompt: eq(a, "÷", b), ask: ["What is", a, "divided by", b], answer: q, choices: uniq4(q, [q + 1, q - 1, q + 10, q - 10]), right: [a, "divided by", b, "is", q], wrong: () => ["Not quite."], onRight: el => fillBlank(el, q) };
+    return { prompt: eq(a, "÷", b), ask: ["What is", a, "divided by", b], answer: q, choices: uniq4(q, [q + 1, q - 1, q + 10, q - 10]), right: [a, "divided by", b, "is", q], wrong: () => ["Not quite."], onRight: el => fillBlank(el, q), steps: divSteps(a, b, q) };
   }
   if (type === "rem") {
     const b = ri(3, 9), q = ri(4, 12), r = ri(1, b - 1), a = b * q + r, ans = `${q} R${r}`;
     return { prompt: eq(a, "÷", b), kind: "word", ask: ["What is", a, "divided by", b], answer: ans, choices: uniq4(ans, [`${q} R${r === b - 1 ? r - 1 : r + 1}`, `${q + 1} R${r}`, `${q - 1} R${r}`, `${q} R${b}`].filter(x => !/R0$/.test(x))),
-      right: [a, "divided by", b, "is", q, "remainder", r], wrong: () => ["Not quite."] };
+      right: [a, "divided by", b, "is", q, "remainder", r], wrong: () => ["Not quite."],
+      steps: [{ t: "How many full groups?", x: [a, "÷", b], eq: "→", ans: q, u: "groups" }, { t: "What's left over?", x: [a, "−", b, "×", R(0)], ans: r }] };
   }
   if (type === "equiv") {
     const d1 = pick([2, 3, 4, 5]), n1 = ri(1, d1 - 1), k = ri(2, 4), d2 = d1 * k, n2 = n1 * k;
@@ -3293,7 +3457,8 @@ function mathRoundPro(level) {
     const area = type === "area", ans = area ? w * h : 2 * (w + h);
     return { prompt: `<div class="rectq" style="--w:${w};--h:${h};--r:${w / h}"><i class="rw">${w}</i><i class="rh">${h}</i></div>`, ask: ["A rectangle is", w, "by", h, P(.2), area ? "What is its area?" : "What is its perimeter?"],
       answer: ans, choices: uniq4(ans, area ? [2 * (w + h), w + h, w * h + w, w * (h - 1)] : [w * h, w + h, 2 * (w + h) + 2, 2 * w + h]),
-      right: area ? ["The area is", w, "times", h, "which is", ans] : ["The perimeter is", w, "plus", h, "plus", w, "plus", h, "which is", ans], wrong: () => ["Not quite."] };
+      right: area ? ["The area is", w, "times", h, "which is", ans] : ["The perimeter is", w, "plus", h, "plus", w, "plus", h, "which is", ans], wrong: () => ["Not quite."],
+      steps: area ? null : [{ t: "One long side + one short side", x: [w, "+", h], ans: w + h }, { t: "There are two of each", x: [R(0), "×", 2], ans }] };
   }
   if (type === "fracof") {
     const d = pick([2, 3, 4, 5, 6, 8, 10]), q = ri(2, 12), n = d * q, word = { 2: "one half", 3: "one third", 4: "one fourth", 5: "one fifth", 6: "one sixth", 8: "one eighth", 10: "one tenth" }[d];
@@ -3302,7 +3467,8 @@ function mathRoundPro(level) {
   if (type === "order") {
     const a = ri(2, 9), b = ri(2, 9), c = ri(2, 9), ans = a + b * c;
     return { prompt: eqs(a, "+", b, "×", c, "=", "?"), ask: ["What is", a, "plus", b, "times", c], answer: ans, choices: uniq4(ans, [(a + b) * c, ans + 1, ans - 1, a * b + c]),
-      right: ["Multiply first.", b, "times", c, "is", b * c, P(.2), a, "plus", b * c, "is", ans], wrong: () => ["Not quite."], onRight: el => fillBlank(el, ans) };
+      right: ["Multiply first.", b, "times", c, "is", b * c, P(.2), a, "plus", b * c, "is", ans], wrong: () => ["Not quite."], onRight: el => fillBlank(el, ans),
+      steps: [{ t: "Multiply first", x: [b, "×", c], ans: b * c }, { t: "Then add", x: [a, "+", R(0)], ans }] };
   }
   if (type === "add" || type === "add3") {
     const big = type === "add3", a = big ? ri(125, 699) : ri(15, 79), b = big ? ri(105, 999 - a) : ri(15, 99 - a + 20), ans = a + b;
@@ -3378,49 +3544,49 @@ const pad2 = m => String(m).padStart(2, "0"), minParts = m => m === 0 ? ["o'cloc
 function wordProblemRound(level) {
   const g = level <= 2 ? 3 : level <= 4 ? 4 : 5, review = g > 3 && Math.random() < .2;
   const type = pick(WP_TYPES[review ? g - 1 : g]), nm = pick(WP_NAMES), nm2 = pick(WP_NAMES.filter(x => x !== nm)), its = pick(WP_ITEMS);
-  let text, ans, alts, why, c, pad = k => (typeof ans === "number" ? ans + (k % 2 ? k : -k) : null), em = "📝";
+  let steps = null, text, ans, alts, why, c, pad = k => (typeof ans === "number" ? ans + (k % 2 ? k : -k) : null), em = "📝";
   if (type === "groups") { const a = ri(3, 9), b = ri(3, 9); ans = a * b; text = `${nm} has ${a} boxes. Each box holds ${b} ${its}. How many ${its} does ${nm} have in all?`; alts = [a + b, a * b + b, a * (b - 1)]; why = [a, "times", b, "is", ans]; c = "multiply"; }
   else if (type === "share") { const b = ri(3, 8), q = ri(3, 9), t = b * q; ans = q; text = `${nm} shares ${t} ${its} equally among ${b} friends. How many ${its} does each friend get?`; alts = [q + 1, q - 1, t - b]; why = [t, "divided by", b, "is", q]; c = "divide"; }
-  else if (type === "twostep") { const a = ri(20, 60), b = ri(10, 30), d = ri(5, a); ans = a + b - d; text = `${nm} had ${a} ${its}. ${nm} got ${b} more, then gave ${d} to ${nm2}. How many ${its} does ${nm} have now?`; alts = [a + b + d, a + b, a - d]; why = [a, "plus", b, "is", a + b, P(.2), a + b, "minus", d, "is", ans]; c = "two-step"; }
-  else if (type === "packs") { const a = ri(3, 8), b = ri(4, 10), d = ri(2, 9); ans = a * b + d; text = `Pencils come in packs of ${b}. ${nm} buys ${a} packs and finds ${d} more pencils. How many pencils does ${nm} have now?`; alts = [a * b, a + b + d, (a + d) * b]; why = [a, "times", b, "is", a * b, P(.2), a * b, "plus", d, "is", ans]; c = "two-step"; }
+  else if (type === "twostep") { const a = ri(20, 60), b = ri(10, 30), d = ri(5, a); ans = a + b - d; text = `${nm} had ${a} ${its}. ${nm} got ${b} more, then gave ${d} to ${nm2}. How many ${its} does ${nm} have now?`; alts = [a + b + d, a + b, a - d]; why = [a, "plus", b, "is", a + b, P(.2), a + b, "minus", d, "is", ans]; steps = [{ t: `Add the ${b} more`, x: [a, "+", b], ans: a + b }, { t: `Take away the ${d} given away`, x: [R(0), "−", d], ans }]; c = "two-step"; }
+  else if (type === "packs") { const a = ri(3, 8), b = ri(4, 10), d = ri(2, 9); ans = a * b + d; text = `Pencils come in packs of ${b}. ${nm} buys ${a} packs and finds ${d} more pencils. How many pencils does ${nm} have now?`; alts = [a * b, a + b + d, (a + d) * b]; why = [a, "times", b, "is", a * b, P(.2), a * b, "plus", d, "is", ans]; steps = [{ t: `Pencils in ${a} packs`, x: [a, "×", b], ans: a * b }, { t: `Add the ${d} extra pencils`, x: [R(0), "+", d], ans }]; c = "two-step"; }
   else if (type === "area") { const w = ri(3, 9), h = ri(2, 8); ans = w * h; text = `A garden is ${w} feet long and ${h} feet wide. What is its area in square feet?`; alts = [2 * (w + h), w + h, w * h + w]; why = ["The area is", w, "times", h, "which is", ans, "square feet."]; c = "area and perimeter"; em = "🌱"; }
   else if (type === "fracpart") { const d = pick([4, 6, 8]), n = ri(1, d - 1); ans = `${n}/${d}`; text = `A pizza is cut into ${d} equal slices. ${nm} eats ${n} slices. What fraction of the pizza did ${nm} eat?`; alts = [`${d - n}/${d}`, `${d}/${n}`, `${n}/${d + n}`]; why = [n, "out of", d]; c = "fractions"; em = "🍕"; pad = k => `${n}/${d + k}`; }
   else if (type === "compare") { const a = ri(30, 90), b = ri(10, a - 5); ans = a - b; text = `${nm} read ${a} pages. ${nm2} read ${b} pages. How many more pages did ${nm} read than ${nm2}?`; alts = [a + b, ans + 10, ans - 1]; why = [a, "minus", b, "is", ans]; c = "compare"; em = "📚"; }
   else if (type === "times") { const a = ri(3, 12), k = ri(3, 9); ans = a * k; text = `${nm2} has ${a} ${its}. ${nm} has ${k} times as many ${its} as ${nm2}. How many ${its} does ${nm} have?`; alts = [a + k, a * k + a, a * (k - 1)]; why = [a, "times", k, "is", ans]; c = "times as many"; }
-  else if (type === "multi") { const a = ri(12, 48), b = ri(11, 29); ans = a * b; text = `A school orders ${a} boxes of ${its}. Each box has ${b} ${its}. How many ${its} is that in all?`; alts = [ans + 10, ans - 10, a * (b - 1)]; why = [a, "times", b, "is", ans]; c = "multiply"; }
-  else if (type === "vans") { const cap = ri(6, 9), q = ri(4, 8), r = ri(1, cap - 1), n = cap * q + r; ans = `${q + 1}`; text = `${n} students are going on a field trip. Each van holds ${cap} students. How many vans are needed?`; alts = [`${q}`, `${q} R${r}`, `${q + 2}`]; why = [n, "divided by", cap, "is", q, "remainder", r, P(.2), "So one more is needed.", P(.1), q + 1]; c = "remainders"; em = "🚐"; pad = k => `${q + 2 + k}`; }
-  else if (type === "leftover") { const b = ri(4, 9); let n; do { n = ri(50, 150); } while (n % b === 0); ans = n % b; text = `${nm} has ${n} ${its} and puts them into bags of ${b}. How many ${its} are left over?`; alts = [Math.floor(n / b), b - ans, ans + 1]; why = [n, "divided by", b, "is", Math.floor(n / b), "remainder", ans]; c = "remainders"; }
+  else if (type === "multi") { const a = ri(12, 48), b = ri(11, 29); ans = a * b; text = `A school orders ${a} boxes of ${its}. Each box has ${b} ${its}. How many ${its} is that in all?`; alts = [ans + 10, ans - 10, a * (b - 1)]; why = [a, "times", b, "is", ans]; steps = mulSteps(a, b); c = "multiply"; }
+  else if (type === "vans") { const cap = ri(6, 9), q = ri(4, 8), r = ri(1, cap - 1), n = cap * q + r; ans = `${q + 1}`; text = `${n} students are going on a field trip. Each van holds ${cap} students. How many vans are needed?`; alts = [`${q}`, `${q} R${r}`, `${q + 2}`]; why = [n, "divided by", cap, "is", q, "remainder", r, P(.2), "So one more is needed.", P(.1), q + 1]; steps = [{ t: "How many full vans?", x: [n, "÷", cap], eq: "→", ans: q, u: "vans" }, { t: "Students left over", x: [n, "−", cap, "×", R(0)], ans: r }, { t: "One more van for them", x: [R(0), "+", 1], ans: q + 1 }]; c = "remainders"; em = "🚐"; pad = k => `${q + 2 + k}`; }
+  else if (type === "leftover") { const b = ri(4, 9); let n; do { n = ri(50, 150); } while (n % b === 0); ans = n % b; text = `${nm} has ${n} ${its} and puts them into bags of ${b}. How many ${its} are left over?`; alts = [Math.floor(n / b), b - ans, ans + 1]; why = [n, "divided by", b, "is", Math.floor(n / b), "remainder", ans]; steps = [{ t: `How many full bags of ${b}?`, x: [n, "÷", b], eq: "→", ans: Math.floor(n / b), u: "bags" }, { t: "How many are left over?", x: [n, "−", b, "×", R(0)], ans }]; c = "remainders"; }
   else if (type === "money") { const p1 = ri(24, 96) * 5, p2 = ri(22, 90) * 5; ans = money(p1 + p2); text = `A notebook costs ${money(p1)} and a pen costs ${money(p2)}. How much do they cost together?`; alts = [money(p1 + p2 + 100), money(p1 + p2 - 10), money(Math.abs(p1 - p2))]; why = [...moneySay(p1), "plus", ...moneySay(p2), "is", ...moneySay(p1 + p2)]; c = "money"; em = "💵"; pad = k => money(p1 + p2 + 5 * k); }
   else if (type === "fracadd") { const d = pick([5, 6, 8, 10, 12]), a = ri(1, d - 2), b = ri(1, d - 1 - a); ans = `${a + b}/${d}`; text = `${nm} ran ${a}/${d} of a mile in the morning and ${b}/${d} of a mile after school. How far did ${nm} run in all?`; alts = [`${a + b}/${2 * d}`, `${a + b - 1}/${d}`, `${a + b + 1}/${d}`]; why = [a, "out of", d, "plus", b, "out of", d, "is", a + b, "out of", d]; c = "fractions"; em = "🏃"; pad = k => `${a + b}/${d + k}`; }
   else if (type === "convert") { if (Math.random() < .5) { const ft = ri(2, 9); ans = ft * 12; text = `A rope is ${ft} feet long. How many inches long is it? (1 foot = 12 inches)`; alts = [ft + 12, ft * 10, ans + 12]; why = [ft, "times", 12, "is", ans]; } else { const h = ri(2, 5); ans = h * 60; text = `A car trip takes ${h} hours. How many minutes is that? (1 hour = 60 minutes)`; alts = [h + 60, h * 100, ans - 60]; why = [h, "times", 60, "is", ans]; } c = "measurement"; em = "📏"; }
-  else if (type === "books") { const a = ri(3, 6), pr = ri(8, 15), m = ri(2, 5); ans = `$${a * pr + m}`; text = `${nm} buys ${a} books that cost $${pr} each and a bookmark for $${m}. How much does ${nm} spend in all?`; alts = [`$${a * pr}`, `$${a + pr + m}`, `$${a * (pr + m)}`]; why = [a, "times", pr, "is", a * pr, P(.2), a * pr, "plus", m, "is", a * pr + m]; c = "two-step"; em = "📚"; pad = k => `$${a * pr + m + k}`; }
+  else if (type === "books") { const a = ri(3, 6), pr = ri(8, 15), m = ri(2, 5); ans = `$${a * pr + m}`; text = `${nm} buys ${a} books that cost $${pr} each and a bookmark for $${m}. How much does ${nm} spend in all?`; alts = [`$${a * pr}`, `$${a + pr + m}`, `$${a * (pr + m)}`]; why = [a, "times", pr, "is", a * pr, P(.2), a * pr, "plus", m, "is", a * pr + m]; steps = [{ t: `${a} books at $${pr} each`, x: [a, "×", `$${pr}`], ans: a * pr * 100, m: true }, { t: "Add the bookmark", x: [R(0), "+", `$${m}`], ans: (a * pr + m) * 100, m: true }]; c = "two-step"; em = "📚"; pad = k => `$${a * pr + m + k}`; }
   else if (type === "fracunlike") { const [a, b, d2, e] = pick([[1, 2, 1, 3], [1, 2, 1, 4], [2, 3, 1, 4], [3, 4, 1, 8], [1, 4, 1, 6], [1, 2, 2, 5], [1, 3, 1, 4], [3, 5, 1, 4]]), L = b * e / gcd(b, e), N = a * L / b + d2 * L / e;
     ans = `${N}/${L}`; text = `${nm} walked ${a}/${b} of a mile to the park and then ${d2}/${e} of a mile to the store. How far did ${nm} walk in all?`; alts = [`${a + d2}/${b + e}`, `${N + 1}/${L}`, `${a + d2}/${L}`];
-    why = [a, "out of", b, "is the same as", a * L / b, "out of", L, P(.2), d2, "out of", e, "is the same as", d2 * L / e, "out of", L, P(.2), "so the answer is", N, "out of", L]; c = "fractions (unlike denominators)"; em = "🚶"; pad = k => `${N}/${L + k}`; }
-  else if (type === "fracof") { const d = pick([3, 4, 5, 6, 8]), k = ri(1, d - 1), total = d * ri(3, 9); ans = total / d * k; text = `A class has ${total} students. ${k}/${d} of them ride the bus. How many students ride the bus?`; alts = [total / d, total - k, total - ans]; why = [total, "divided by", d, "is", total / d, P(.2), total / d, "times", k, "is", ans]; c = "fraction of a number"; em = "🚌"; }
+    why = [a, "out of", b, "is the same as", a * L / b, "out of", L, P(.2), d2, "out of", e, "is the same as", d2 * L / e, "out of", L, P(.2), "so the answer is", N, "out of", L]; steps = [{ t: `Make ${a}/${b} into ${L}ths`, x: [`${a}/${b}`], ans: a * L / b, u: `/${L}` }, { t: `Make ${d2}/${e} into ${L}ths`, x: [`${d2}/${e}`], ans: d2 * L / e, u: `/${L}` }, { t: "Add the tops", x: [R(0), "+", R(1)], ans: N, u: `/${L}` }]; c = "fractions (unlike denominators)"; em = "🚶"; pad = k => `${N}/${L + k}`; }
+  else if (type === "fracof") { const d = pick([3, 4, 5, 6, 8]), k = ri(1, d - 1), total = d * ri(3, 9); ans = total / d * k; text = `A class has ${total} students. ${k}/${d} of them ride the bus. How many students ride the bus?`; alts = [total / d, total - k, total - ans]; why = [total, "divided by", d, "is", total / d, P(.2), total / d, "times", k, "is", ans]; steps = [{ t: `Find 1/${d} of ${total}`, x: [total, "÷", d], ans: total / d }, { t: `${k} of those parts`, x: [R(0), "×", k], ans }]; c = "fraction of a number"; em = "🚌"; }
   else if (type === "change") { let n, pr, cost, pay; do { n = ri(2, 4); pr = ri(55, 130) * 5; cost = n * pr; pay = cost < 1000 ? 1000 : 2000; } while (cost >= 2000); ans = money(pay - cost);
     text = `${nm} buys ${n} sandwiches for ${money(pr)} each and pays with ${money(pay).replace(".00", "")}. How much change does ${nm} get?`; alts = [money(pay - pr), money(cost), money(pay - cost + 100)];
-    why = [...moneySay(pr), "times", n, "is", ...moneySay(cost), P(.2), ...moneySay(pay), "minus", ...moneySay(cost), "is", ...moneySay(pay - cost)]; c = "money"; em = "🥪"; pad = k => money(pay - cost + 5 * k); }
-  else if (type === "volume") { const l = ri(3, 9), w = ri(2, 6), h = ri(2, 5); ans = l * w * h; text = `A box is ${l} cm long, ${w} cm wide and ${h} cm tall. What is its volume in cubic centimeters?`; alts = [l + w + h, l * w, ans + l * w]; why = [l, "times", w, "times", h, "is", ans, "cubic centimeters."]; c = "volume"; em = "📦"; }
-  else if (type === "bigdiv") { const d = ri(11, 25), q = ri(12, 40); ans = q; text = `A baker makes ${d * q} muffins and packs them in boxes of ${d}. How many boxes does the baker fill?`; alts = [q + 1, q - 1, q + 10]; why = [d * q, "divided by", d, "is", q]; c = "divide"; em = "🧁"; }
+    why = [...moneySay(pr), "times", n, "is", ...moneySay(cost), P(.2), ...moneySay(pay), "minus", ...moneySay(cost), "is", ...moneySay(pay - cost)]; steps = [{ t: "What the sandwiches cost", x: [n, "×", money(pr)], ans: cost, m: true }, { t: `Change from ${money(pay)}`, x: [money(pay), "−", R(0)], ans: pay - cost, m: true }]; c = "money"; em = "🥪"; pad = k => money(pay - cost + 5 * k); }
+  else if (type === "volume") { const l = ri(3, 9), w = ri(2, 6), h = ri(2, 5); ans = l * w * h; text = `A box is ${l} cm long, ${w} cm wide and ${h} cm tall. What is its volume in cubic centimeters?`; alts = [l + w + h, l * w, ans + l * w]; why = [l, "times", w, "times", h, "is", ans, "cubic centimeters."]; steps = [{ t: "Area of the bottom", x: [l, "×", w], ans: l * w }, { t: "Times the height", x: [R(0), "×", h], ans }]; c = "volume"; em = "📦"; }
+  else if (type === "bigdiv") { const d = ri(11, 25), q = ri(12, 40); ans = q; text = `A baker makes ${d * q} muffins and packs them in boxes of ${d}. How many boxes does the baker fill?`; alts = [q + 1, q - 1, q + 10]; why = [d * q, "divided by", d, "is", q]; steps = divSteps(d * q, d, q, 0, "boxes"); c = "divide"; em = "🧁"; }
   else if (type === "metric") { const m = ri(12, 95) / 10; ans = Math.round(m * 100); text = `A ribbon is ${m} meters long. How many centimeters is that? (1 meter = 100 centimeters)`; alts = [Math.round(m * 10), Math.round(m * 1000), ans + 100]; why = [m, "times", 100, "is", ans]; c = "measurement"; em = "🎀"; }
-  else if (type === "tickets") { const kp = ri(6, 12), ap = ri(10, 18), k = ri(2, 5), a = ri(1, 3), tot = k * kp + a * ap; ans = `$${tot}`; text = `Tickets cost $${kp} for kids and $${ap} for adults. A family buys ${k} kid tickets and ${a} adult tickets. What is the total cost?`; alts = [`$${(k + a) * kp}`, `$${(k + a) * ap}`, `$${k * kp + ap}`]; why = [k, "times", kp, "is", k * kp, P(.2), a, "times", ap, "is", a * ap, P(.2), k * kp, "plus", a * ap, "is", tot]; c = "two-step"; em = "🎟️"; pad = j => `$${tot + j}`; }
+  else if (type === "tickets") { const kp = ri(6, 12), ap = ri(10, 18), k = ri(2, 5), a = ri(1, 3), tot = k * kp + a * ap; ans = `$${tot}`; text = `Tickets cost $${kp} for kids and $${ap} for adults. A family buys ${k} kid tickets and ${a} adult tickets. What is the total cost?`; alts = [`$${(k + a) * kp}`, `$${(k + a) * ap}`, `$${k * kp + ap}`]; why = [k, "times", kp, "is", k * kp, P(.2), a, "times", ap, "is", a * ap, P(.2), k * kp, "plus", a * ap, "is", tot]; steps = [{ t: "The kid tickets", x: [k, "×", `$${kp}`], ans: k * kp * 100, m: true }, { t: "The adult tickets", x: [a, "×", `$${ap}`], ans: a * ap * 100, m: true }, { t: "Add them up", x: [R(0), "+", R(1)], ans: tot * 100, m: true }]; c = "two-step"; em = "🎟️"; pad = j => `$${tot + j}`; }
   else if (type === "fracshare") { let pz, ppl; do { pz = ri(2, 5); ppl = ri(pz + 1, 8); } while (gcd(pz, ppl) > 1); ans = `${pz}/${ppl}`; text = `${pz} pizzas are shared equally by ${ppl} friends. How much pizza does each friend get?`; alts = [`${ppl}/${pz}`, `1/${ppl}`, `${pz}/${ppl + pz}`]; why = [pz, "divided by", ppl, "is", pz, "out of", ppl]; c = "fractions as division"; em = "🍕"; pad = k => `${pz}/${ppl + k}`; }
   else if (type === "elapsed") { const h = ri(1, 11), m = ri(5, 55), d = ri(15, 45), tot = m + d, eh = ((h + Math.floor(tot / 60) - 1) % 12) + 1, emn = tot % 60, act = pick(["Recess", "Soccer practice", "The movie", "Art class", "The bus ride"]);
     ans = `${eh}:${pad2(emn)}`; text = `${act} starts at ${h}:${pad2(m)} and lasts ${d} minutes. What time does it end?`; alts = [`${h}:${pad2(emn)}`, `${eh}:${pad2((emn + 10) % 60)}`, `${(h % 12) + 1}:${pad2(m)}`];
     why = [h, ...minParts(m), "plus", d, "minutes is", eh, ...minParts(emn)]; c = "elapsed time"; em = "⏰"; pad = k => `${eh}:${pad2((emn + 5 * k) % 60)}`; }
   else if (type === "tens") { const r = ri(3, 9), t = pick([20, 30, 40, 50, 60, 70, 80, 90]); ans = r * t; text = `A theater has ${r} rows with ${t} seats in each row. How many seats are there?`; alts = [r + t, ans + t, ans / 10]; why = [r, "times", t, "is", ans]; c = "multiply"; em = "🎭"; }
   else if (type === "timesback") { const b = ri(3, 12), k = ri(3, 9), a = b * k; ans = b; text = `${nm} scored ${a} points. That is ${k} times as many points as ${nm2} scored. How many points did ${nm2} score?`; alts = [a * k, a - k, b + 1]; why = [a, "divided by", k, "is", b]; c = "times as many"; em = "🏀"; }
-  else if (type === "fullboxes") { const per = ri(6, 12), q = ri(5, 12), r = ri(1, per - 1), n = per * q + r; ans = q; text = `A factory packs ${n} toy cars into boxes of ${per}. How many boxes can be filled completely?`; alts = [q + 1, r, q - 1]; why = [n, "divided by", per, "is", q, "remainder", r, P(.2), "so the answer is", q]; c = "remainders"; em = "🚗"; }
+  else if (type === "fullboxes") { const per = ri(6, 12), q = ri(5, 12), r = ri(1, per - 1), n = per * q + r; ans = q; text = `A factory packs ${n} toy cars into boxes of ${per}. How many boxes can be filled completely?`; alts = [q + 1, r, q - 1]; why = [n, "divided by", per, "is", q, "remainder", r, P(.2), "so the answer is", q]; steps = divSteps(n, per, q, r, "boxes"); c = "remainders"; em = "🚗"; }
   else if (type === "fracwhole") { const d = pick([3, 4, 5, 6, 8, 10]), n = ri(1, d - 1), k = ri(2, 6); ans = `${n * k}/${d}`; text = `Each glass holds ${n}/${d} of a liter of juice. How many liters do ${k} glasses hold?`; alts = [`${n}/${d * k}`, `${n + k}/${d}`, `${n * k}/${d * k}`]; why = [k, "times", n, "out of", d, "is", n * k, "out of", d]; c = "fractions"; em = "🥤"; pad = j => `${n * k + j}/${d}`; }
   else if (type === "convert5") { const [u1, u2, f, hint] = pick([["gallons", "quarts", 4, "1 gallon = 4 quarts"], ["pounds", "ounces", 16, "1 pound = 16 ounces"], ["yards", "feet", 3, "1 yard = 3 feet"], ["kilograms", "grams", 1000, "1 kilogram = 1,000 grams"], ["liters", "milliliters", 1000, "1 liter = 1,000 milliliters"]]), q = ri(2, 9);
     ans = q * f; text = `How many ${u2} are in ${q} ${u1}? (${hint})`; alts = [q + f, ans - f, ans + f]; why = [q, "times", f, "is", ans]; c = "measurement"; em = "⚖️"; }
   else if (type === "snack") { const a = ri(2, 3), p1 = ri(110, 390), p2 = ri(150, 450), tot = a * p1 + p2; ans = money(tot); text = `${nm} buys ${a} juice boxes for ${money(p1)} each and a bag of pretzels for ${money(p2)}. How much does ${nm} spend in all?`;
-    alts = [money(p1 + p2), money(a * (p1 + p2)), money(tot + 100)]; why = [...moneySay(p1), "times", a, "is", ...moneySay(a * p1), P(.2), ...moneySay(a * p1), "plus", ...moneySay(p2), "is", ...moneySay(tot)]; c = "money"; em = "🧃"; pad = k => money(tot + k); }
-  else if (type === "bigdiv2") { const d = ri(12, 25), q = ri(40, 99), r = ri(1, d - 1), n = d * q + r; ans = q; text = `${fmtN(n)} markers are packed ${d} to a box. How many boxes are full?`; alts = [q + 1, r, q - 1]; why = [n, "divided by", d, "is", q, "remainder", r, P(.2), "so the answer is", q]; c = "divide"; em = "🖍️"; }
+    alts = [money(p1 + p2), money(a * (p1 + p2)), money(tot + 100)]; why = [...moneySay(p1), "times", a, "is", ...moneySay(a * p1), P(.2), ...moneySay(a * p1), "plus", ...moneySay(p2), "is", ...moneySay(tot)]; steps = [{ t: "The juice boxes", x: [a, "×", money(p1)], ans: a * p1, m: true }, { t: "Add the pretzels", x: [R(0), "+", money(p2)], ans: tot, m: true }]; c = "money"; em = "🧃"; pad = k => money(tot + k); }
+  else if (type === "bigdiv2") { const d = ri(12, 25), q = ri(40, 99), r = ri(1, d - 1), n = d * q + r; ans = q; text = `${fmtN(n)} markers are packed ${d} to a box. How many boxes are full?`; alts = [q + 1, r, q - 1]; why = [n, "divided by", d, "is", q, "remainder", r, P(.2), "so the answer is", q]; steps = divSteps(n, d, q, r, "boxes"); c = "divide"; em = "🖍️"; }
   else { const d = pick([2, 3, 4]), n = ri(2, 4); ans = `1/${d * n}`; text = `${n} friends share 1/${d} of a cake equally. What fraction of the whole cake does each friend get?`; alts = [`${n}/${d}`, `1/${d + n}`, `${d}/${n}`]; why = [1, "out of", d, "divided by", n, "is", 1, "out of", d * n]; c = "fractions (dividing)"; em = "🎂"; pad = k => `1/${d * n + k}`; }
   const choices = choices4(ans, alts, pad);
-  return { prompt: `<div class="wp">${em} ${text}</div>`, kind: typeof ans === "string" ? "word" : undefined, ask: [text], answer: ans, choices, right: why, full: true, wrong: () => ["Not quite."], _concept: "Word problems: " + c, _qa: text };
+  return { prompt: `<div class="wp">${em} ${text}</div>`, kind: typeof ans === "string" ? "word" : undefined, ask: [text], answer: ans, choices, right: why, full: true, wrong: () => ["Not quite."], _concept: "Word problems: " + c, _qa: text, steps };
 }
 // ---------- Reading: short passages with grade-level questions ----------
 function readingRound(level) {
@@ -7278,7 +7444,7 @@ function gameDuel(root, tools) {
       b.addEventListener("pointerdown", e => { e.preventDefault(); answer(ch, b); });
       wrap.appendChild(b);
     });
-    layout();
+    layout(); stepify(round, wrap, promptEl, track);
     // Answers unlock after a moment to read (big kids) or to hear the question (little kid), so they can't be tapped through.
     let lock;
     if (PRO) lock = Math.min(3000, Math.max(1200, askText(round.ask).length * 40));
@@ -7761,7 +7927,7 @@ const CLAUDE_NOTES = {
   all: [["Nov 26", "Welcome to the parent dashboard. How we'll work together: the app records every answer and adapts on its own (harder after two right in a row, easier after misses, and it favors weak topics). I write notes and recommendations here. You pick choices below and leave me messages. When we work on the app, tap “Copy report for Claude” on each device the kids use and paste it into our chat. I'll review their answers, score their proficiency and update the curriculum."]],
   little: [["Dec 6", "Luka: you asked for numbers above 10 and no spelling yet. His number questions (brain breaks, the Numbers game and boss battles) now stay at 11 to 20: find the number, what's missing, bigger or smaller, tens and ones. After each sticker he gets Letter time instead of spelling: big and little letter, words that start with its sound, and a beginning-sound picture. Every letter keeps coming around, and missed ones come back sooner."], ["Nov 26", "Luka: brain breaks are numbers to 10, letters and animal sounds, all read aloud, with at most 2 extra questions after misses. I'm watching number recognition 1–10, letter names and beginning sounds. When those are steady (80%+), next is counting objects and numbers to 20."]],
   big: [["Dec 6", "Enzo said bosses were too easy, so bosses are now real battles. He builds a hero and equips gear he has won (weapons hit harder, a shield blocks, helmets add hearts, a buddy hits on combos, a potion heals). Wrong answers and slow ones (30 seconds) let the boss hit back, and the boss can win. Boss questions use his current level, not the world's starting level."], ["Nov 26", "Enzo: starts at NYS 3rd-grade content and moves up to 4th and 5th grade as he gets questions right. I'm watching multi-digit multiplication, fractions, word problems and reading inference. Goal: a steady 80%+ at 4th-grade level, then 5th-grade fractions and decimals."]],
-  keira: [["Dec 6", "Keira: boss battles now have a fight timer; hers is 50 seconds per question (Enzo's is 30), since the harder problems take her longer. Reading questions get extra time."], ["Nov 26", "Keira: starts at NYS 5th-grade level with extra word problems (your request). Word problems cover the 5th-grade test types: multi-step money, fractions with unlike denominators, fraction of a number, volume, unit conversions, remainders. I'll look at which types she misses and adjust. Reading: main idea, theme, inference and figurative language."]],
+  keira: [["Dec 6", "Keira: multi-step math now comes with a Work it out panel. The problem is split into labeled steps (for example, Step 1: 6 books at $8 each, then Step 2: add the bookmark). She types each step's answer on a number pad, and it carries into the next step, so she still does every calculation but doesn't have to hold it all in her head. Big division is done by taking out a big chunk first (the partial-quotients method schools use), and 2-digit multiplying by tens and ones. A step missed twice shows its answer so she doesn't get stuck; those answers show in the report as 'worked it out in steps' and count as needing help. Every math question also has a ✏️ Scratch paper button: a full-screen grid sheet to write on."], ["Dec 6", "Keira: boss battles now have a fight timer; hers is 50 seconds per question (Enzo's is 30), since the harder problems take her longer. Reading questions get extra time."], ["Nov 26", "Keira: starts at NYS 5th-grade level with extra word problems (your request). Word problems cover the 5th-grade test types: multi-step money, fractions with unlike denominators, fraction of a number, volume, unit conversions, remainders. I'll look at which types she misses and adjust. Reading: main idea, theme, inference and figurative language."]],
 };
 const TARGET_GRADE = { little: null, big: 3, keira: 5 }, lvGrade = lv => lv <= 2 ? 3 : lv <= 4 ? 4 : lv <= 6 ? 5 : 6;
 const AREA_NAMES = { stickers: "Sticker spelling", numbers: "Number sense", math: "Computation", story: "Word problems", reading: "Reading", vocab: "Grammar & vocabulary", science: "Science", letters: "Letters & sounds", animals: "Animals" };
@@ -8331,12 +8497,12 @@ function openBattle(unit, onDone) {
       b.addEventListener("pointerdown", e => { e.preventDefault(); answer(ch, b); });
       wrap.appendChild(b);
     });
-    layout();
+    layout(); stepify(round, wrap, promptEl, track);
     let lock;
     if (PRO) lock = Math.min(3000, Math.max(1200, askText(round.ask).length * 40));
     else { say(...round.ask); lock = Math.min(2600, Math.max(700, partTimes(round.ask).slice(-1)[0] * 800)); }
     const r0 = round;
-    later(() => { if (round !== r0) return; wrap.querySelectorAll(".choice").forEach(x => x.classList.remove("wait")); unlockAt = performance.now(); if (TIME) { tMax = TIME * (round.kind === "long" ? 1.8 : 1); tLeft = tMax; } }, lock);
+    later(() => { if (round !== r0) return; wrap.querySelectorAll(".choice").forEach(x => x.classList.remove("wait")); unlockAt = performance.now(); if (TIME) { tMax = TIME * (round.kind === "long" ? 1.8 : 1) * (round._stepsOn ? 1 + round.steps.length * .8 : 1); tLeft = tMax; } }, lock);
   }
   function explain(ch, guessed) {
     const right = [...wrap.children].find(x => x._val === round.answer); if (right) right.classList.add("yes");
@@ -8377,7 +8543,7 @@ function openBattle(unit, onDone) {
     later(() => { if (hp <= 0) win(); else next(); }, wait);
   }
   function timeout() {
-    busy = true; tMax = 0; n++; streak = 0; logAnswer("x", track, round, false, "(time ran out)");
+    unstep(wrap); busy = true; tMax = 0; n++; streak = 0; logAnswer("x", track, round, false, "(time ran out)");
     bossHits(); explain(null, false);
   }
   function win() {
@@ -8394,7 +8560,7 @@ function openBattle(unit, onDone) {
   (function tick(now) {
     if (!ov.isConnected) return;
     const dt = Math.min(.1, (now - last) / 1000); last = now;
-    if (TIME && !busy && !over && tMax > 0) {
+    if (TIME && !busy && !over && tMax > 0 && !scratchOpen) {
       tLeft -= dt; q(".btimer i").style.width = Math.min(100, 100 - Math.max(0, tLeft) / tMax * 100) + "%";
       q(".btimer").classList.toggle("hot", tLeft < tMax * .25);
       if (tLeft <= 0) timeout();
