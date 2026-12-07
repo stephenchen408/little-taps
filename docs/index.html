@@ -183,6 +183,40 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .stk.rare:not(.locked) { background: radial-gradient(circle, #fffbe8, #ffe9a8 70%, #f7c75a); }
 .stk.epic:not(.locked) { background: radial-gradient(circle, #ffffff, #eadcff 60%, #b3e6ff); }
 .stk.locked .skglow, .loot.next .skglow, .bloot:not(.got) .skglow { display: none; }
+/* Towers (tower defense) */
+.tdf { background: #1f4f2c; }
+.tdshop { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 3; display: flex; gap: 6px; align-items: stretch; }
+.tdbuy { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 3px 2px 4px; border: 3px solid var(--ink); border-radius: 14px; background: linear-gradient(#fffdf6, #efe4c8); box-shadow: 0 3px 0 var(--ink); font-weight: 800; transition: transform .12s; }
+.tdbuy .tdicon svg { width: clamp(32px, 7.5vw, 58px); height: clamp(32px, 7.5vw, 58px); display: block; overflow: visible; }
+.tdbuy b { font-size: clamp(.6rem, 2.4vw, .9rem); line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tdbuy small { font-size: clamp(.6rem, 2.3vw, .85rem); line-height: 1.1; }
+.tdbuy.on { background: linear-gradient(#fff6c2, #ffd84d); transform: translateY(-5px); box-shadow: 0 8px 0 var(--ink); }
+.tdbuy.poor { opacity: .5; filter: grayscale(.7); }
+.tdgo { flex: 1.25 1 0; min-width: 0; border: 3px solid var(--ink); border-radius: 14px; background: linear-gradient(#B4F0A8, var(--leaf)); font: 800 clamp(.8rem, 3vw, 1.25rem)/1.05 "Baloo 2", sans-serif; box-shadow: 0 3px 0 var(--ink); }
+.tdgo.ready { animation: glow 1s ease-in-out infinite; }
+.tdpop { position: absolute; z-index: 5; width: min(240px, 72vw); display: flex; flex-direction: column; gap: 6px; padding: 10px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink); }
+.tdpop b { font-size: 1.1rem; } .tdpop small { font-weight: 700; color: #3d5a80; line-height: 1.2; } .tdpop em { font-style: normal; font-weight: 800; color: #b06a00; }
+.tdpop button { padding: 7px 10px; border: 3px solid var(--ink); border-radius: 999px; font-weight: 800; font-size: 1rem; background: linear-gradient(#fff6c2, #ffd84d); box-shadow: 0 3px 0 var(--ink); }
+.tdpop .tdsell { background: #fff; } .tdpop button:disabled { opacity: .45; }
+.tdq { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 10px; background: rgba(23,58,94,.45); }
+.tdcard { height: min(100%, 600px); }
+.tdchip { white-space: nowrap; font-size: clamp(.78rem, 3.1vw, 1.05rem); }
+.tdspeed.on { background: var(--sun); }
+/* Tutoring sheet */
+.tsheet { position: fixed; inset: 0; z-index: 97; display: flex; align-items: flex-end; justify-content: center; padding: 12px 12px max(14px, env(safe-area-inset-bottom)); background: rgba(23,58,94,.35); animation: tfade .2s; }
+.tcard { width: min(100%, 640px); max-height: 72vh; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; background: linear-gradient(#FFFDF3, #FFF0C8); border: 4px solid var(--ink); border-radius: 24px; box-shadow: 0 8px 0 var(--ink); animation: tup .35s cubic-bezier(.3,1.5,.5,1); }
+.thead { display: flex; align-items: center; gap: 10px; font-size: clamp(1.25rem, 5vw, 1.65rem); }
+.ticon { font-size: 1.5em; line-height: 1; }
+.tbody p { margin: 0 0 6px; font-weight: 700; font-size: clamp(1.05rem, 4.4vw, 1.35rem); line-height: 1.35; }
+.twarn { color: #b3261e; background: #ffe3dd; border: 2px solid #f3a99c; border-radius: 12px; padding: 6px 10px; }
+.tmore { color: #3d5a80; font-size: clamp(.95rem, 3.9vw, 1.15rem) !important; }
+.tsteps { margin: 0 0 6px; padding-left: 1.5em; display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: clamp(1rem, 4.2vw, 1.3rem); }
+.tgo { align-self: flex-end; padding: 10px 24px; border: 3px solid var(--ink); border-radius: 999px; background: linear-gradient(#B4F0A8, var(--leaf)); font: 800 1.2rem/1 "Baloo 2", sans-serif; box-shadow: 0 4px 0 var(--ink); }
+.tgo:disabled { opacity: .45; }
+@keyframes tup { from { transform: translateY(60%); opacity: 0; } }
+@keyframes tfade { from { opacity: 0; } }
+.choice.out { opacity: .35; pointer-events: none; filter: grayscale(.7); }
+.choice.out span { text-decoration: line-through; text-decoration-thickness: 4px; }
 /* Work it out (step-by-step) and scratch paper */
 .stepsbox { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
 .stepsbox.alldone .slist { animation: glow .7s; }
@@ -985,6 +1019,63 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
   .hop, .pop-in, .wiggle, .choice.yes, .card.matched .inner, .ear, .veh.enter, .rcard, .rcard .big { animation: none; }
   .card .inner { transition-duration: .01s; }
 }
+/* ---- Map upgrade: scenery, trail and coin-style stops ---- */
+.band .scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.band { overflow: hidden; }
+.bname { z-index: 2; box-shadow: 0 3px 0 rgba(23,58,94,.3); }
+.deco { font-size: 2.3rem; opacity: 1; filter: drop-shadow(0 4px 0 rgba(23,58,94,.25)); animation: decobob 3s ease-in-out infinite; z-index: 1; }
+.deco:nth-of-type(2n) { animation-delay: -1.5s; }
+@keyframes decobob { 50% { transform: translate(-50%, -58%) rotate(4deg); } }
+.mpath polyline.edge { stroke: rgba(107,74,42,.9); stroke-width: 28; stroke-dasharray: none; }
+.mpath polyline.trail { stroke: #f6e0b0; stroke-width: 20; stroke-dasharray: none; }
+.mpath polyline.glow { stroke: #ffd84d; stroke-width: 20; stroke-dasharray: none; filter: drop-shadow(0 0 6px rgba(255,200,60,.9)); }
+.mpath polyline:not([class]) { stroke: rgba(255,255,255,.95); stroke-width: 5; stroke-dasharray: 2 14; }
+.mpath polyline.done { stroke: #fff6c2; stroke-width: 6; stroke-dasharray: 2 14; }
+.node { background: radial-gradient(circle at 35% 30%, #ffffff, #e2e7ee 45%, #aab4c3); color: #5b6578; box-shadow: 0 5px 0 var(--ink), inset 0 -5px 0 rgba(0,0,0,.12), 0 10px 16px rgba(23,58,94,.22); z-index: 2; }
+.node.done { background: radial-gradient(circle at 35% 30%, #fffbe0, #ffd84d 50%, #f0a81c); color: #7a4a08; }
+.node.cur { background: radial-gradient(circle at 35% 30%, #eaffd6, #7be06a 50%, #3fa64e); color: var(--ink); box-shadow: 0 5px 0 var(--ink), 0 0 0 6px rgba(255,255,255,.65), 0 0 28px rgba(120,255,120,.95); }
+.node.chest { background: radial-gradient(circle at 35% 30%, #ffffff, #ffd0ec 50%, #ff8ad0); }
+.node.boss { background: radial-gradient(circle at 35% 30%, #ffffff, #d9c6ff 45%, #9b73ff); }
+.node.boss.done { background: radial-gradient(circle at 35% 30%, #fffbe0, #ffd84d 50%, #f0a81c); }
+.nchest { font-style: normal; font-size: 2.1rem; line-height: 1; display: grid; place-items: center; }
+.nchest .skglow { display: none; }
+.node.lock .nchest { filter: saturate(.5) brightness(.95); }
+.me { z-index: 3; }
+/* ---- Sticker book: an album page, with die-cut stickers ---- */
+.book { background: radial-gradient(rgba(180,150,100,.18) 1.2px, transparent 1.6px) 0 0 / 18px 18px, linear-gradient(#FFFBEF, #FFF0CF); }
+.bookhead { text-shadow: 0 2px 0 #fff; }
+.stk { background: linear-gradient(#ffffff, #fbf4e3); box-shadow: inset 0 -4px 0 rgba(23,58,94,.08), 0 3px 0 rgba(23,58,94,.25); }
+.stk:not(.locked) span { filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 3px rgba(23,58,94,.35)); transform: rotate(var(--rot, 0deg)); }
+.stk.locked { background: rgba(255,255,255,.45); box-shadow: none; }
+.rcard .big { filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 10px 8px rgba(23,58,94,.35)); }
+.rcard.weapon .big, .rcard.epic .big { filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 0 16px rgba(255,200,60,.85)); }
+.rcard.epic .big { filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 0 16px rgba(170,110,255,.9)); }
+/* ---- Quiz screens: soft themed patterns behind the question ---- */
+.field.quiz { isolation: isolate; }
+.field.quiz::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55; background-size: 220px 220px; }
+.numbers-bg::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg font-family='Arial Rounded MT Bold,Arial' font-weight='700' fill='%23ffb347' opacity='.28'%3E%3Ctext x='20' y='50' font-size='34'%3E3%3C/text%3E%3Ctext x='140' y='40' font-size='26'%3E7%3C/text%3E%3Ctext x='90' y='120' font-size='40'%3E5%3C/text%3E%3Ctext x='30' y='190' font-size='28'%3E9%3C/text%3E%3Ctext x='170' y='180' font-size='34'%3E2%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+.letters-bg::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg font-family='Georgia,serif' font-weight='700' fill='%234da8ff' opacity='.22'%3E%3Ctext x='18' y='52' font-size='36'%3EA%3C/text%3E%3Ctext x='140' y='44' font-size='28'%3Eb%3C/text%3E%3Ctext x='88' y='122' font-size='40'%3EM%3C/text%3E%3Ctext x='28' y='192' font-size='30'%3Ee%3C/text%3E%3Ctext x='168' y='182' font-size='34'%3ER%3C/text%3E%3C/g%3E%3C/svg%3E"); }
+.math-bg::before { background-image: linear-gradient(rgba(167,123,243,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(167,123,243,.12) 1px, transparent 1px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg font-family='Arial' font-weight='700' fill='%23a77bf3' opacity='.3'%3E%3Ctext x='20' y='50' font-size='34'%3E%2B%3C/text%3E%3Ctext x='140' y='44' font-size='30'%3E%C3%97%3C/text%3E%3Ctext x='92' y='124' font-size='36'%3E%C3%B7%3C/text%3E%3Ctext x='30' y='192' font-size='34'%3E%E2%88%92%3C/text%3E%3Ctext x='168' y='182' font-size='30'%3E%3D%3C/text%3E%3C/g%3E%3C/svg%3E"); background-size: 32px 32px, 32px 32px, 220px 220px; }
+.animals-bg::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%2346b45a' opacity='.25'%3E%3Cellipse cx='40' cy='60' rx='8' ry='14' transform='rotate(-30 40 60)'/%3E%3Cellipse cx='150' cy='40' rx='7' ry='12' transform='rotate(30 150 40)'/%3E%3Cellipse cx='110' cy='140' rx='9' ry='15' transform='rotate(-10 110 140)'/%3E%3Cellipse cx='30' cy='180' rx='7' ry='12' transform='rotate(40 30 180)'/%3E%3C/g%3E%3C/svg%3E"); }
+/* ---- Robot and Balance upgrades ---- */
+.robo { background: radial-gradient(circle at 50% -10%, #ffffff, #e3ecff 55%, #c6d5f6), #E8F0FF; }
+.rboard { background: linear-gradient(#4a5a8f, #26204a); padding: 6px; gap: 4px; box-shadow: 0 6px 0 #1d1a33, 0 12px 24px rgba(23,58,94,.3), inset 0 2px 0 rgba(255,255,255,.25); border: 3px solid var(--ink); }
+.rcell { background: radial-gradient(circle at 30% 25%, #e8f9dc, #c2e6af 58%, #a3d390); box-shadow: inset 0 -3px 0 rgba(0,0,0,.09), inset 0 2px 0 rgba(255,255,255,.7); }
+.bot .face { filter: drop-shadow(0 4px 2px rgba(23,58,94,.35)); }
+.balance { background: linear-gradient(#fff8ea 0%, #ffefd0 62%, #e6c08a 62.5%, #d9ac6c 100%); }
+.eqline { box-shadow: 0 5px 0 var(--ink); background: linear-gradient(#ffffff, #fff4dc); }
+.beam { height: 16px; background: linear-gradient(#e0a061, #a85d28 60%, #7a4321); border: 3px solid var(--ink); border-radius: 10px; box-shadow: 0 4px 0 rgba(23,58,94,.25); position: relative; }
+.beam::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6c2, #f0a81c 60%, #b86a08); border: 3px solid var(--ink); }
+.pan { background: radial-gradient(ellipse at 50% -10%, #fffbe0, #ffd86b 55%, #e2a43c); box-shadow: inset 0 -8px 0 rgba(120,70,0,.12), 0 6px 0 rgba(23,58,94,.25); }
+.post { width: 20px; height: 56px; background: linear-gradient(90deg, #8a4d22, #d58b4a 50%, #8a4d22); border: 3px solid var(--ink); border-top: 0; position: relative; }
+.post::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 90px; height: 14px; margin-left: -45px; border-radius: 8px; background: linear-gradient(#d58b4a, #8a4d22); border: 3px solid var(--ink); }
+/* ---- Little-kid toys: glossy pieces, wooden trays, workbench ---- */
+.piece svg, .vpart svg { filter: drop-shadow(0 5px 0 rgba(23,58,94,.22)); }
+.piece::after { content: ""; position: absolute; left: 20%; top: 14%; width: 38%; height: 26%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,.62), rgba(255,255,255,0) 70%); pointer-events: none; }
+.workshop { background: linear-gradient(#fff6e3 0%, #ffe8c2 68%, #e8c08a 68.4%, #d6a463 100%); }
+.shapes .row.holes { background: linear-gradient(#fae0ad, #e7b46e); box-shadow: inset 0 4px 0 rgba(255,255,255,.5), inset 0 -6px 0 rgba(120,70,0,.15), 0 5px 0 rgba(23,58,94,.25); }
+.board .cell:not(.full) { box-shadow: inset 0 2px 4px rgba(0,0,0,.28); }
+.slot { background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.75), rgba(23,58,94,.08)); box-shadow: inset 0 -3px 0 rgba(23,58,94,.08); }
 </style>
 
 <div id="bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -1111,6 +1202,12 @@ window.LT = (() => {
     { id: "svg:potion", slot: "potion", name: "Potion", heal: 2 },
   ];
   const BOSSES = [["goblin","Goblin King"],["golem","Stone Golem"],["samurai","Shadow Samurai"],["dragon","Ice Dragon"],["wizard","Dark Wizard"]];
+  const TUTOR_PHRASES = ["Not quite. Here's a hint.", "Let's look at how to solve it.", "Guessing added another question!", "Teen numbers start with a one.", "Look at each number carefully.",
+    "Count up from the first number.", "Bigger numbers come later when we count.", "Count the long tens first, then the ones.", "Count by the same jump each time.",
+    "Look for the same letter, big and little.", "Say the word slowly. Listen to the very first sound.", "Rhyming words sound the same at the end.", "Look at the first letter of the word.",
+    "Sing the A B C song in your head.", "Think about the animal. What does it say? Where does it live?", "Count them one at a time.", "Look carefully and try again."];
+  const TOWER_PHRASES = ["Towers", "Build towers to make a maze!", "Here they come!", "Wave complete!", "Bonus gold!", "Oh no! The castle fell.", "You can't block the path!",
+    "Not enough gold.", "Upgraded!", "Boss wave!", "You defended the kingdom!", "Arrow", "Cannon", "Ice", "Lightning", "Magic", "Pick a tower, then tap the grass to build it."];
   const BATTLE_PHRASES = ["Boss battle!","Combo!","Blocked!","You beat the boss!","The boss won this time. Train and try again!","Too slow! The boss attacks!",
     "Your buddy attacks!","You drank the potion!","Make your hero first!","My hero","Fists","None","Pick your gear for the battle!","Try again!",
     "Beat a boss to win this!","Win more stickers to unlock this!","Fight!"];
@@ -1509,7 +1606,7 @@ window.LT = (() => {
     ["Letter time!", "and"].forEach(p => add(p));
     HERO_CLASSES.forEach(([, n]) => add(n)); HERO_HAIRS.forEach(([, n]) => add(n)); GEAR.forEach(g => { add(g.name); if (g.pro) add(g.pro); });
     BOSSES.forEach(([k, n]) => { add(n); add("boss:" + k, `Here comes the ${n}!`); add("mboss:" + k, `Here comes the Mega ${n}!`); });
-    BATTLE_PHRASES.forEach(p => add(p));
+    BATTLE_PHRASES.forEach(p => add(p)); TUTOR_PHRASES.forEach(p => add(p)); TOWER_PHRASES.forEach(p => add(p));
     COLORS.forEach(c => add(c.n));
     SHAPE_INFO.forEach(([n, sides]) => { add(n); if (sides) add("sides:" + n, `${cap(an(n))} ${n} has ${numWords(sides)} sides!`); });
     [...SPELL3, ...SPELL4].forEach(([w]) => { add(w); add("spell:" + w, `Can you spell ${w}?`); });
@@ -2030,7 +2127,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "36 (Dec 6, step-by-step math and scratch paper for Keira)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "37 (Dec 6, Towers, tutoring hints, soft sounds and new graphics)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -2046,33 +2143,72 @@ function audio(noResume) {
   } catch (e) { ac = null; }
   return ac;
 }
-function tone(f, { d = .18, type = "sine", v = .2, at = 0, to = null } = {}) {
-  const a = audio(); if (!a) return;
+// All sound effects go through one soft bus: a gentle low-pass, a little room reverb and a limiter, so they sound warm and never harsh.
+// (The recorded voice doesn't use it.)
+let busIn = null;
+function bus() {
+  const a = audio(); if (!a) return null;
+  if (busIn && busIn.context === a) return busIn;
+  busIn = a.createGain(); busIn.gain.value = .85;
+  const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = Math.min(5200, a.sampleRate / 2.4); lp.Q.value = .4;
+  const comp = a.createDynamicsCompressor(); comp.threshold.value = -16; comp.knee.value = 12; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .18;
+  const wet = a.createGain(); wet.gain.value = .16;
+  const rev = a.createConvolver(), len = Math.floor(a.sampleRate * 1.1), ir = a.createBuffer(2, len, a.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+  rev.buffer = ir;
+  busIn.connect(lp); lp.connect(comp); lp.connect(rev); rev.connect(wet); wet.connect(comp); comp.connect(a.destination);
+  return busIn;
+}
+function tone(f, { d = .18, type = "sine", v = .2, at = 0, to = null, a: att = .012 } = {}) {
+  const a = audio(), out = bus(); if (!a || !out) return;
   const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
   o.type = type; o.frequency.setValueAtTime(f, t);
-  if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
-  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .03);
+  if (to) o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + d);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, v), t + att); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(out); o.start(t); o.stop(t + d + .03);
 }
-function noise(d, v) {
-  const a = audio(); if (!a) return;
-  const b = a.createBuffer(1, Math.floor(a.sampleRate * d), a.sampleRate), ch = b.getChannelData(0);
-  for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
-  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-  s.buffer = b; f.type = "highpass"; f.frequency.value = Math.min(1200, a.sampleRate / 3); g.gain.value = v;
-  s.connect(f).connect(g).connect(a.destination); s.start();
+// Filtered noise with an optional filter sweep: whooshes, splashes, hits.
+let noiseBuf = null;
+function noise(d, v, { type = "highpass", f = 1200, to = null, q = .7, at = 0 } = {}) {
+  const a = audio(), out = bus(); if (!a || !out) return;
+  if (!noiseBuf || noiseBuf.sampleRate !== a.sampleRate) { noiseBuf = a.createBuffer(1, a.sampleRate * 2, a.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+  const t = a.currentTime + at, s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(), ny = a.sampleRate / 2.2;
+  s.buffer = noiseBuf; fl.type = type; fl.Q.value = q; fl.frequency.setValueAtTime(Math.min(f, ny), t);
+  if (to) fl.frequency.exponentialRampToValueAtTime(Math.min(Math.max(30, to), ny), t + d);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, v), t + Math.min(.03, d / 4)); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  s.connect(fl).connect(g).connect(out); s.start(t, Math.random() * Math.max(0, 1.9 - d)); s.stop(t + d + .05);
 }
 const SCALE = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760];
+const bell = (f, at = 0, v = .12, d = .6) => { tone(f, { d, v, at, a: .004 }); tone(f * 2.01, { d: d * .5, v: v * .3, at, a: .004 }); };
+let lastTap = 0, lastSpark = 0;
 const sfx = {
-  pop() { tone(900, { d: .09, type: "triangle", v: .3, to: 160 }); noise(.07, .3); },
-  tap() { tone(620, { d: .1, v: .18, to: 880 }); },
-  note(i) { tone(SCALE[(i - 1) % SCALE.length], { d: .3, type: "triangle", v: .2 }); },
-  snap() { tone(520, { d: .07, type: "square", v: .07 }); tone(784, { d: .16, at: .06, type: "triangle", v: .18 }); },
-  yay() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, { d: .28, at: i * .085, type: "triangle", v: .17 })); },
-  flip() { tone(380, { d: .08, type: "triangle", v: .12, to: 620 }); },
-  boop() { tone(330, { d: .2, v: .15, to: 240 }); },
-  swish() { noise(.35, .18); },
+  tap() { const n = performance.now(); if (n - lastTap < 60) return; lastTap = n; tone(1150, { d: .06, v: .06, a: .002, to: 950 }); noise(.03, .02, { type: "bandpass", f: 3200, q: 2 }); },
+  pop() { tone(420, { d: .12, v: .18, to: 1100, a: .004 }); noise(.05, .05, { type: "bandpass", f: 2400, q: 1.5 }); },
+  note(i) { bell(SCALE[(Math.max(1, i) - 1) % SCALE.length], 0, .12, .45); },
+  snap() { tone(700, { d: .05, v: .07, type: "triangle", a: .002 }); bell(1047, .05, .09, .35); },
+  yay() { [523, 659, 784, 1047, 1319].forEach((f, i) => bell(f, i * .075, .09, .7)); sfx.sparkle(.35); },
+  flip() { noise(.12, .05, { type: "bandpass", f: 900, to: 2600, q: 1 }); tone(420, { d: .08, v: .04, to: 640 }); },
+  boop() { tone(300, { d: .24, v: .11, to: 210 }); tone(150, { d: .22, v: .06, to: 110 }); },
+  swish() { noise(.32, .1, { type: "bandpass", f: 600, to: 3000, q: .8 }); },
+  whoosh() { noise(.42, .09, { type: "bandpass", f: 300, to: 1800, q: .9 }); },
+  coin() { bell(1319, 0, .07, .25); bell(1760, .07, .07, .45); },
+  sparkle(at = 0) { const n = performance.now(); if (n - lastSpark < 250) return; lastSpark = n; for (let i = 0; i < 6; i++) bell(1600 + Math.random() * 1600, at + i * .045 + Math.random() * .02, .03, .3); },
+  thud(k = 1) { tone(120, { d: .25, v: .18 * k, to: 55, a: .003 }); noise(.12, .07 * k, { type: "lowpass", f: 600, to: 120 }); },
+  hit(k = 1) { tone(180, { d: .14, v: .15 * k, type: "triangle", to: 70, a: .002 }); noise(.1, .1 * k, { type: "bandpass", f: 1400, to: 400, q: .8 }); },
+  slash() { noise(.22, .12, { type: "bandpass", f: 2600, to: 500, q: 1.2 }); tone(900, { d: .15, v: .03, to: 300 }); },
+  zap() { tone(1400, { d: .18, v: .05, type: "sawtooth", to: 300 }); noise(.15, .04, { type: "highpass", f: 3000 }); },
+  boom(k = 1) { tone(90, { d: .5, v: .22 * k, to: 35, a: .005 }); noise(.5, .14 * k, { type: "lowpass", f: 1200, to: 80 }); },
+  magic() { [784, 988, 1175, 1568].forEach((f, i) => bell(f, i * .06, .055, .5)); sfx.sparkle(.2); },
+  ice() { [2093, 2637, 3136].forEach((f, i) => bell(f, i * .03, .035, .35)); noise(.2, .035, { type: "highpass", f: 4000 }); },
+  splash() { noise(.35, .09, { type: "lowpass", f: 2400, to: 300 }); },
+  place() { tone(260, { d: .1, v: .13, type: "triangle", to: 180, a: .002 }); noise(.06, .05, { type: "bandpass", f: 800, q: 1.5 }); },
+  levelup() { [523, 659, 784, 1047].forEach((f, i) => bell(f, i * .1, .09, .5)); [1047, 1319, 1568].forEach(f => bell(f, .45, .06, 1.1)); sfx.sparkle(.5); },
+  reveal() { noise(.6, .05, { type: "bandpass", f: 400, to: 4000, q: .6 }); sfx.sparkle(.4); bell(1568, .55, .07, .9); },
+  soft(kind) { if (kind === "hint") { bell(880, 0, .06, .4); bell(1175, .09, .05, .5); } else bell(988, 0, .05, .4); },
+  step() { tone(200 + Math.random() * 40, { d: .05, v: .045, type: "triangle", a: .002 }); },
 };
+// A soft click for every menu button (game answer buttons have their own sounds).
+document.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest("button"); if (b && !b.closest(".choices, .qtiles, .spad, .scbar") && !b.disabled) sfx.tap(); }, true);
 
 /* ======================================================================
    Voice. say(...parts) takes phrase keys and numbers. With the recorded voice
@@ -2352,7 +2488,7 @@ function reward(lead, next) {
   ov.className = "reward";
   ov.innerHTML = `<div class="rcard${s && s[2] ? (s[2] === 2 ? " epic" : " weapon") : ""}"><div class="big">${s ? stkArt(s[0]) : "⭐"}</div><div class="rt">${s ? (s[2] === 2 ? "✨ Epic sticker!" : s[2] ? "⚔️ New weapon!" : "New sticker!") : "You earned a star!"}</div>${s ? (PRO ? spellHTML(s[1]) : `<div class="rname">${s[1]}</div>`) : ""}<div class="rquiz" hidden></div></div>`;
   stage.appendChild(ov);
-  sfx.yay(); celebrate();
+  sfx.reveal(); later(() => sfx.yay(), 450); celebrate();
   let closed = false;
   const close = () => { if (closed) return; closed = true; ov.remove(); if (next) next(); };
   if (!s) { say(lead, "You earned a star!"); const t0 = performance.now(); ov.addEventListener("pointerdown", () => { if (performance.now() - t0 > 1500) close(); }); later(close, 3200); return; }
@@ -2639,6 +2775,7 @@ function levelInfo(xp) { let lv = 1, need = 100, rest = xp; while (rest >= need)
 let xpPopEl = null, xpPopT = 0, xpPopSum = { xp: 0, c: 0 };
 function xpPop(xp, c) {
   xpPopSum.xp += xp; xpPopSum.c += c;
+  if (c) setTimeout(() => sfx.coin(), 320);
   if (!xpPopEl || !xpPopEl.isConnected) { xpPopEl = document.createElement("div"); xpPopEl.className = "xppop"; document.body.appendChild(xpPopEl); }
   xpPopEl.innerHTML = `+${xpPopSum.xp} XP${xpPopSum.c ? ` <span>🪙 +${xpPopSum.c}</span>` : ""}`; replay(xpPopEl, "xpin"); xpPopEl.hidden = false;
   clearTimeout(xpPopT); xpPopT = setTimeout(() => { xpPopEl.hidden = true; xpPopSum = { xp: 0, c: 0 }; }, 1800);
@@ -2661,7 +2798,7 @@ function levelUp(lv, bossReady) {
   const chest = lv % 5 === 0 && lv % 10 !== 0;
   if (chest) store.set("coins", store.get("coins", 0) + 50);
   banner(`⬆️ Level ${lv}!`, bossReady ? "⚔️ Boss challenge ready on your map!" : chest ? "🎁 Treasure chest: +50 coins" : worldOf(lv).name);
-  celebrate(); sfx.yay(); setTimeout(() => say("Level up!", bossReady ? "Boss challenge ready!" : chest ? "Treasure chest!" : null), 900);
+  celebrate(); sfx.levelup(); setTimeout(() => say("Level up!", bossReady ? "Boss challenge ready!" : chest ? "Treasure chest!" : null), 900);
 }
 // A small progress strip: the level bar fills from where it was to where it is now.
 function xpStrip(before) {
@@ -2789,6 +2926,7 @@ const COACH = {
   hop: { g: "tap", line: "Tap a lily pad to hop on it.", from: [.5, .5], once: true },
   merge: { g: "drag", line: "Drag to aim. Let go to drop!", from: [.3, .2], to: [.7, .2], once: true },
   castle: { g: "tap", line: "Tap to shoot an arrow!", from: [.5, .4], once: true },
+  towers: { g: "tap", line: "Pick a tower, then tap the grass to build it.", from: ".tdbuy", once: true },
   duel: { g: "tap", line: "Answer right to strike!", from: ".choices", quiz: true },
   slice: { g: "drag", line: "Swipe to slice the fruit! Don't touch the bombs.", from: [.2, .6], to: [.8, .4], once: true },
   flap: { g: "tap", line: "Tap to flap! Fly through the gaps.", from: [.5, .55], once: true },
@@ -2860,7 +2998,7 @@ function openGate(onDone, opts = {}) {
   if (!boss) store.set("gateLast", track);
   // got = right on the first try; every miss adds one more problem (up to 4 more), so guessing makes the break longer.
   // Difficulty adapts as it goes: two right in a row = a harder problem next; two misses in a row = a bit easier.
-  let lvl = boss ? boss.lv : skillOf(track), got = 0, misses = 0, need = Q, streak = 0, missStreak = 0, round = null, busy = false, unlockAt = 0;
+  let lvl = boss ? boss.lv : skillOf(track), got = 0, misses = 0, need = Q, streak = 0, missStreak = 0, round = null, busy = false, unlockAt = 0, guesses = 0, shownAt = 0, readMs = 0;
   const ov = document.createElement("div");
   ov.className = "gate" + (boss ? " boss" : "");
   ov.innerHTML = '<div class="gcard"><div class="ghead"><b>' + (boss ? "⚔️ Boss challenge" : "🧠 Brain break!") + '</b><span class="glv"></span><span class="gpips"></span><button class="tool big" aria-label="Say it again">🔊</button></div><div class="gbody"><div class="prompt"></div><div class="choices"></div></div></div>';
@@ -2877,28 +3015,48 @@ function openGate(onDone, opts = {}) {
     wrap.style.gridTemplateColumns = `repeat(${k === 2 ? 2 : land ? (k === 4 ? 2 : k) : (k === 3 ? 1 : 2)}, 1fr)`;
     if (round && round.relayout) round.relayout(promptEl);
   }
+  // Guessing: a wrong answer faster than the question could be read. The first one gets a warning; each one after that adds a question.
+  function noteGuess() {
+    guesses++;
+    if (guesses >= 2) { need = Math.min(MAXQ + guesses, need + 1); return "Guessing added another question to this brain break."; }
+    return "If you guess, the brain break gets longer. Read it carefully and think it through.";
+  }
+  // Wrong: a hint and another try first (see tutorHint); a second miss shows how to solve it, then the answer.
   function explain(ch, b, guessed) {
-    // Wrong: show the right answer and why, out loud and in writing, then a new problem when they're ready.
-    busy = true; misses++; streak = 0; missStreak++; logAnswer(src, track, round, false, ch);
-    if (!boss) need = Math.min(MAXQ, need + 1);
-    if (missStreak >= 2) { setLvl(lvl - 1); missStreak = 0; } else drawPips();
-    b.classList.remove("pop-in"); b.classList.add("no"); replay(b, "wiggle"); sfx.boop();
+    round._tries = (round._tries || 0) + 1;
+    const first = round._tries === 1;
+    busy = true; streak = 0;
+    b.classList.remove("pop-in", "hint"); b.classList.add("no", "out"); replay(b, "wiggle"); sfx.boop();
+    if (first) {
+      misses++; missStreak++; logAnswer(src, track, round, false, ch);
+      if (!boss) need = Math.min(MAXQ + guesses, need + 1);
+      if (!boss && paceDown(track, lvl, missStreak)) { setLvl(lvl - 1); missStreak = 0; }
+    }
+    const warn = guessed && PRO && !boss ? noteGuess() : "";
+    drawPips();
+    if (!PRO) {
+      if (!first) { const r = [...wrap.children].find(x => x._val === round.answer); if (r) r.classList.add("hint"); }
+      say(...round.wrong(ch), P(.3), first ? lukaHint(round) : "Look carefully and try again.");
+      later(() => { busy = false; }, 900);
+      return;
+    }
+    if (first) {
+      const h = tutorHint(round, ch);
+      say(warn ? (guesses >= 2 ? "Guessing added another question!" : "Slow down and read carefully.") : "Not quite. Here's a hint.");
+      tutorSheet({ icon: warn ? "🛑" : h.slip ? "🔍" : "💡", title: warn ? "Slow down!" : h.slip ? "Check this" : "Here's a hint", html: `${warn ? `<p class="twarn">${warn}</p>` : ""}<p>${esc(h.text)}</p>`,
+        button: "Try again ▶", wait: warn ? 2600 : 1400, onClose: () => { busy = false; shownAt = performance.now(); readMs = 1200; } });
+      return;
+    }
     const right = [...wrap.children].find(x => x._val === round.answer); if (right) right.classList.add("yes");
-    wrap.querySelectorAll(".choice").forEach(x => x !== b && x !== right && x.classList.add("fade"));
+    wrap.querySelectorAll(".choice").forEach(x => x !== right && x.classList.add("fade"));
     if (round.onRight) round.onRight(promptEl);
-    const why = round.right.length === 1 && !round.full ? ["The answer is", ...round.right] : round.right;
-    const parts = [...(guessed ? ["Slow down and read carefully.", P(.3)] : []), "Not quite.", P(.25), ...why];
-    const bar = document.createElement("div"); bar.className = "gexplain";
-    bar.innerHTML = `<p>${guessed ? "<b>Slow down and read carefully.</b> " : ""}${askText(why)}</p><button class="gotit" disabled>Got it ▶</button>`;
-    card.appendChild(bar);
-    say(...parts);
-    const go = $(".gotit", bar);
-    later(() => { go.disabled = false; replay(go, "hop"); }, Math.min(4000, Math.max(1500, partTimes(parts).slice(-1)[0] * 1000 - 300)));
-    go.addEventListener("click", () => { bar.remove(); if (boss && got + misses >= Q) finish(); else next(false); });
+    say("Let's look at how to solve it.");
+    teachSheet(round, () => { if (boss && got + misses >= Q) finish(); else next(false); }, warn);
   }
   function next(first) {
     if (boss) { track = boss.boss[(got + misses) % boss.boss.length]; make = TRACK_FN[track]; }
     busy = false; round = pickRound(make, lvl, track, round && round._c);
+    shownAt = performance.now(); readMs = PRO ? Math.min(9000, Math.max(2500, askText(round.ask).split(" ").length * 230)) : 0;
     if (boss && (boss.topics || []).length) for (let tries = 0; tries < 40 && !topicIn(round._c, boss.topics); tries++) round = pickRound(make, lvl, track, round._c);
     showPrompt(promptEl, round); body.classList.toggle("reading", round.kind === "long");
     const ear = $(".ear", promptEl); if (ear) ear.addEventListener("click", ask);
@@ -2911,11 +3069,12 @@ function openGate(onDone, opts = {}) {
       b.innerHTML = `<span>${text}</span>`; b.setAttribute("aria-label", round.label ? round.label(ch) : text);
       b.addEventListener("pointerdown", e => {
         e.preventDefault();
-        if (busy || b.classList.contains("wait")) return;
-        if (ch !== round.answer) return explain(ch, b, performance.now() - unlockAt < 1500);
+        if (busy || b.classList.contains("wait") || b.classList.contains("out")) return;
+        if (ch !== round.answer) return explain(ch, b, performance.now() - shownAt < readMs);
         // Right: no read-back, just a quick cheer and on to the next one.
-        busy = true; got++; streak++; missStreak = 0; logAnswer(src, track, round, true, null);
-        if (streak >= 2 && streak % 2 === 0) setLvl(lvl + 1); else drawPips();
+        busy = true; got++; missStreak = 0;
+        if (!round._tries) { streak++; logAnswer(src, track, round, true, null); }
+        if (!round._tries && !boss && paceUp(track, lvl, streak)) setLvl(lvl + 1); else drawPips();
         b.classList.remove("pop-in"); b.classList.add("yes"); wrap.querySelectorAll(".choice").forEach(x => x !== b && x.classList.add("fade"));
         sfx.yay(); say(praise());
         later((boss ? got + misses >= Q : got >= need) ? finish : () => next(false), 1000);
@@ -2931,7 +3090,7 @@ function openGate(onDone, opts = {}) {
     later(() => { wrap.querySelectorAll(".choice").forEach(x => x.classList.remove("wait")); unlockAt = performance.now(); }, lock);
     const r0 = round;
     later(function nudge() {
-      if (round !== r0 || busy || !ov.isConnected) return;
+      if (round !== r0 || busy || tutorOpen || !ov.isConnected) return;
       if (!PRO) say(...round.ask);
       later(nudge, PRO ? 20000 : 12000);
     }, PRO ? 20000 : 12000);
@@ -2987,8 +3146,8 @@ function quizGame(root, tools, id, bg, makeRound) {
     if (round && round.relayout) round.relayout(promptEl);
   }
   function levelDone() {
-    const up = mistakes <= 4;
-    if (up) { level++; setLevel(id, level); award(40, 5); }
+    const up = mistakes <= (UP_MISSES[PROFILE] ?? 3), down = !up && mistakes >= PER_LEVEL + 2 && level > floorOf(id);
+    if (up) { level++; setLevel(id, level); award(40, 5); } else if (down) { level--; setLevel(id, level); }
     done = 0; mistakes = 0; drawChip();
     reward(up ? "Level complete!" : "Let's practice this level again.", next);
   }
@@ -3010,21 +3169,23 @@ function quizGame(root, tools, id, bg, makeRound) {
       b.setAttribute("aria-label", round.label ? round.label(ch) : text);
       b.addEventListener("pointerdown", e => {
         e.preventDefault();
-        if (busy) return;
+        if (busy || b.classList.contains("out")) return;
         b.classList.remove("pop-in"); b.style.animationDelay = "0ms";
         armIdle();
         if (!round._logged) { round._logged = true; logAnswer("l", id, round, ch === round.answer, ch === round.answer ? null : ch); }
         if (ch === round.answer) {
-          busy = true; done++; clearTimeout(idleT); drawChip();
+          busy = true; done++; if (round._stepHelp) mistakes++; clearTimeout(idleT); drawChip();
           wrap.querySelectorAll(".choice").forEach(x => x !== b && x.classList.add("fade"));
           b.classList.remove("hint"); b.classList.add("yes"); sfx.yay(); celebrate();
           say(praise(), ...round.right);
           if (round.onRight) round.onRight(promptEl);
           later(done >= PER_LEVEL ? levelDone : next, round.wait || 3800);
         } else {
-          mistakes++; wrongHere++;
-          replay(b, "wiggle"); sfx.boop(); say(...round.wrong(ch));
-          if (wrongHere >= 2) hint();
+          mistakes++; wrongHere++; round._tries = wrongHere;
+          b.classList.add("out"); replay(b, "wiggle"); sfx.boop();
+          if (!PRO) { say(...round.wrong(ch), P(.3), wrongHere === 1 ? lukaHint(round) : "Look carefully and try again."); if (wrongHere >= 2) hint(); }
+          else if (wrongHere === 1) { const h = tutorHint(round, ch); busy = true; say("Not quite. Here's a hint."); tutorSheet({ icon: h.slip ? "🔍" : "💡", title: h.slip ? "Check this" : "Here's a hint", html: `<p>${esc(h.text)}</p>`, button: "Try again ▶", onClose: () => { busy = false; armIdle(); } }); }
+          else { busy = true; say("Let's look at how to solve it."); teachSheet(round, () => { busy = false; hint(); armIdle(); }); }
         }
       });
       wrap.appendChild(b);
@@ -3392,6 +3553,217 @@ function numberRoundPro(level) {
     onRight: el => fillBlank(el, ans),
   };
 }
+// ---------- Tutoring: a wrong answer gets a hint and another try first, never the answer straight away ----------
+// 1st miss: if it looks like a slip (off by one, a place-value slip, swapped digits, the wrong sign, stopping after the first step), point
+//   at that; otherwise a tip about the concept. The wrong choice is crossed out and they try again.
+// 2nd miss: a worked explanation of how to get it (the "why"), then the right answer is shown.
+// The little kid hears short recorded hints instead (he can't read yet).
+const OPW = { plus: "+", minus: "−", times: "×", "divided by": "÷" }, OPNAME = { "+": "add", "−": "subtract", "×": "multiply", "÷": "divide" };
+const doOp = (a, op, b) => op === "+" ? a + b : op === "−" ? a - b : op === "×" ? a * b : b ? a / b : NaN;
+const toNum = x => { if (typeof x === "number") return x; const m = /^\$?(-?[\d,]*\.?\d+)$/.exec(String(x).trim()); return m ? parseFloat(m[1].replace(/,/g, "")) : null; };
+const toFrac = x => { const m = /^(\d+)\/(\d+)$/.exec(String(x).trim()); return m ? { n: +m[1], d: +m[2] } : null; };
+const toRem = x => { const m = /^(\d+) R(\d+)$/.exec(String(x).trim()); return m ? { q: +m[1], r: +m[2] } : null; };
+// The first "number, operation, number" in what the question says.
+function opsOf(round) {
+  const a = round.ask || [];
+  for (let i = 0; i + 2 < a.length; i++) if (typeof a[i] === "number" && OPW[a[i + 1]] && typeof a[i + 2] === "number") return { a: a[i], op: OPW[a[i + 1]], b: a[i + 2] };
+  return null;
+}
+const PLACE = { 10: "tens", 100: "hundreds", 1000: "thousands", 10000: "ten thousands" };
+// Spotting a slip: returns a sentence that points at it, or null.
+function slipOf(round, picked) {
+  const A = round.answer, ops = opsOf(round), p = toNum(picked), a = toNum(A), fN = n => fmtN(n);
+  // Stopped after an earlier step of a multi-step problem.
+  if (p != null && round.steps) {
+    const k = round.steps.findIndex((s, i) => i < round.steps.length - 1 && Math.abs((s.m ? s.ans / 100 : s.ans) - p) < 1e-6);
+    if (k >= 0) return `That's only part of the way: it's the answer to "${round.steps[k].t.toLowerCase()}". Read the question again. What else does it ask you to do?`;
+    // The right steps, but the wrong operation in the last one.
+    const last = round.steps[round.steps.length - 1], vals = round.steps.map(s => s.m ? s.ans / 100 : s.ans);
+    if (last.x.length === 3 && OPNAME[last.x[1]]) {
+      const v = t => t && typeof t === "object" ? vals[t.r] : toNum(t), x = v(last.x[0]), y = v(last.x[2]);
+      if (x != null && y != null) for (const op of ["+", "−", "×", "÷"]) if (op !== last.x[1] && Math.abs(doOp(x, op, y) - p) < 1e-6) return `Check the last part: should you ${OPNAME[op]} there, or ${OPNAME[last.x[1]]}? Read what happens in the story.`;
+    }
+  }
+  if (p != null && a != null) {
+    // The wrong operation.
+    if (ops) for (const op of ["+", "−", "×", "÷"]) if (op !== ops.op && Math.abs(doOp(ops.a, op, ops.b) - p) < 1e-6) return `Look at the sign! This problem says ${ops.op} (${OPNAME[ops.op]}), and you ${OPNAME[op] === "add" ? "added" : OPNAME[op] === "subtract" ? "subtracted" : OPNAME[op] === "multiply" ? "multiplied" : "divided"}.`;
+    // One group too many or too few.
+    if (ops && ops.op === "×" && (p === ops.a * (ops.b + 1) || p === ops.a * (ops.b - 1))) return `So close! That's one group of ${ops.a} ${p > a ? "too many" : "too few"}. There are ${ops.b} groups of ${ops.a}.`;
+    if (ops && ops.op === "×" && (p === ops.b * (ops.a + 1) || p === ops.b * (ops.a - 1))) return `So close! That's one group of ${ops.b} ${p > a ? "too many" : "too few"}. Count the groups again.`;
+    const d = Math.abs(p - a);
+    if (PLACE[d] && Number.isInteger(p) && Number.isInteger(a)) return `Very close! Look at the ${PLACE[d]} place. ${ops && ops.op === "+" ? "Did you carry?" : ops && ops.op === "−" ? "Did you borrow?" : "Check that digit."}`;
+    if (d > 0 && d <= 2 && Number.isInteger(a) && a >= 6) return `So close, just ${d} away! ` + (!ops ? "Check your work carefully." : ops.op === "÷" ? `Check it: multiply your answer by ${fmtN(ops.b)}. Does it make ${fmtN(ops.a)}?` : ops.op === "−" ? "Check your subtracting. Did you borrow correctly?" : ops.op === "×" ? "Check your times fact." : "Check your adding carefully.");
+    if (Number.isInteger(p) && Number.isInteger(a) && a >= 12 && String(p) === String(a).split("").reverse().join("")) return `You have the right digits, but in the wrong order. Check which digit is the tens.`;
+    if (!Number.isInteger(a) || !Number.isInteger(p)) { if (Math.abs(p * 10 - a) < 1e-6 || Math.abs(p / 10 - a) < 1e-6) return `Check where the decimal point goes. Line up the decimal points first.`; }
+  }
+  const fp = toFrac(picked), fa = toFrac(A);
+  if (fp && fa) {
+    if (fp.d === fa.d * 2 && fp.n === fa.n) return `When the bottom numbers are the same, the bottom stays the same. Only add the top numbers.`;
+    if (fp.d !== fa.d && fp.d > fa.d) return `Careful with the bottom number. You can't just add the bottoms: make them the same first, then add the tops.`;
+    if (fp.d === fa.d) return `The bottom number is right! Now check the top number.`;
+  }
+  const rp = toRem(picked), ra = toRem(A);
+  if (rp && ra) {
+    if (rp.q === ra.q) return `Your number of groups is right! Now check the remainder: multiply back and see what's left over.`;
+    if (rp.r === ra.r) return `Check how many full groups fit. Multiply to test your answer.`;
+  }
+  return null;
+}
+// A tip about the concept that teaches without giving the answer away.
+const TIPS = [
+  [/two-step/i, () => "This problem has two parts. Do one part at a time: what happens first, then what happens next?"],
+  [/times as many/i, () => "\"Times as many\" means multiply. If you know the bigger amount and want the smaller one, divide."],
+  [/remainder/i, () => "Divide, then see what's left over. If the leftover still needs a van or a box, you need one more!"],
+  [/unlike/i, () => "Find a bottom number both fractions can become, change each fraction to it, then add the tops."],
+  [/fraction of a number|fracof/i, () => "Divide by the bottom number to find one part. Then multiply by the top number for that many parts."],
+  [/fractions? \(dividing\)|fractions as division/i, () => "Sharing is dividing. The thing being shared goes on top, the number of people goes on the bottom."],
+  [/fraction/i, () => "The bottom number is how many equal parts in all. The top number is how many parts you have."],
+  [/money/i, () => "Line up the dollars and the cents. 100 cents make 1 dollar."],
+  [/elapsed/i, () => "Add the minutes first. If you go past 60 minutes, that's one more hour."],
+  [/measurement|convert/i, () => "Use the hint in the problem. Going to a smaller unit means more of them, so multiply."],
+  [/volume/i, () => "Volume is length × width × height."],
+  [/area|perimeter/i, () => "Area is the inside: length × width. Perimeter is the outside: add up all the sides."],
+  [/order of operations/i, () => "Multiply or divide first, then add or subtract."],
+  [/long division|divide|division/i, o => o ? `Ask yourself: what number times ${fmtN(o.b)} makes ${fmtN(o.a)}? Use a times fact you know, then check by multiplying.` : "Ask yourself: what number times the divisor makes the total? Check by multiplying."],
+  [/multi-digit|times tables|multiply|multiplication/i, o => o && o.a <= 12 && o.b <= 12 ? `Think of ${o.b} groups of ${o.a}. Skip count by ${o.a}s, or start from a fact you know (like ${o.a} × 10) and add or take away groups.` : o ? `Break ${fmtN(Math.max(o.a, o.b))} into tens and ones. Multiply each part by ${fmtN(Math.min(o.a, o.b))}, then add the parts.` : "Multiplying is adding equal groups. Break a big number into tens and ones, multiply each part, then add."],
+  [/missing factor/i, o => "Which number times the one you know makes the total? Try a few times facts."],
+  [/adding|3-digit add/i, () => "Line up the places. Add the ones first, then the tens, then the hundreds. Carry when a place gets to 10."],
+  [/taking away|subtract/i, () => "Start with the ones. If the top digit is smaller, borrow from the next place."],
+  [/compare/i, () => "\"How many more\" means find the difference: subtract the smaller from the bigger."],
+  [/place value/i, () => "Each place is 10 times the place to its right: ones, tens, hundreds, thousands."],
+  [/rounding/i, () => "Look at the digit just to the right of the place you're rounding to. 5 or more rounds up, 4 or less stays the same."],
+  [/comparing numbers|bigger and smaller/i, () => "Compare the biggest place first. If those match, move to the next place."],
+  [/odd and even/i, () => "Only the ones digit matters. Numbers ending in 0, 2, 4, 6 or 8 are even."],
+  [/prime/i, () => "A prime number has exactly two factors: 1 and itself. Try dividing by 2, 3 and 5."],
+  [/factor/i, () => "Factors are numbers that multiply together to make the number. Try pairs: 1 × it, 2 × ?, 3 × ?…"],
+  [/multiple/i, () => "Multiples are what you get when you skip count by that number."],
+  [/skip counting|pattern/i, () => "Find what changes from one number to the next, and keep doing the same thing."],
+  [/decimal/i, () => "Line up the decimal points. Then add or subtract like whole numbers."],
+  [/reading: (main idea)/i, () => "The main idea is what the whole passage is mostly about, not just one detail."],
+  [/reading: (theme)/i, () => "The theme is the lesson the story teaches. What did the character learn?"],
+  [/reading: (inference)/i, () => "Use clues in the passage plus what you know. The text won't say it straight out."],
+  [/reading: (figurative|metaphor|simile)/i, () => "Figurative language doesn't mean exactly what it says. What picture is the writer painting?"],
+  [/reading/i, () => "Go back to the passage. Find the sentence that answers the question; the answer is in the text."],
+  [/synonym|word meaning|opposite/i, () => "Try each answer in a sentence with the word. Which one makes sense?"],
+  [/spelling/i, () => "Say the word slowly and listen to every sound. Look for a part that looks wrong."],
+  [/plural/i, () => "Words ending in s, x, ch or sh add -es. Words ending in a consonant + y change y to -ies."],
+  [/prefix|suffix/i, () => "Break the word into parts: the beginning (prefix), the root, and the ending (suffix)."],
+  [/parts of speech/i, () => "Nouns name things, verbs are actions, adjectives describe nouns, adverbs describe verbs."],
+  [/contraction/i, () => "A contraction squeezes two words together. The apostrophe takes the place of the missing letters."],
+  [/syllable/i, () => "Clap as you say the word. Each clap is one syllable."],
+  [/animal|science|plants|matter|space|forces|energy|human body/i, () => "Think about what you've learned. Cross out the answers you know are wrong first."],
+  [/word problem/i, () => "Read it again. What do you know? What is it asking? Is it joining, taking away, equal groups or sharing?"],
+];
+function tipOf(round) {
+  const c = String(round._c || ""), o = opsOf(round);
+  for (const [re, f] of TIPS) if (re.test(c)) return f(o);
+  return "Read it again slowly. Cross out the answers you know are wrong, then pick the best one.";
+}
+// What to show after a first miss (big kids read it).
+function tutorHint(round, picked) { const slip = slipOf(round, picked); return { slip: !!slip, text: slip || tipOf(round) }; }
+// A recorded hint for the little kid, by topic.
+function lukaHint(round) {
+  const c = String(round._c || ""), n = toNum(round.answer);
+  if (/number recognition/i.test(c)) return n >= 11 && n <= 19 ? "Teen numbers start with a one." : "Look at each number carefully.";
+  if (/counting order/i.test(c)) return "Count up from the first number.";
+  if (/bigger and smaller/i.test(c)) return "Bigger numbers come later when we count.";
+  if (/tens and ones/i.test(c)) return "Count the long tens first, then the ones.";
+  if (/skip counting/i.test(c)) return "Count by the same jump each time.";
+  if (/big and little/i.test(c)) return "Look for the same letter, big and little.";
+  if (/beginning sounds/i.test(c)) return "Say the word slowly. Listen to the very first sound.";
+  if (/rhymes/i.test(c)) return "Rhyming words sound the same at the end.";
+  if (/sight words/i.test(c)) return "Look at the first letter of the word.";
+  if (/alphabet/i.test(c)) return "Sing the A B C song in your head.";
+  if (/animal/i.test(c)) return "Think about the animal. What does it say? Where does it live?";
+  if (/adding|taking away/i.test(c)) return "Count them one at a time.";
+  return "Look carefully and try again.";
+}
+// A sheet over the bottom of the screen: a hint ("Try again") or a worked explanation ("Got it").
+let tutorOpen = false;
+function tutorSheet({ icon, title, html, button, wait = 1400, onClose }) {
+  tutorOpen = true;
+  const ov = document.createElement("div"); ov.className = "tsheet";
+  ov.innerHTML = `<div class="tcard"><div class="thead"><span class="ticon">${icon}</span><b>${title}</b></div><div class="tbody">${html}</div><button class="tgo" disabled>${button}</button></div>`;
+  document.body.appendChild(ov); sfx.soft && sfx.soft("hint");
+  const go = ov.querySelector(".tgo");
+  later(() => { go.disabled = false; replay(go, "hop"); }, wait);
+  go.addEventListener("click", () => { if (go.disabled) return; ov.remove(); tutorOpen = false; sfx.tap(); onClose && onClose(); });
+  return ov;
+}
+const whyOf = round => round.right.length === 1 && !round.full ? ["The answer is", ...round.right] : round.right;
+// How to solve it, worked through (shown after a second miss): column adding with carrying, subtracting with borrowing,
+// times as equal groups or tens and ones, dividing by multiplying back. Returns a list of lines, or null.
+const PLACE_NAMES = ["ones", "tens", "hundreds", "thousands", "ten thousands"];
+const capW = w => w[0].toUpperCase() + w.slice(1);
+function workedOf(round) {
+  if (round.steps && round.steps.length > 1) {
+    const v = t => t && typeof t === "object" ? (round.steps[t.r].m ? money(round.steps[t.r].ans) : fmtN(round.steps[t.r].ans)) : typeof t === "number" ? fmtN(t) : String(t);
+    return round.steps.map(s => `<b>${esc(s.t)}:</b> ${esc(s.x.map(v).join(" "))} ${s.eq || "="} <b>${s.m ? money(s.ans) : fmtN(s.ans)}${s.u ? " " + esc(s.u) : ""}</b>`);
+  }
+  const o = opsOf(round); if (!o || !Number.isInteger(o.a) || !Number.isInteger(o.b) || o.a < 0 || o.b < 0) return null;
+  const { a, b, op } = o, L = [];
+  if (op === "+" && a >= 10 && b >= 10 && a + b < 100000) {
+    const da = String(a).split("").reverse().map(Number), db = String(b).split("").reverse().map(Number);
+    let carry = 0;
+    for (let i = 0; i < Math.max(da.length, db.length); i++) {
+      const x = da[i] || 0, y = db[i] || 0, s = x + y + carry;
+      L.push(`<b>${capW(PLACE_NAMES[i])}:</b> ${x} + ${y}${carry ? " + 1 (carried)" : ""} = ${s}${s >= 10 ? ` → write ${s % 10}, carry 1` : ""}`);
+      carry = s >= 10 ? 1 : 0;
+    }
+    if (carry) L.push(`<b>Carry the 1</b> to the ${PLACE_NAMES[Math.max(da.length, db.length)]}.`);
+    L.push(`So ${fmtN(a)} + ${fmtN(b)} = <b>${fmtN(a + b)}</b>`);
+    return L;
+  }
+  if (op === "−" && a >= 10 && a > b) {
+    const da = String(a).split("").reverse().map(Number), db = String(b).split("").reverse().map(Number);
+    for (let i = 0; i < da.length; i++) {
+      const y = db[i] || 0;
+      if (da[i] < y) {
+        let j = i + 1; while (da[j] === 0) { da[j] = 9; j++; } da[j]--;
+        L.push(`<b>${capW(PLACE_NAMES[i])}:</b> ${da[i]} is less than ${y}, so borrow 1 from the ${PLACE_NAMES[i + 1]}: ${da[i] + 10} − ${y} = ${da[i] + 10 - y}`);
+        da[i] += 10;
+      } else if (i < String(a).length && (y || i < String(b).length)) L.push(`<b>${capW(PLACE_NAMES[i])}:</b> ${da[i]} − ${y} = ${da[i] - y}`);
+      else if (da[i]) L.push(`<b>${capW(PLACE_NAMES[i])}:</b> bring down ${da[i]}`);
+    }
+    L.push(`So ${fmtN(a)} − ${fmtN(b)} = <b>${fmtN(a - b)}</b>`);
+    return L;
+  }
+  if (op === "×") {
+    if (a <= 12 && b <= 12) return [`${b} groups of ${a}. Count by ${a}s:`, Array.from({ length: b }, (_, i) => a * (i + 1)).join(", "), `So ${a} × ${b} = <b>${a * b}</b>`];
+    const st = mulSteps(a, b) || (a < 10 ? mulSteps(b, a) : null);
+    if (st) return [...st.map((s, i) => `<b>${esc(s.t)}:</b> ${s.x.map(t => t && typeof t === "object" ? fmtN(st[t.r].ans) : typeof t === "number" ? fmtN(t) : t).join(" ").replace(/ ([+×]) /g, " $1 ")} = <b>${fmtN(s.ans)}</b>`)];
+  }
+  if (op === "÷" && b && a % b === 0) {
+    const q = a / b, st = q >= 10 ? divSteps(a, b, q) : null;
+    if (st) return st.map(s => `<b>${esc(s.t)}:</b> ${s.x.map(t => t && typeof t === "object" ? fmtN(st[t.r].ans) : typeof t === "number" ? fmtN(t) : t).join(" ")} = <b>${fmtN(s.ans)}</b>`);
+    return [`Ask: what number times ${b} makes ${fmtN(a)}?`, `${b} × ${q} = ${fmtN(a)}`, `So ${fmtN(a)} ÷ ${b} = <b>${q}</b>`];
+  }
+  return null;
+}
+// Second miss: how to get it, worked through, plus the idea to remember.
+function teachSheet(round, onClose, lead = "") {
+  const w = workedOf(round), tip = tipOf(round);
+  const body = w ? `<ol class="tsteps">${w.map(x => `<li>${x}</li>`).join("")}</ol>` : `<p>${esc(askText(whyOf(round)))}</p>`;
+  return tutorSheet({ icon: "📘", title: "Here's how", html: `${lead ? `<p class="twarn">${esc(lead)}</p>` : ""}${body}<p class="tmore">💡 Remember: ${esc(tip)}</p>`, button: "Got it ▶", wait: 2400, onClose });
+}
+
+// ---------- Pacing: how fast each player moves up and down a level in a topic area ----------
+// Up: Enzo (advanced) after 2 first-try rights in a row, Keira and Luka after 3; anyone also moves up once 9 of their last 10 answers
+// at this level were right. Down: after 2 misses in a row, or when fewer than half of the last 6 answers at this level were right.
+const UP_STREAK = { big: 2, keira: 3, little: 3 };
+const atLevel = (track, lvl) => store.get("log", []).filter(e => e.k === track && e.lv === lvl);
+function paceUp(track, lvl, streak) {
+  if (streak > 0 && streak % (UP_STREAK[PROFILE] || 3) === 0) return true;
+  const xs = atLevel(track, lvl).slice(-10);
+  return streak > 0 && xs.length >= 10 && xs.reduce((a, e) => a + e.ok, 0) >= 9;
+}
+function paceDown(track, lvl, missStreak) {
+  if (missStreak >= 2) return true;
+  const xs = atLevel(track, lvl).slice(-6);
+  return xs.length >= 6 && xs.reduce((a, e) => a + e.ok, 0) < 3;
+}
+// Learn games: a level of ${PER_LEVEL} right answers moves up only if there were few misses, and down if there were a lot.
+const UP_MISSES = { big: 3, keira: 2, little: 3 };
 // Step-by-step work for multi-step problems (shown to players in STEPS_FOR). Each step has a label (t), the expression (x: numbers,
 // signs, text and R(i) = the answer of step i), its answer (ans; money steps are in cents with m: true), the sign before the box (eq, "=" or "→")
 // and words after the box (u).
@@ -5277,15 +5649,33 @@ function gameSnake(root, tools) {
     overlay(ovl, `<b>${mode === "classic" ? `⭐ ${score}` : "Oops!"}</b><span>Swipe to play again</span>`);
   }
   function draw(t) {
-    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#C8EFAE"); bg.addColorStop(1, "#9FD884"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    g.fillStyle = "rgba(255,255,255,.16)";
-    for (let y = 0; y < rows; y++) for (let x = y % 2; x < cols; x += 2) g.fillRect(ox + x * cell, oy + y * cell, cell, cell);
-    for (let i = 0; i < 16; i++) {
-      const fx = ox + (((i * 131) % cols) + .5) * cell, fy = oy + (((i * 71) % rows) + .5) * cell;
-      g.globalAlpha = .5; g.fillStyle = ["#FF8FC7", "#FFFFFF", "#FFD43B"][i % 3]; g.beginPath();
-      for (let k = 0; k < 5; k++) { const a = k * 1.2566, px = fx + Math.cos(a) * cell * .13, py = fy + Math.sin(a) * cell * .13; g.moveTo(px + cell * .09, py); g.arc(px, py, cell * .09, 0, 7); }
-      g.fill(); g.globalAlpha = 1;
+    // The garden is painted once per size: a hedge border, textured grass tiles, tufts, pebbles and flowers.
+    const key = W + "x" + H + "x" + cell + "x" + cols + "x" + rows;
+    if (!draw.bg || draw.key !== key) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1), c = document.createElement("canvas"); c.width = Math.ceil(W * dpr); c.height = Math.ceil(H * dpr);
+      const x = c.getContext("2d"); x.scale(dpr, dpr);
+      const hg = x.createLinearGradient(0, 0, 0, H); hg.addColorStop(0, "#3f8f45"); hg.addColorStop(1, "#2c6e36"); x.fillStyle = hg; x.fillRect(0, 0, W, H);
+      for (let i = 0; i < 260; i++) { x.fillStyle = i % 2 ? "rgba(120,200,110,.35)" : "rgba(20,70,30,.3)"; x.beginPath(); x.arc((i * 89.3) % W, (i * 47.9) % H, 4 + (i % 5) * 2, 0, 7); x.fill(); }
+      const bw = cols * cell, bh = rows * cell;
+      x.fillStyle = "rgba(0,0,0,.25)"; roundRect(x, ox - 3, oy + 3, bw + 6, bh + 6, cell * .4); x.fill();
+      x.save(); roundRect(x, ox, oy, bw, bh, cell * .35); x.clip();
+      const gg = x.createLinearGradient(ox, oy, ox + bw, oy + bh); gg.addColorStop(0, "#c9f0ad"); gg.addColorStop(1, "#99d47f"); x.fillStyle = gg; x.fillRect(ox, oy, bw, bh);
+      for (let yy = 0; yy < rows; yy++) for (let xx = 0; xx < cols; xx++) { x.fillStyle = (xx + yy) % 2 ? "rgba(255,255,255,.16)" : "rgba(40,110,40,.06)"; x.fillRect(ox + xx * cell, oy + yy * cell, cell, cell); }
+      x.strokeStyle = "rgba(50,120,50,.35)"; x.lineWidth = 1.4;
+      for (let i = 0; i < cols * rows * .9; i++) { const px = ox + ((i * 53.7) % bw), py = oy + ((i * 97.1) % bh); x.beginPath(); x.moveTo(px, py); x.lineTo(px - 2, py - cell * .16); x.moveTo(px + 3, py); x.lineTo(px + 4, py - cell * .13); x.stroke(); }
+      for (let i = 0; i < 10; i++) { const px = ox + ((i * 131.3) % bw), py = oy + ((i * 71.7) % bh); x.fillStyle = "#b9b3a6"; x.beginPath(); x.ellipse(px, py, cell * .14, cell * .09, i, 0, 7); x.fill(); x.fillStyle = "rgba(255,255,255,.5)"; x.beginPath(); x.ellipse(px - cell * .04, py - cell * .03, cell * .05, cell * .03, i, 0, 7); x.fill(); }
+      for (let i = 0; i < 18; i++) {
+        const fx = ox + (((i * 131) % cols) + .5) * cell, fy = oy + (((i * 71) % rows) + .5) * cell;
+        x.fillStyle = ["#FF8FC7", "#FFFFFF", "#FFD43B", "#9fd5ff"][i % 4]; x.globalAlpha = .7; x.beginPath();
+        for (let k = 0; k < 5; k++) { const ang = k * 1.2566, px = fx + Math.cos(ang) * cell * .13, py = fy + Math.sin(ang) * cell * .13; x.moveTo(px + cell * .09, py); x.arc(px, py, cell * .09, 0, 7); }
+        x.fill(); x.globalAlpha = 1; x.fillStyle = "#ffd43b"; x.beginPath(); x.arc(fx, fy, cell * .06, 0, 7); x.fill();
+      }
+      const vg = x.createRadialGradient(ox + bw / 2, oy + bh / 2, Math.min(bw, bh) * .3, ox + bw / 2, oy + bh / 2, Math.max(bw, bh) * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,40,0,.22)"); x.fillStyle = vg; x.fillRect(ox, oy, bw, bh);
+      x.restore();
+      x.strokeStyle = "#2d2a40"; x.lineWidth = 4; roundRect(x, ox - 2, oy - 2, bw + 4, bh + 4, cell * .38); x.stroke();
+      draw.bg = c; draw.key = key;
     }
+    g.drawImage(draw.bg, 0, 0, W, H);
     J.begin(g, t);
     foods.forEach(f => {
       const cx = ox + f.x * cell + cell / 2, cy = oy + f.y * cell + cell / 2, bob = Math.sin(t * 4 + f.x) * cell * .06;
@@ -5877,7 +6267,8 @@ const GFX = (() => {
 function makeJuice() {
   const J = { trauma: 0, parts: [], texts: [], rings: [], stop: 0, combo: 0, comboT: 0, saved: false, flashA: 0, flashC: "#FFFFFF" };
   const CONF = ["#FF6B57", "#FFC93C", "#4DA8FF", "#5CCB5F", "#A77BF3", "#FF8FC7", "#7CF5FF"];
-  J.shake = a => { J.trauma = Math.min(1, J.trauma + a); };
+  let lastThud = 0;
+  J.shake = a => { J.trauma = Math.min(1, J.trauma + a); const n = performance.now(); if (a >= .3 && n - lastThud > 180) { lastThud = n; sfx.thud(Math.min(1, a)); } };
   J.sparks = (x, y, color, n = 10, sp = 420) => {
     for (let i = 0; i < n; i++) { const a = rand(0, 6.28), v = rand(sp * .35, sp); J.parts.push({ k: 1, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(.22, .5), color, size: rand(1.6, 3.2), grav: 160 }); }
   };
@@ -5886,6 +6277,7 @@ function makeJuice() {
     J.sparks(x, y, color, Math.max(4, Math.round(n / 2)), sp * 1.5);
   };
   J.confetti = (x, y, n = 40, sp = 520) => {
+    sfx.sparkle();
     for (let i = 0; i < n; i++) { const a = rand(-2.7, -.45), v = rand(sp * .35, sp); J.parts.push({ k: 2, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(1.2, 2.2), color: pick(CONF), w: rand(6, 11), h: rand(3.5, 6), rot: rand(0, 6), vr: rand(-9, 9), ph: rand(0, 6), grav: 560 }); }
   };
   J.puff = (x, y, color = "#FFFFFF", n = 6, size = 10) => {
@@ -7107,13 +7499,545 @@ function gameBook(root) {
   const gridEl = $(".bookgrid", root);
   set.forEach(([em, name, kind]) => {
     const got = have.includes(em), b = document.createElement("button");
-    b.className = "stk" + (got ? "" : " locked") + (kind === 2 ? " epic" : kind ? " rare" : ""); b.innerHTML = `<span>${stkArt(em)}</span>`; b.setAttribute("aria-label", got ? name : "locked sticker");
+    b.className = "stk" + (got ? "" : " locked") + (kind === 2 ? " epic" : kind ? " rare" : ""); b.style.setProperty("--rot", `${((em.codePointAt(0) + name.length * 7) % 13) - 6}deg`); b.innerHTML = `<span>${stkArt(em)}</span>`; b.setAttribute("aria-label", got ? name : "locked sticker");
     b.addEventListener("click", () => { if (got) { replay(b, "hop"); sfx.tap(); say(name); } else { sfx.boop(); say("Play games to win stickers!"); } });
     gridEl.appendChild(b);
   });
   const layout = () => fitGrid(gridEl, set.length, 1, 0, 8);
   layout(); onWin("resize", layout);
   say("Your sticker book!");
+}
+
+/* ---------- Towers: tower defense for the big kids. Towers are also walls: build them to make a maze, and the monsters walk the long way
+   (the glowing path shows their route live; you can't block it completely). Five towers with special powers and two upgrades each,
+   six kinds of monsters (flyers ignore the maze, knights are armored, slimes split, a troll boss every 5th wave), 15 waves.
+   Learning: before each wave, one question at their level for bonus gold (hint and another try on a miss, logged as source "t"). ---------- */
+const TD_TOWERS = {
+  arrow: { name: "Arrow", cost: 50, up: [40, 70], dmg: [12, 20, 32], rate: [.6, .5, .4], range: [2.6, 2.9, 3.2], air: true, info: "Fast shots. Hits flyers." },
+  cannon: { name: "Cannon", cost: 80, up: [60, 100], dmg: [30, 50, 80], rate: [1.6, 1.45, 1.3], range: [2.3, 2.5, 2.8], splash: [.9, 1.05, 1.2], air: false, info: "Big splash. Can't hit flyers." },
+  ice: { name: "Ice", cost: 70, up: [50, 80], dmg: [5, 8, 12], rate: [1, .9, .8], range: [2.2, 2.5, 2.8], slow: [.5, .4, .3], dur: [1.8, 2.2, 2.6], air: true, info: "Slows monsters down." },
+  bolt: { name: "Lightning", cost: 120, up: [90, 130], dmg: [24, 36, 52], rate: [1.5, 1.35, 1.2], range: [2.6, 2.9, 3.2], chain: [3, 4, 5], air: true, pierce: true, info: "Chains between monsters. Beats armor." },
+  magic: { name: "Magic", cost: 100, up: [80, 120], dmg: [20, 32, 50], rate: [1, .9, .8], range: [3.2, 3.5, 3.9], air: true, pierce: true, info: "Long range. Beats armor." },
+};
+const TD_FOES = {
+  goblin: { hp: 30, sp: 1.4, gold: 4, hurt: 1, size: .9 },
+  slime: { hp: 45, sp: 1, gold: 5, hurt: 1, size: .85, split: true },
+  mini: { hp: 16, sp: 1.45, gold: 2, hurt: 1, size: .55 },
+  orc: { hp: 110, sp: .75, gold: 9, hurt: 2, size: 1.05 },
+  knight: { hp: 90, sp: .9, gold: 10, hurt: 2, size: 1, armor: 6 },
+  bat: { hp: 35, sp: 1.6, gold: 6, hurt: 1, size: .85, fly: true },
+  troll: { hp: 650, sp: .5, gold: 60, hurt: 5, size: 1.7, boss: true },
+};
+const TD_WAVES = [
+  [["goblin", 8]], [["goblin", 10], ["slime", 3]], [["orc", 4], ["goblin", 8]], [["bat", 6], ["goblin", 6]], [["goblin", 8], ["troll", 1]],
+  [["knight", 5], ["goblin", 8]], [["slime", 8], ["bat", 6]], [["orc", 8], ["knight", 4]], [["bat", 12], ["goblin", 10]], [["knight", 6], ["troll", 2]],
+  [["orc", 10], ["slime", 8]], [["knight", 10], ["bat", 10]], [["goblin", 20], ["orc", 8]], [["bat", 16], ["knight", 8]], [["orc", 10], ["knight", 8], ["troll", 3]],
+];
+// ---- Art: drawn like the stickers (ink outlines, shading), turned into images once. ----
+const TD_ART = (() => {
+  const O = skO, base = lv => `<ellipse cx="50" cy="84" rx="40" ry="10" fill="rgba(0,0,0,.28)"/>
+    <path d="M12 60 L12 74 Q50 92 88 74 L88 60 Z" fill="url(#skStone)" ${O(3)}/><path d="M25 67 L25 79 M40 71 L40 84 M60 71 L60 84 M75 67 L75 79" stroke="#4d5462" stroke-width="2"/>
+    ${lv >= 2 ? `<path d="M12 67 Q50 85 88 67" stroke="#f0a81c" stroke-width="5" fill="none"/>` : ""}
+    <ellipse cx="50" cy="60" rx="38" ry="15" fill="#d3d8e0" ${O(3)}/><ellipse cx="50" cy="60" rx="27" ry="9.5" fill="#b4bcc8"/>
+    ${lv >= 3 ? [[24, 74, "skRed"], [50, 82, "skBlue"], [76, 74, "skGreen"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="url(#${c})" ${O(2)}/>`).join("") : ""}`;
+  const tops = {
+    ice: lv => `<circle cx="50" cy="34" r="${22 + lv * 2}" fill="#c8fbff" opacity=".35"/><path d="M36 58 L30 34 L38 22 L44 40 Z M64 58 L70 32 L62 20 L56 40 Z" fill="url(#skIce)" ${O(2.5)}/>
+      <path d="M50 ${4 - lv * 2} L61 28 L57 60 L43 60 L39 28 Z" fill="url(#skIce)" ${O(3)}/><path d="M50 ${8 - lv * 2} L47 30 L50 56" stroke="#fff" stroke-width="2.5" fill="none" opacity=".9"/>`,
+    bolt: lv => `<rect x="43" y="24" width="14" height="36" rx="4" fill="url(#skDark)" ${O(3)}/>${[30, 38, 46, 54].map(y => `<ellipse cx="50" cy="${y}" rx="${11 + lv}" ry="3.6" fill="url(#skGold)" ${O(1.6)}/>`).join("")}
+      <circle cx="50" cy="16" r="${10 + lv * 1.5}" fill="url(#skBlue)" ${O(3)}/><circle cx="46" cy="12" r="3.4" fill="#fff" opacity=".9"/>`,
+    magic: lv => `<path d="M38 60 L43 34 L57 34 L62 60 Z" fill="url(#skRobe)" ${O(3)}/><path d="M40 36 Q36 22 44 16 M60 36 Q64 22 56 16" stroke="${SK_INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="50" cy="24" r="${17 + lv * 2}" fill="#c07bff" opacity=".28"/><circle cx="50" cy="24" r="${11 + lv}" fill="url(#skPurple)" ${O(3)}/><circle cx="46" cy="20" r="3.4" fill="#fff" opacity=".9"/>
+      <path d="M45 46 L55 46 M47 52 L53 52" stroke="#e6b3ff" stroke-width="2"/>`,
+  };
+  const turret = {
+    arrow: lv => `<rect x="24" y="45" width="56" height="10" rx="4" fill="url(#skWoodV)" ${O(3)}/><path d="M70 16 Q88 50 70 84" stroke="${SK_INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M70 16 Q88 50 70 84" stroke="${lv >= 3 ? "#f0a81c" : "#c97a3c"}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 16 L52 50 L70 84" stroke="${SK_BONE}" stroke-width="2" fill="none"/>
+      <path d="M48 50 L88 50" stroke="${SK_INK}" stroke-width="4"/><path d="M86 44 L97 50 L86 56 Z" fill="url(#skSteel)" ${O(2)}/><circle cx="40" cy="50" r="9" fill="url(#skGold)" ${O(2.5)}/>`,
+    cannon: lv => `<rect x="44" y="37" width="46" height="26" rx="7" fill="url(#skDark)" ${O(3)}/><rect x="84" y="34" width="11" height="32" rx="4" fill="${lv >= 3 ? "url(#skGold)" : "#26223d"}" ${O(2.5)}/>
+      <path d="M50 42 L84 42" stroke="#8b85b8" stroke-width="3"/>${lv >= 2 ? `<rect x="62" y="36" width="6" height="28" fill="url(#skGold)" ${O(1.5)}/>` : ""}
+      <circle cx="44" cy="50" r="21" fill="url(#skDark)" ${O(3)}/><circle cx="37" cy="43" r="5.5" fill="#fff" opacity=".35"/>${[0, 90, 180, 270].map(a => `<circle cx="${(44 + 15 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(50 + 15 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="2.2" fill="#9aa8b8"/>`).join("")}`,
+  };
+  const foe = {
+    goblin: `<rect x="38" y="70" width="9" height="20" rx="4" fill="#2fa84a" ${O(3)}/><rect x="54" y="70" width="9" height="20" rx="4" fill="#2fa84a" ${O(3)}/>
+      <path d="M30 62 Q30 44 50 44 Q70 44 70 62 L68 78 Q50 84 32 78 Z" fill="url(#skWoodV)" ${O(3)}/><rect x="31" y="66" width="38" height="6" fill="#4a260e"/>
+      <path d="M72 58 L92 40 L95 44 L76 62 Z" fill="url(#skSteel)" ${O(2.5)}/><circle cx="72" cy="60" r="6" fill="url(#skGreen)" ${O(2.5)}/>
+      <path d="M36 30 L12 18 L34 42 Z M68 30 L88 16 L70 42 Z" fill="url(#skGreen)" ${O(3)}/><circle cx="52" cy="34" r="20" fill="url(#skGreen)" ${O(3.5)}/>
+      <path d="M48 30 Q54 26 60 30 Q54 34 48 30 Z M62 30 Q66 27 70 30 Q66 33 62 30 Z" fill="#ffd84d" ${O(1.6)}/><circle cx="56" cy="30" r="1.8" fill="#c81e0a"/><circle cx="67" cy="30" r="1.6" fill="#c81e0a"/>
+      <path d="M50 42 Q60 47 68 41" stroke="${SK_INK}" stroke-width="2.5" fill="none"/><path d="M56 43 L58 47 L60 43" fill="#fff" ${O(1)}/>`,
+    orc: `<rect x="34" y="68" width="13" height="24" rx="5" fill="#5f7d48" ${O(3)}/><rect x="54" y="68" width="13" height="24" rx="5" fill="#5f7d48" ${O(3)}/>
+      <path d="M22 60 Q22 34 50 34 Q78 34 78 60 L74 80 Q50 88 26 80 Z" fill="#7d9b5a" ${O(3.5)}/><path d="M30 48 L70 72 M70 48 L30 72" stroke="#5a3418" stroke-width="5"/>
+      <g transform="rotate(-30 78 56)"><rect x="74" y="14" width="9" height="46" rx="4" fill="url(#skWood)" ${O(2.5)}/><circle cx="78" cy="16" r="10" fill="url(#skWoodV)" ${O(2.5)}/></g><circle cx="78" cy="58" r="8" fill="#7d9b5a" ${O(3)}/>
+      <circle cx="52" cy="26" r="20" fill="#7d9b5a" ${O(3.5)}/><path d="M42 20 L62 24" stroke="${SK_INK}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="58" cy="27" r="3" fill="#ff4d4d"/><circle cx="46" cy="26" r="2.6" fill="#ff4d4d"/><path d="M44 38 Q54 42 64 37" stroke="${SK_INK}" stroke-width="2.5" fill="none"/><path d="M47 39 L48 32 L51 39 Z M60 38 L62 31 L64 37 Z" fill="#fff6dc" ${O(1.5)}/>`,
+    knight: `<rect x="37" y="70" width="11" height="22" rx="4" fill="url(#skSteel)" ${O(3)}/><rect x="54" y="70" width="11" height="22" rx="4" fill="url(#skSteel)" ${O(3)}/>
+      <path d="M28 60 Q28 40 50 40 Q72 40 72 60 L70 80 Q50 86 30 80 Z" fill="url(#skSteel)" ${O(3)}/><path d="M42 44 L58 44 L56 80 L44 80 Z" fill="#3d4f9a" ${O(2)}/>
+      <path d="M74 38 L80 40 L80 70 Q74 80 68 70 L68 40 Z" fill="url(#skSteel)" ${O(2.5)}/>
+      <path d="M14 46 Q14 40 26 40 Q38 40 38 46 L36 66 Q26 76 16 66 Z" fill="url(#skBlue)" ${O(3)}/><path d="${skStar(26, 54, 6, 2.5)}" fill="url(#skGold)" ${O(1.2)}/>
+      <path d="M34 26 Q34 8 52 8 Q70 8 70 26 L70 40 Q52 46 34 40 Z" fill="url(#skSteel)" ${O(3.5)}/><rect x="40" y="22" width="28" height="6" rx="3" fill="#120f24"/><circle cx="58" cy="25" r="2" fill="#ff4d4d"/><circle cx="50" cy="25" r="2" fill="#ff4d4d"/>
+      <path d="M52 8 Q60 0 70 4 Q62 6 58 12" fill="url(#skRed)" ${O(2)}/>`,
+    bat0: `<path d="M44 52 Q24 20 4 30 Q14 40 10 54 Q22 50 30 62 Z M56 52 Q76 20 96 30 Q86 40 90 54 Q78 50 70 62 Z" fill="url(#skPurple)" ${O(3)}/>
+      <ellipse cx="50" cy="56" rx="15" ry="17" fill="url(#skDark)" ${O(3)}/><path d="M40 42 L36 30 L46 38 Z M60 42 L64 30 L54 38 Z" fill="url(#skDark)" ${O(2)}/>
+      <circle cx="45" cy="52" r="3.6" fill="#ffd84d"/><circle cx="56" cy="52" r="3.6" fill="#ffd84d"/><path d="M45 62 L47 67 L49 62 M51 62 L53 67 L55 62" fill="#fff" ${O(1)}/>`,
+    bat1: `<path d="M44 54 Q26 76 6 72 Q16 64 12 56 Q24 60 32 50 Z M56 54 Q74 76 94 72 Q84 64 88 56 Q76 60 68 50 Z" fill="url(#skPurple)" ${O(3)}/>
+      <ellipse cx="50" cy="56" rx="15" ry="17" fill="url(#skDark)" ${O(3)}/><path d="M40 42 L36 30 L46 38 Z M60 42 L64 30 L54 38 Z" fill="url(#skDark)" ${O(2)}/>
+      <circle cx="45" cy="52" r="3.6" fill="#ffd84d"/><circle cx="56" cy="52" r="3.6" fill="#ffd84d"/><path d="M45 62 L47 67 L49 62 M51 62 L53 67 L55 62" fill="#fff" ${O(1)}/>`,
+    slime: `<path d="M14 88 Q8 58 30 40 Q50 22 70 40 Q92 58 86 88 Z" fill="url(#skGreen)" ${O(3.5)}/><path d="M26 54 Q30 40 44 36" stroke="#fff" stroke-width="5" fill="none" opacity=".7" stroke-linecap="round"/>
+      <ellipse cx="58" cy="60" rx="6" ry="8" fill="#fff" ${O(2)}/><ellipse cx="74" cy="60" rx="5" ry="7" fill="#fff" ${O(2)}/><circle cx="60" cy="62" r="3" fill="${SK_INK}"/><circle cx="75" cy="62" r="2.6" fill="${SK_INK}"/>
+      <path d="M58 76 Q66 80 74 75" stroke="${SK_INK}" stroke-width="2.5" fill="none"/>`,
+    troll: `<rect x="30" y="70" width="15" height="24" rx="5" fill="#6d7f9a" ${O(3)}/><rect x="56" y="70" width="15" height="24" rx="5" fill="#6d7f9a" ${O(3)}/>
+      <path d="M16 62 Q14 32 50 30 Q86 32 84 62 L80 82 Q50 92 20 82 Z" fill="#8597b3" ${O(3.5)}/><path d="M28 64 Q50 74 72 64 L70 82 Q50 88 30 82 Z" fill="#a8b6cc"/>
+      <g transform="rotate(-25 82 54)"><rect x="77" y="6" width="11" height="52" rx="5" fill="url(#skWood)" ${O(3)}/>${[[82, 10], [74, 16], [90, 16]].map(([x, y]) => `<path d="M${x} ${y - 6} L${x + 4} ${y} L${x} ${y + 6} L${x - 4} ${y} Z" fill="url(#skSteel)" ${O(1.5)}/>`).join("")}</g><circle cx="82" cy="56" r="9" fill="#8597b3" ${O(3)}/>
+      <path d="M34 22 Q24 4 14 6 Q24 12 28 28 Z M68 22 Q78 4 88 6 Q78 12 74 28 Z" fill="${SK_BONE}" ${O(2.5)}/>
+      <circle cx="52" cy="26" r="22" fill="#8597b3" ${O(3.5)}/><path d="M40 18 L50 22 M66 18 L56 22" stroke="${SK_INK}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="46" cy="25" r="3.4" fill="#ffd84d"/><circle cx="60" cy="25" r="3.4" fill="#ffd84d"/><path d="M40 38 Q52 44 64 38 L62 42 Q52 48 42 42 Z" fill="#4a0f18" ${O(2)}/><path d="M44 40 L46 34 L48 40 Z M58 40 L60 34 L62 40 Z" fill="#fff6dc" ${O(1)}/>
+      <path d="M38 6 L42 0 L46 6 L52 -2 L58 6 L62 0 L66 6 L64 12 L40 12 Z" fill="url(#skGold)" ${O(2.5)}/>`,
+  };
+  const scenery = {
+    rock: `<ellipse cx="50" cy="80" rx="38" ry="9" fill="rgba(0,0,0,.25)"/><path d="M14 78 Q10 52 30 44 Q40 26 60 32 Q82 34 88 58 Q92 76 80 82 Q50 90 14 78 Z" fill="url(#skStone)" ${O(3.5)}/>
+      <path d="M34 50 Q44 40 58 42" stroke="#fff" stroke-width="3.5" fill="none" opacity=".55" stroke-linecap="round"/><path d="M58 60 L66 72 M40 64 L46 70" stroke="#4d5462" stroke-width="2.5"/>
+      <path d="M22 72 Q30 66 38 72 Q30 76 22 72 Z" fill="url(#skGreen)" ${O(1.5)}/>`,
+    tree: `<ellipse cx="50" cy="86" rx="32" ry="8" fill="rgba(0,0,0,.25)"/><rect x="44" y="58" width="12" height="28" rx="4" fill="url(#skWood)" ${O(3)}/>
+      <circle cx="34" cy="50" r="20" fill="url(#skGreen)" ${O(3)}/><circle cx="66" cy="50" r="20" fill="url(#skGreen)" ${O(3)}/><circle cx="50" cy="32" r="24" fill="url(#skGreen)" ${O(3)}/>
+      <path d="M38 24 Q44 14 56 14" stroke="#eaffd0" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/><circle cx="62" cy="40" r="3" fill="#ff6b6b"/><circle cx="36" cy="46" r="3" fill="#ff6b6b"/><circle cx="54" cy="56" r="3" fill="#ff6b6b"/>`,
+    castle: `<ellipse cx="50" cy="90" rx="46" ry="8" fill="rgba(0,0,0,.28)"/>
+      <rect x="18" y="40" width="64" height="50" fill="url(#skStone)" ${O(3.5)}/>${[18, 30, 42, 54, 66].map(x => `<rect x="${x}" y="32" width="8" height="10" fill="url(#skStone)" ${O(2.5)}/>`).join("")}
+      <rect x="6" y="28" width="20" height="62" fill="url(#skStone)" ${O(3)}/><rect x="74" y="28" width="20" height="62" fill="url(#skStone)" ${O(3)}/>
+      <path d="M2 30 L16 4 L30 30 Z M70 30 L84 4 L98 30 Z" fill="url(#skBlue)" ${O(3)}/><path d="M84 4 L84 -8 M16 4 L16 -8" stroke="${SK_INK}" stroke-width="2.5"/>
+      <path d="M84 -8 L96 -4 L84 0 Z M16 -8 L28 -4 L16 0 Z" fill="url(#skRed)" ${O(1.5)}/>
+      <path d="M38 90 L38 66 Q50 52 62 66 L62 90 Z" fill="url(#skWoodV)" ${O(3)}/><path d="M50 58 L50 90 M38 74 L62 74" stroke="#5a3418" stroke-width="2"/>
+      <rect x="12" y="46" width="8" height="12" rx="4" fill="#26204a" ${O(2)}/><rect x="80" y="46" width="8" height="12" rx="4" fill="#26204a" ${O(2)}/><circle cx="50" cy="46" r="6" fill="url(#skGold)" ${O(2)}/>`,
+  };
+  return { base, tops, turret, foe, scenery };
+})();
+const tdImgCache = new Map();
+function tdImg(key, inner, vb = "0 0 100 100") {
+  let img = tdImgCache.get(key);
+  if (!img) {
+    img = new Image();
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="256" height="256" overflow="visible"><defs>${SK_DEFS}</defs>${inner}</svg>`);
+    tdImgCache.set(key, img);
+  }
+  return img.complete && img.naturalWidth ? img : null;
+}
+function gameTowers(root, tools) {
+  tools.innerHTML = `<div class="chip tdchip"></div><button class="tool big tdspeed" aria-label="Speed">⏩</button>`;
+  const chip = tools.firstChild, speedBtn = tools.lastChild;
+  root.innerHTML = `<div class="field arcade tdf"><canvas></canvas>
+    <div class="tdshop">${Object.entries(TD_TOWERS).map(([k, t]) => `<button class="tdbuy" data-k="${k}" aria-label="${t.name} tower"><span class="tdicon"></span><b>${t.name}</b><small>🪙${t.cost}</small></button>`).join("")}<button class="tdgo">▶ Wave 1</button></div>
+    <div class="tdpop" hidden></div><div class="tdq" hidden><div class="gcard tdcard"><div class="ghead"><b>🪙 Bonus gold!</b><span class="glv"></span></div><div class="gbody"><div class="prompt"></div><div class="choices"></div></div></div></div>
+    <div class="ovl"></div></div>`;
+  const field = root.firstChild, cv = $("canvas", field), g = cv.getContext("2d"), ovl = $(".ovl", field), J = makeJuice();
+  const shop = $(".tdshop", field), goBtn = $(".tdgo", field), pop = $(".tdpop", field), qBox = $(".tdq", field);
+  const KEIRA = PROFILE === "keira", HPK = KEIRA ? 1 : 1.18;
+  let W = 0, H = 0, S = 40, bx = 0, by = 0, COLS = 15, ROWS = 9, land = true, grid = [], dist = [], spawn, exit, bg = null;
+  let towers = [], foes = [], shots = [], zaps = [], gold = 160, lives = 20, wave = 0, state = "ready", phase = "build", spawnQ = [], spawnT = 0, speed = 1;
+  let placing = null, sel = null, hover = null, msgT = 0, msg = "", path = [], best = store.get("towersBest", 0), qDone = false, rewarded = new Set();
+  // Shop icons: the tower pictures.
+  shop.querySelectorAll(".tdbuy").forEach(b => { const k = b.dataset.k; b.querySelector(".tdicon").innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${TD_ART.base(1)}${TD_ART.tops[k] ? TD_ART.tops[k](1) : `<g transform="translate(0 6) rotate(-35 50 50)">${TD_ART.turret[k](1)}</g>`}</svg>`; });
+  skDefs();
+  const setChip = () => { chip.innerHTML = `❤️${lives} 🪙${gold} 🌊${Math.max(1, wave + (phase === "build" ? 1 : 0))}/${TD_WAVES.length}`; shop.querySelectorAll(".tdbuy").forEach(b => b.classList.toggle("poor", TD_TOWERS[b.dataset.k].cost > gold)); };
+  const cellOf = (x, y) => [Math.floor((x - bx) / S), Math.floor((y - by) / S)];
+  const cx = c => bx + (c + .5) * S, cy = r => by + (r + .5) * S;
+  const inB = (c, r) => c >= 0 && r >= 0 && c < COLS && r < ROWS;
+  // Distance to the castle from every cell (walking around towers and rocks). blockedExtra = a cell to test as if built on.
+  function field_(extra) {
+    const d = Array.from({ length: ROWS }, () => new Array(COLS).fill(Infinity)), q = [[exit[0], exit[1]]];
+    d[exit[1]][exit[0]] = 0;
+    while (q.length) {
+      const [c, r] = q.shift();
+      for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nc = c + dc, nr = r + dr;
+        if (!inB(nc, nr) || grid[nr][nc] || (extra && extra[0] === nc && extra[1] === nr) || d[nr][nc] !== Infinity) continue;
+        d[nr][nc] = d[r][c] + 1; q.push([nc, nr]);
+      }
+    }
+    return d;
+  }
+  function tracePath() {
+    path = []; let [c, r] = spawn, guard = 0;
+    while (guard++ < COLS * ROWS && dist[r] && dist[r][c] !== Infinity) {
+      path.push([c, r]); if (c === exit[0] && r === exit[1]) break;
+      let bestN = null;
+      for (const [dc, dr] of [[1, 0], [0, 1], [0, -1], [-1, 0]]) { const nc = c + dc, nr = r + dr; if (inB(nc, nr) && dist[nr][nc] === dist[r][c] - 1) { bestN = [nc, nr]; break; } }
+      if (!bestN) break; [c, r] = bestN;
+    }
+  }
+  const recompute = () => { dist = field_(); tracePath(); };
+  function canBuild(c, r) {
+    if (!inB(c, r) || grid[r][c]) return "taken";
+    if ((c === spawn[0] && r === spawn[1]) || (c === exit[0] && r === exit[1])) return "taken";
+    for (const f of foes) if (!f.fly && ((Math.round(f.x) === c && Math.round(f.y) === r) || (f.tc === c && f.tr === r))) return "foe";
+    const d = field_([c, r]);
+    if (d[spawn[1]][spawn[0]] === Infinity) return "block";
+    for (const f of foes) if (!f.fly && d[f.tr] && d[f.tr][f.tc] === Infinity) return "block";
+    return "";
+  }
+  function layout() {
+    ({ W, H } = fitCanvas(cv, g, field));
+    const top = 6, bottom = shop.offsetHeight + 12, aw = W - 16, ah = H - top - bottom;
+    if (!grid.length) {
+      land = aw >= ah;
+      COLS = land ? 15 : 9; ROWS = Math.max(7, Math.min(16, Math.round(ah / (aw / COLS))));
+      if (land) ROWS = Math.max(7, Math.min(10, ROWS));
+    }
+    S = Math.floor(Math.min(aw / (COLS + (land ? 1.4 : 0)), ah / (ROWS + (land ? 0 : 1.4))));
+    bx = Math.round((W - COLS * S) / 2 + (land ? -S * .4 : 0)); by = Math.round(top + (ah - ROWS * S) / 2 + (land ? 0 : -S * .4));
+    bg = null;
+  }
+  function newMap() {
+    grid = []; layout();
+    grid = Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
+    spawn = land ? [0, Math.floor(ROWS / 2)] : [Math.floor(COLS / 2), 0]; exit = land ? [COLS - 1, Math.floor(ROWS / 2)] : [Math.floor(COLS / 2), ROWS - 1];
+    // A few rocks and trees, never closing the path.
+    let n = 0, tries = 0;
+    while (n < Math.round(COLS * ROWS * .06) && tries++ < 200) {
+      const c = ri(1, COLS - 2), r = ri(0, ROWS - 1);
+      if (grid[r][c] || Math.abs(c - spawn[0]) + Math.abs(r - spawn[1]) < 2 || Math.abs(c - exit[0]) + Math.abs(r - exit[1]) < 2) continue;
+      grid[r][c] = { k: Math.random() < .5 ? "rock" : "tree" };
+      if (field_()[spawn[1]][spawn[0]] === Infinity) grid[r][c] = 0; else n++;
+    }
+    recompute();
+  }
+  // The grassy board, painted once per size.
+  function paintBg() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), c = document.createElement("canvas"); c.width = Math.ceil(W * dpr); c.height = Math.ceil(H * dpr);
+    const x = c.getContext("2d"); x.scale(dpr, dpr);
+    const sky = x.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#2f6d3a"); sky.addColorStop(1, "#1f4f2c"); x.fillStyle = sky; x.fillRect(0, 0, W, H);
+    const bw = COLS * S, bh = ROWS * S;
+    x.save(); roundRect(x, bx - 6, by - 6, bw + 12, bh + 12, S * .35); x.fillStyle = "#5a3e22"; x.fill(); x.lineWidth = 4; x.strokeStyle = "#2d2a40"; x.stroke();
+    roundRect(x, bx, by, bw, bh, S * .25); x.clip();
+    const gr = x.createLinearGradient(bx, by, bx + bw, by + bh); gr.addColorStop(0, "#8fd36e"); gr.addColorStop(.5, "#76c45c"); gr.addColorStop(1, "#5fae4e"); x.fillStyle = gr; x.fillRect(bx, by, bw, bh);
+    for (let r = 0; r < ROWS; r++) for (let cc = 0; cc < COLS; cc++) if ((r + cc) % 2) { x.fillStyle = "rgba(0,60,0,.06)"; x.fillRect(bx + cc * S, by + r * S, S, S); }
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    for (let i = 0; i < COLS * ROWS * 3; i++) { x.fillStyle = `rgba(${Math.random() < .5 ? "40,110,40" : "170,230,130"},${rnd(.08, .2)})`; x.beginPath(); x.ellipse(rnd(bx, bx + bw), rnd(by, by + bh), rnd(S * .08, S * .3), rnd(S * .05, S * .18), rnd(0, 3), 0, 7); x.fill(); }
+    x.strokeStyle = "rgba(40,100,40,.5)"; x.lineWidth = 1.5;
+    for (let i = 0; i < COLS * ROWS * 2; i++) { const px = rnd(bx, bx + bw), py = rnd(by, by + bh); x.beginPath(); x.moveTo(px, py); x.lineTo(px - 2, py - S * .14); x.moveTo(px + 2, py); x.lineTo(px + 4, py - S * .12); x.stroke(); }
+    for (let i = 0; i < COLS * ROWS * .5; i++) { x.fillStyle = pick(["#fff", "#ffe066", "#ff9ad5", "#a6e3ff"]); x.beginPath(); x.arc(rnd(bx, bx + bw), rnd(by, by + bh), rnd(1.5, 2.8), 0, 7); x.fill(); }
+    const vg = x.createRadialGradient(bx + bw / 2, by + bh / 2, Math.min(bw, bh) * .3, bx + bw / 2, by + bh / 2, Math.max(bw, bh) * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,30,0,.28)"); x.fillStyle = vg; x.fillRect(bx, by, bw, bh);
+    x.restore();
+    bg = c;
+  }
+  function reset() {
+    towers = []; foes = []; shots = []; zaps = []; gold = 160; lives = 20; wave = 0; phase = "build"; spawnQ = []; placing = null; sel = null; qDone = false; rewarded = new Set();
+    newMap(); setChip(); goBtn.textContent = "▶ Wave 1"; pop.hidden = true; misRun();
+    state = "ready";
+    overlay(ovl, `<b>Towers</b><span>🏰 Monsters walk the glowing path to your castle.</span><span>🧱 Towers are walls too: build them to make a long maze!</span><span>🦇 Flyers ignore the maze. Some towers can't hit them.</span><span>Tap to start</span>`);
+  }
+  function startPlay() { state = "play"; overlay(ovl, ""); say("Build towers to make a maze!"); askQuestion(); }
+  // ---- Bonus question before each wave ----
+  const TRACK_FN = { numbers: numberRoundPro, math: mathRoundPro, story: wordProblemRound, reading: readingRound, vocab: vocabRound, science: scienceRound };
+  let lastTrack = "", missStreak = 0, streak = 0;
+  function pickTrack() {
+    const tracks = Object.keys(TRACK_FN), log = store.get("log", []).slice(-300), unitT = new Set(Object.keys(curUnit().tracks || {}));
+    const w = tracks.map(k => { const xs = log.filter(e => e.k === k).slice(-12), acc = xs.length ? xs.reduce((a, e) => a + e.ok, 0) / xs.length : .5; return (k === lastTrack ? .3 : 1) * (.6 + (1 - acc) * 1.4) * (unitT.has(k) ? 2.5 : 1); });
+    let roll = Math.random() * w.reduce((a, b) => a + b, 0), i = 0; while (i < tracks.length - 1 && (roll -= w[i]) > 0) i++;
+    return tracks[i];
+  }
+  function askQuestion() {
+    if (qDone || !qBox.hidden) return;
+    const track = pickTrack(); lastTrack = track; let lvl = skillOf(track), tries = 0;
+    const round = pickRound(TRACK_FN[track], lvl, track, null), promptEl = $(".prompt", qBox), wrap = $(".choices", qBox), body = $(".gbody", qBox);
+    qBox.hidden = false; $(".glv", qBox).textContent = `Lv ${lvl}`; field.classList.toggle("tdread", round.kind === "long");
+    showPrompt(promptEl, round);
+    wrap.innerHTML = ""; const cols = shuffle(COLORS);
+    round.choices.forEach((ch, i) => {
+      const b = document.createElement("button"), text = String(ch);
+      b._val = ch; b.className = "choice wait pop-in" + (round.kind ? " " + round.kind : ""); b.style.animationDelay = i * 70 + "ms";
+      b.style.setProperty("--c", cols[i % cols.length].c); b.style.setProperty("--len", Math.max(1, [...text].length)); b.innerHTML = `<span>${text}</span>`;
+      b.addEventListener("pointerdown", e => { e.preventDefault(); answer(ch, b); });
+      wrap.appendChild(b);
+    });
+    const k = wrap.children.length, bl = body.clientWidth > body.clientHeight * 1.1; body.classList.toggle("land", bl);
+    wrap.style.gridTemplateColumns = `repeat(${k === 2 ? 2 : bl ? (k === 4 ? 2 : k) : (k === 3 ? 1 : 2)}, 1fr)`;
+    stepify(round, wrap, promptEl, track);
+    later(() => wrap.querySelectorAll(".choice").forEach(x => x.classList.remove("wait")), Math.min(2500, Math.max(1000, askText(round.ask).length * 30)));
+    function answer(ch, b) {
+      if (b.classList.contains("wait") || b.classList.contains("out") || tutorOpen || qDone) return;
+      if (ch !== round.answer) {
+        tries++; b.classList.add("no", "out"); replay(b, "wiggle"); sfx.boop(); streak = 0;
+        if (tries === 1) { logAnswer("t", track, round, false, ch); missStreak++; if (paceDown(track, lvl, missStreak)) { lvl = Math.max(floorOf(track), lvl - 1); store.set("skill." + track, lvl); missStreak = 0; } const h = tutorHint(round, ch); say("Not quite. Here's a hint."); tutorSheet({ icon: h.slip ? "🔍" : "💡", title: h.slip ? "Check this" : "Here's a hint", html: `<p>${esc(h.text)}</p>`, button: "Try again ▶" }); }
+        else { const r = [...wrap.children].find(x => x._val === round.answer); if (r) r.classList.add("yes"); wrap.querySelectorAll(".choice").forEach(x => x !== r && x.classList.add("fade")); if (round.onRight) round.onRight(promptEl); say("Let's look at how to solve it."); teachSheet(round, () => done(0)); }
+        return;
+      }
+      b.classList.add("yes"); wrap.querySelectorAll(".choice").forEach(x => x !== b && x.classList.add("fade")); if (round.onRight) round.onRight(promptEl);
+      if (!tries) { logAnswer("t", track, round, true, null); streak++; missStreak = 0; if (paceUp(track, lvl, streak)) store.set("skill." + track, lvl + 1); }
+      sfx.coin(); say(praise());
+      later(() => done(tries ? 20 : round._stepHelp ? 30 : 50), 900);
+    }
+    function done(bonus) {
+      qDone = true; qBox.hidden = true; unstep(wrap);
+      if (bonus) { gold += bonus; setChip(); J.text(W / 2, by + ROWS * S / 2, `+${bonus} 🪙`, "#FFD43B", Math.max(26, S * .8)); sfx.coin(); later(() => sfx.coin(), 140); say("Bonus gold!"); }
+      goBtn.classList.add("ready");
+    }
+  }
+  // ---- Waves ----
+  function startWave() {
+    if (phase !== "build" || state !== "play" || !qDone) return;
+    const def = TD_WAVES[wave]; wave++; phase = "wave"; goBtn.classList.remove("ready"); goBtn.textContent = `🌊 Wave ${wave}`; pop.hidden = true; sel = null;
+    spawnQ = []; def.forEach(([k, nn]) => { for (let i = 0; i < nn; i++) spawnQ.push(k); });
+    spawnQ = shuffle(spawnQ.filter(k => k !== "troll")).concat(spawnQ.filter(k => k === "troll")); // bosses come last
+    say(def.some(([k]) => k === "troll") ? "Boss wave!" : "Here they come!");
+    spawnT = .5; setChip(); sfx.whoosh();
+  }
+  function spawnFoe(k, at) {
+    const D = TD_FOES[k], hp = Math.round(D.hp * (1 + .2 * (wave - 1)) * HPK);
+    const f = { k, ...D, hp, max: hp, x: at ? at.x : spawn[0], y: at ? at.y : spawn[1], tc: at ? Math.round(at.x) : spawn[0], tr: at ? Math.round(at.y) : spawn[1], slowT: 0, slowK: 1, t: Math.random() * 6, face: 1, hitT: 0 };
+    if (f.fly) { f.fx = f.x; f.fy = f.y; }
+    foes.push(f);
+  }
+  function nextCell(f) {
+    const c = f.tc, r = f.tr, d = dist[r] && dist[r][c];
+    if (d === undefined || d === Infinity) return null;
+    const opts = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dc, dr]) => [c + dc, r + dr]).filter(([nc, nr]) => inB(nc, nr) && dist[nr][nc] === d - 1);
+    return opts.length ? opts.sort((a, b) => (Math.abs(a[0] - exit[0]) + Math.abs(a[1] - exit[1])) - (Math.abs(b[0] - exit[0]) + Math.abs(b[1] - exit[1])))[0] : null;
+  }
+  function hurt(f, dmg, pierce) {
+    if (f.dead) return;
+    const real = Math.max(1, Math.round(pierce || !f.armor ? dmg : dmg - f.armor));
+    f.hp -= real; f.hitT = .12;
+    if (f.hp <= 0) {
+      f.dead = true; gold += f.gold; setChip();
+      const px = cx(0) + (f.x) * S, py = cy(0) + f.y * S;
+      J.burst(px, py, f.k === "slime" || f.k === "mini" || f.k === "goblin" ? "#46d160" : f.k === "bat" ? "#a855f7" : f.k === "troll" ? "#8597b3" : "#c9d3df", f.boss ? 30 : 12, f.boss ? 320 : 200, Math.max(3, S * .08));
+      J.text(px, py - S * .4, `+${f.gold}`, "#FFD43B", Math.max(16, S * .38)); snd("pop", () => sfx.pop(), 70); if (f.boss) { J.shake(.6); sfx.boom(1); J.ring(px, py, "#fff", S * 2, .6, 8); }
+      mis("kill");
+      if (f.split) for (let i = 0; i < 2; i++) spawnFoe("mini", { x: f.x + (i ? .15 : -.15), y: f.y });
+    }
+  }
+  function towerFire(t) {
+    const T = TD_TOWERS[t.k], L = t.lv - 1, range = T.range[L], tx = t.c, ty = t.r;
+    const inRange = foes.filter(f => !f.dead && (T.air || !f.fly) && Math.hypot(f.x - tx, f.y - ty) <= range);
+    if (!inRange.length) return false;
+    const prog = f => f.fly ? -Math.hypot(f.x - exit[0], f.y - exit[1]) : -(dist[f.tr] && dist[f.tr][f.tc] !== Infinity ? dist[f.tr][f.tc] : 99);
+    const tgt = inRange.sort((a, b) => prog(b) - prog(a))[0];
+    t.ang = Math.atan2(tgt.y - ty, tgt.x - tx); t.kick = 1;
+    if (t.k === "bolt") {
+      const hits = [tgt]; let cur = tgt;
+      while (hits.length < T.chain[L]) { const nx = foes.filter(f => !f.dead && !hits.includes(f) && Math.hypot(f.x - cur.x, f.y - cur.y) < 1.8).sort((a, b) => Math.hypot(a.x - cur.x, a.y - cur.y) - Math.hypot(b.x - cur.x, b.y - cur.y))[0]; if (!nx) break; hits.push(nx); cur = nx; }
+      const pts = [[tx, ty - .45], ...hits.map(f => [f.x, f.y - .2])];
+      zaps.push({ pts, life: .22 }); hits.forEach((f, i) => hurt(f, T.dmg[L] * Math.pow(.8, i), true)); snd("zap", () => sfx.zap(), 120);
+      return true;
+    }
+    const s = { k: t.k, x: tx, y: ty - .35, tgt, lv: t.lv, sp: t.k === "arrow" ? 11 : t.k === "magic" ? 7 : t.k === "ice" ? 9 : 6 };
+    if (t.k === "cannon") { s.ox = tx; s.oy = ty - .3; s.dx = tgt.x + (tgt.fly ? 0 : 0); s.dy = tgt.y; s.p = 0; s.dur = Math.max(.35, Math.hypot(s.dx - tx, s.dy - ty) / 5.5); snd("can", () => sfx.thud(.3), 150); }
+    else snd(t.k, () => tone(t.k === "arrow" ? 900 : t.k === "magic" ? 700 : 1300, { d: .06, v: .03, to: t.k === "arrow" ? 500 : 1000, a: .002 }));
+    shots.push(s); return true;
+  }
+  function update(dt) {
+    J.update(dt);
+    if (state !== "play") return;
+    dt *= speed;
+    if (phase === "wave") {
+      spawnT -= dt;
+      if (spawnQ.length && spawnT <= 0) { const k = spawnQ.shift(); spawnFoe(k); spawnT = k === "troll" ? 2.2 : Math.max(.45, .95 - wave * .025); }
+      if (!spawnQ.length && !foes.length) {
+        phase = "build"; const bonus = 20 + wave * 3; gold += bonus; qDone = false;
+        if (wave > best) { best = wave; store.set("towersBest", best); }
+        J.text(W / 2, by + S, `Wave ${wave} cleared! +${bonus} 🪙`, "#7CF5FF", Math.max(22, S * .6)); sfx.levelup(); say("Wave complete!"); mis("wave");
+        if (wave >= TD_WAVES.length) return win();
+        goBtn.textContent = `▶ Wave ${wave + 1}`; setChip();
+        if (wave % 5 === 0 && !rewarded.has(wave)) { rewarded.add(wave); state = "paused"; later(() => reward("Fantastic!", () => { state = "play"; askQuestion(); }), 1200); }
+        else later(askQuestion, 1300);
+      }
+    }
+    // Monsters.
+    for (const f of foes) {
+      f.t += dt; f.hitT = Math.max(0, f.hitT - dt); if (f.slowT > 0 && (f.slowT -= dt) <= 0) f.slowK = 1;
+      const sp = f.sp * f.slowK * dt;
+      if (f.fly) {
+        const ex = exit[0] - f.x, ey = exit[1] - f.y, d = Math.hypot(ex, ey);
+        if (d < .2) { reach(f); continue; }
+        f.x += ex / d * sp; f.y += ey / d * sp + Math.sin(f.t * 4) * .004; f.face = ex >= 0 ? 1 : -1;
+        f.tc = Math.round(f.x); f.tr = Math.round(f.y); continue;
+      }
+      const tx = f.tc, ty = f.tr, dx = tx - f.x, dy = ty - f.y, d = Math.hypot(dx, dy);
+      if (d <= sp) {
+        f.x = tx; f.y = ty;
+        if (tx === exit[0] && ty === exit[1]) { reach(f); continue; }
+        const n = nextCell(f); if (n) { f.tc = n[0]; f.tr = n[1]; if (n[0] !== tx) f.face = n[0] > tx ? 1 : -1; }
+      } else { f.x += dx / d * sp; f.y += dy / d * sp; }
+    }
+    foes = foes.filter(f => !f.dead && !f.gone);
+    // Towers.
+    for (const t of towers) { t.cd -= dt; t.kick = Math.max(0, (t.kick || 0) - dt * 5); if (t.cd <= 0 && towerFire(t)) t.cd = TD_TOWERS[t.k].rate[t.lv - 1]; }
+    // Shots.
+    for (const s of shots) {
+      if (s.k === "cannon") {
+        s.p += dt / s.dur; if (s.p >= 1) { s.done = true; boom(s); } continue;
+      }
+      if (s.tgt.dead) { s.done = true; continue; }
+      const dx = s.tgt.x - s.x, dy = s.tgt.y - .2 - s.y, d = Math.hypot(dx, dy), st = s.sp * dt;
+      s.ang = Math.atan2(dy, dx);
+      if (d <= st) { s.done = true; land_(s); } else { s.x += dx / d * st; s.y += dy / d * st; }
+    }
+    shots = shots.filter(s => !s.done);
+    zaps.forEach(z => z.life -= dt); zaps = zaps.filter(z => z.life > 0);
+    if (msgT > 0) msgT -= dt;
+  }
+  function reach(f) {
+    f.gone = true; lives = Math.max(0, lives - f.hurt); setChip(); J.shake(.35); J.flash("#ff4040", .25); sfx.hit(1);
+    J.text(cx(exit[0]), cy(exit[1]) - S, `-${f.hurt} ❤️`, "#ff5f6a", Math.max(18, S * .5));
+    if (lives <= 0) lose();
+  }
+  function land_(s) {
+    const T = TD_TOWERS[s.k], L = s.lv - 1, px = cx(0) + s.tgt.x * S, py = cy(0) + s.tgt.y * S;
+    if (s.k === "ice") {
+      foes.forEach(f => { if (!f.dead && Math.hypot(f.x - s.tgt.x, f.y - s.tgt.y) < .75) { hurt(f, T.dmg[L]); f.slowK = Math.min(f.slowK, T.slow[L]); f.slowT = T.dur[L]; } });
+      J.ring(px, py, "#c8fbff", S * .8, .35, 4); J.burst(px, py, "#dff6ff", 6, 90, Math.max(2, S * .05)); snd("ice", () => sfx.ice(), 160);
+    } else { hurt(s.tgt, T.dmg[L], T.pierce); J.burst(px, py, s.k === "magic" ? "#d6a6ff" : "#fff6c2", 4, 80, Math.max(2, S * .05)); if (s.k === "magic") snd("mag", () => sfx.soft(), 120); else snd("hit", () => sfx.hit(.3)); }
+  }
+  function boom(s) {
+    const T = TD_TOWERS.cannon, L = s.lv - 1, px = cx(0) + s.dx * S, py = cy(0) + s.dy * S;
+    foes.forEach(f => { if (!f.dead && !f.fly && Math.hypot(f.x - s.dx, f.y - s.dy) < T.splash[L]) hurt(f, T.dmg[L] * (Math.hypot(f.x - s.dx, f.y - s.dy) < .35 ? 1 : .7)); });
+    J.burst(px, py, "#ffb347", 12, 180, Math.max(3, S * .07)); J.puff(px, py, "#cfcfcf", 6, S * .3); J.ring(px, py, "#ffd27a", S * T.splash[L], .35, 5); J.shake(.12); snd("boom", () => sfx.boom(.4), 140);
+  }
+  function win() {
+    state = "over"; sfx.levelup(); J.confetti(W / 2, H * .4, 90, 700); say("You defended the kingdom!");
+    if (!rewarded.has("win")) { rewarded.add("win"); later(() => reward("You defended the kingdom!", () => {}), 1600); }
+    overlay(ovl, `<b>🏆 Victory!</b><span>All ${TD_WAVES.length} waves beaten with ${lives} ❤️ left.</span><span>Tap to play again</span>`);
+  }
+  function lose() {
+    if (state === "over") return;
+    state = "over"; sfx.boop(); J.shake(.6); say("Oh no! The castle fell.");
+    overlay(ovl, `<b>🏰 The castle fell</b><span>You reached wave ${wave} · Best ${best}</span><span>Tip: a longer maze means more time to zap them!</span><span>Tap to play again</span>`);
+  }
+  // ---- Drawing ----
+  function drawSprite(img, x, y, w, h, flip, alpha = 1) {
+    if (!img) return false;
+    g.save(); g.globalAlpha = alpha; g.translate(x, y); if (flip) g.scale(-1, 1); g.drawImage(img, -w / 2, -h / 2, w, h); g.restore(); return true;
+  }
+  function drawTower(t, ghost) {
+    const x = cx(t.c), y = cy(t.r), w = S * 1.3, k = t.k, kick = t.kick || 0;
+    const baseImg = tdImg("b" + t.lv + (TD_ART.tops[k] ? k : ""), TD_ART.base(t.lv) + (TD_ART.tops[k] ? TD_ART.tops[k](t.lv) : ""));
+    drawSprite(baseImg, x, y - S * .18, w, w, false, ghost ? .6 : 1);
+    if (TD_ART.turret[k]) {
+      const tur = tdImg("t" + k + t.lv, TD_ART.turret[k](t.lv)), ang = t.ang ?? (land ? 0 : Math.PI / 2);
+      if (tur) { g.save(); g.globalAlpha = ghost ? .6 : 1; g.translate(x - Math.cos(ang) * kick * S * .08, y - S * .32 - Math.sin(ang) * kick * S * .08); g.rotate(ang); g.drawImage(tur, -S * .5, -S * .5, S, S); g.restore(); }
+    }
+    if (k === "bolt" && !ghost) { const tt = performance.now() / 1000; g.strokeStyle = `rgba(150,230,255,${.4 + .3 * Math.sin(tt * 20 + t.c)})`; g.lineWidth = 2; g.beginPath(); const ox = x, oy = y - S * .62; for (let i = 0; i < 3; i++) { const a = tt * 6 + i * 2.1; g.moveTo(ox, oy); g.lineTo(ox + Math.cos(a) * S * .22, oy + Math.sin(a) * S * .18); } g.stroke(); }
+    if (k === "magic" && !ghost) { const tt = performance.now() / 1000; GFX.glow(g, x, y - S * .62, S * .45, "#c07bff", .25 + .1 * Math.sin(tt * 3)); }
+    if (t.lv >= 2) { g.fillStyle = "#FFD43B"; g.font = `800 ${Math.round(S * .26)}px "Baloo 2", sans-serif`; g.textAlign = "center"; g.fillText("★".repeat(t.lv - 1), x, y + S * .48); }
+  }
+  function drawFoe(f) {
+    const x = cx(0) + f.x * S, bob = f.fly ? Math.sin(f.t * 6) * S * .08 : Math.abs(Math.sin(f.t * (f.boss ? 5 : 9))) * S * .06, y = cy(0) + f.y * S - S * .24 - bob, w = S * f.size * 1.22;
+    g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(x, cy(0) + f.y * S + S * (f.fly ? .3 : .22), w * .32, w * .1, 0, 0, 7); g.fill();
+    const key = f.k === "bat" ? (Math.sin(f.t * 14) > 0 ? "bat0" : "bat1") : f.k === "mini" ? "slime" : f.k;
+    const img = tdImg("f" + key, TD_ART.foe[key]);
+    let sx = 1, sy = 1; if (f.k === "slime" || f.k === "mini") { const q = Math.sin(f.t * 8) * .08; sx = 1 + q; sy = 1 - q; }
+    if (img) { g.save(); g.translate(x, y); g.scale(f.face * sx, sy); if (f.hitT > 0) g.filter = "brightness(1.8)"; g.drawImage(img, -w / 2, -w / 2, w, w); g.restore(); }
+    if (f.slowK < 1) { g.fillStyle = "rgba(160,230,255,.35)"; g.beginPath(); g.ellipse(x, y + w * .25, w * .45, w * .14, 0, 0, 7); g.fill(); }
+    if (f.hp < f.max || f.boss) {
+      const bw = w * .8, bh = Math.max(4, S * .09), hx = x - bw / 2, hy = y - w * .58;
+      g.fillStyle = "rgba(23,58,94,.8)"; roundRect(g, hx - 1.5, hy - 1.5, bw + 3, bh + 3, bh); g.fill();
+      g.fillStyle = f.hp / f.max > .5 ? "#4cd964" : f.hp / f.max > .25 ? "#ffd43b" : "#ff5f6a"; roundRect(g, hx, hy, Math.max(0, bw * f.hp / f.max), bh, bh / 2); g.fill();
+    }
+    if (f.armor) { g.font = `${Math.round(S * .26)}px ${EMOJI_FONT}`; g.textAlign = "center"; g.fillText("🛡️", x + w * .42, y - w * .4); }
+  }
+  function draw(t) {
+    if (!bg) paintBg();
+    g.drawImage(bg, 0, 0, W, H);
+    J.begin(g, t);
+    // The route: a worn dirt trail with glowing flowing dashes.
+    if (path.length > 1) {
+      g.lineCap = "round"; g.lineJoin = "round";
+      g.beginPath(); path.forEach(([c, r], i) => i ? g.lineTo(cx(c), cy(r)) : g.moveTo(cx(c), cy(r)));
+      g.strokeStyle = "rgba(150,105,55,.45)"; g.lineWidth = S * .62; g.stroke();
+      g.strokeStyle = "rgba(255,236,170,.35)"; g.lineWidth = S * .26; g.stroke();
+      g.setLineDash([S * .18, S * .26]); g.lineDashOffset = -t * S * 1.2; g.strokeStyle = "rgba(255,250,215,.95)"; g.lineWidth = S * .1; g.stroke(); g.setLineDash([]);
+    }
+    // Portal and castle.
+    const px = cx(spawn[0]) - (land ? S * .55 : 0), py = cy(spawn[1]) - (land ? 0 : S * .55);
+    const pg = g.createRadialGradient(px, py, 0, px, py, S * .75); pg.addColorStop(0, "#f6dcff"); pg.addColorStop(.35, "#a855f7"); pg.addColorStop(1, "rgba(60,10,120,0)");
+    g.fillStyle = pg; g.beginPath(); g.arc(px, py, S * .75, 0, 7); g.fill();
+    g.strokeStyle = "rgba(230,190,255,.8)"; g.lineWidth = 3; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(px, py, S * (.25 + i * .14), t * (2 + i) + i, t * (2 + i) + i + 2.2); g.stroke(); }
+    const castle = tdImg("castle", TD_ART.scenery.castle, "0 -10 100 110");
+    if (castle) { const cw = S * 2.1; drawSprite(castle, cx(exit[0]) + (land ? S * .75 : 0), cy(exit[1]) + (land ? -S * .3 : S * .55), cw, cw * 1.1); }
+    // Everything on the board, back to front.
+    const items = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const v = grid[r][c]; if (v && v.k) items.push({ y: r, d: () => drawSprite(tdImg(v.k, TD_ART.scenery[v.k]), cx(c), cy(r) - S * .15, S * 1.1, S * 1.1) }); }
+    towers.forEach(tw => items.push({ y: tw.r, d: () => drawTower(tw) }));
+    foes.forEach(f => items.push({ y: f.y + (f.fly ? 5 : 0), d: () => drawFoe(f) }));
+    items.sort((a, b) => a.y - b.y).forEach(it => it.d());
+    // Range rings and the placing ghost.
+    const ring = (c, r, rad, ok = true) => { g.fillStyle = ok ? "rgba(255,255,255,.14)" : "rgba(255,80,80,.18)"; g.strokeStyle = ok ? "rgba(255,255,255,.8)" : "rgba(255,90,90,.9)"; g.lineWidth = 2; g.setLineDash([6, 6]); g.beginPath(); g.arc(cx(c), cy(r), rad * S, 0, 7); g.fill(); g.stroke(); g.setLineDash([]); };
+    if (sel) ring(sel.c, sel.r, TD_TOWERS[sel.k].range[sel.lv - 1]);
+    if (placing && hover && inB(hover[0], hover[1])) {
+      const why = canBuild(hover[0], hover[1]);
+      g.fillStyle = why ? "rgba(255,70,70,.35)" : "rgba(255,255,255,.3)"; g.fillRect(bx + hover[0] * S + 2, by + hover[1] * S + 2, S - 4, S - 4);
+      ring(hover[0], hover[1], TD_TOWERS[placing].range[0], !why);
+      if (!why) drawTower({ k: placing, c: hover[0], r: hover[1], lv: 1 }, true);
+    }
+    // Shots and lightning.
+    for (const s of shots) {
+      if (s.k === "cannon") {
+        const x = cx(0) + (s.ox + (s.dx - s.ox) * s.p) * S, gy = cy(0) + (s.oy + (s.dy - s.oy) * s.p) * S, y = gy - Math.sin(s.p * Math.PI) * S * 1.2;
+        g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(x, gy + S * .1, S * .12, S * .05, 0, 0, 7); g.fill();
+        g.fillStyle = "#2d2a40"; g.beginPath(); g.arc(x, y, S * .13, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,.5)"; g.beginPath(); g.arc(x - S * .04, y - S * .04, S * .04, 0, 7); g.fill(); continue;
+      }
+      const x = cx(0) + s.x * S, y = cy(0) + s.y * S;
+      if (s.k === "arrow") { g.save(); g.translate(x, y); g.rotate(s.ang || 0); g.strokeStyle = "#5a3418"; g.lineWidth = 3; g.beginPath(); g.moveTo(-S * .28, 0); g.lineTo(S * .14, 0); g.stroke(); g.fillStyle = "#dfe6ee"; g.beginPath(); g.moveTo(S * .22, 0); g.lineTo(S * .1, -S * .06); g.lineTo(S * .1, S * .06); g.fill(); g.fillStyle = "#e5484d"; g.fillRect(-S * .3, -S * .05, S * .08, S * .1); g.restore(); }
+      else if (s.k === "ice") { GFX.glow(g, x, y, S * .3, "#9be7ff", .5); g.fillStyle = "#eafcff"; g.beginPath(); g.arc(x, y, S * .08, 0, 7); g.fill(); }
+      else { GFX.glow(g, x, y, S * .38, "#c07bff", .55); g.fillStyle = "#fbefff"; g.beginPath(); g.arc(x, y, S * .09, 0, 7); g.fill(); J.sparks && Math.random() < .3 && J.sparks(x, y, "#d6a6ff", 1, 40); }
+    }
+    for (const z of zaps) {
+      const a = z.life / .22;
+      [["rgba(120,220,255," + .45 * a + ")", 7], ["rgba(255,255,255," + a + ")", 2.5]].forEach(([col, lw]) => {
+        g.strokeStyle = col; g.lineWidth = lw; g.beginPath();
+        for (let i = 0; i < z.pts.length - 1; i++) { const [x1, y1] = z.pts[i], [x2, y2] = z.pts[i + 1]; const X1 = cx(0) + x1 * S, Y1 = cy(0) + y1 * S, X2 = cx(0) + x2 * S, Y2 = cy(0) + y2 * S; if (!i) g.moveTo(X1, Y1); for (let k = 1; k <= 5; k++) { const p = k / 5; g.lineTo(X1 + (X2 - X1) * p + (k < 5 ? (Math.random() - .5) * S * .3 : 0), Y1 + (Y2 - Y1) * p + (k < 5 ? (Math.random() - .5) * S * .3 : 0)); } }
+        g.stroke();
+      });
+    }
+    if (msgT > 0) { g.globalAlpha = Math.min(1, msgT * 2); g.font = `800 ${Math.round(Math.max(18, S * .5))}px "Baloo 2", sans-serif`; g.textAlign = "center"; g.lineWidth = 5; g.strokeStyle = "#2d2a40"; g.strokeText(msg, W / 2, by + S * .9); g.fillStyle = "#fff"; g.fillText(msg, W / 2, by + S * .9); g.globalAlpha = 1; }
+    J.end(g);
+  }
+  const sndT = {}, snd = (k, fn, gap = 90) => { const n = performance.now(); if (n - (sndT[k] || 0) < gap) return; sndT[k] = n; fn(); };
+  const say2 = (m, line) => { msg = m; msgT = 1.8; if (line) say(line); };
+  // ---- Input ----
+  function pointerCell(e) { const r = cv.getBoundingClientRect(); return cellOf(e.clientX - r.left, e.clientY - r.top); }
+  cv.addEventListener("pointermove", e => { if (placing) hover = pointerCell(e); });
+  cv.addEventListener("pointerdown", e => {
+    e.preventDefault(); audio();
+    if (state === "ready") return startPlay();
+    if (state === "over") { reset(); return; }
+    const [c, r] = pointerCell(e); hover = [c, r];
+    if (placing) {
+      const why = canBuild(c, r), T = TD_TOWERS[placing];
+      if (!inB(c, r)) { placing = null; shop.querySelectorAll(".tdbuy").forEach(b => b.classList.remove("on")); return; }
+      if (why === "block") { say2("You can't block the path!", "You can't block the path!"); sfx.boop(); J.shake(.15); return; }
+      if (why) { sfx.boop(); return; }
+      if (gold < T.cost) { say2("Not enough gold", "Not enough gold."); sfx.boop(); return; }
+      gold -= T.cost; const tw = { k: placing, c, r, lv: 1, cd: 0, spent: T.cost, built: phase === "build" ? wave : -1 }; towers.push(tw); grid[r][c] = tw; recompute(); setChip();
+      sfx.place(); J.puff(cx(c), cy(r) + S * .2, "#e8dcc0", 6, S * .3); mis("build");
+      if (gold < T.cost) { placing = null; shop.querySelectorAll(".tdbuy").forEach(b => b.classList.remove("on")); }
+      return;
+    }
+    const v = inB(c, r) && grid[r][c];
+    if (v && v.lv) { sel = v; showPop(v); } else { sel = null; pop.hidden = true; }
+  });
+  function showPop(t) {
+    const T = TD_TOWERS[t.k], upCost = t.lv < 3 ? T.up[t.lv - 1] : 0, refund = t.built === wave && phase === "build" ? t.spent : Math.round(t.spent * .7);
+    pop.innerHTML = `<b>${T.name} ${"★".repeat(t.lv)}</b><small>${T.info}</small>
+      ${t.lv < 3 ? `<button class="tdup"${gold < upCost ? " disabled" : ""}>⬆️ Upgrade 🪙${upCost}</button>` : `<em>Max level!</em>`}<button class="tdsell">💰 Sell +${refund}</button>`;
+    pop.hidden = false;
+    const px = cx(t.c), py = cy(t.r), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    pop.style.left = Math.max(6, Math.min(W - pw - 6, px - pw / 2)) + "px"; pop.style.top = (py - S * .9 - ph > 6 ? py - S * .9 - ph : py + S * .7) + "px";
+    const up = $(".tdup", pop); if (up) up.addEventListener("click", () => { if (gold < upCost) return; gold -= upCost; t.spent += upCost; t.lv++; setChip(); sfx.magic(); J.ring(px, py, "#FFD43B", S, .45, 5); J.burst(px, py - S * .3, "#FFD43B", 10, 140, 3); say("Upgraded!"); showPop(t); });
+    $(".tdsell", pop).addEventListener("click", () => { gold += refund; towers = towers.filter(x => x !== t); grid[t.r][t.c] = 0; recompute(); setChip(); sel = null; pop.hidden = true; sfx.coin(); J.puff(px, py, "#e8dcc0", 8, S * .3); });
+  }
+  shop.querySelectorAll(".tdbuy").forEach(b => b.addEventListener("click", () => {
+    if (state !== "play") return;
+    const k = b.dataset.k, T = TD_TOWERS[k];
+    if (placing === k) { placing = null; b.classList.remove("on"); return; }
+    if (gold < T.cost) { say2("Not enough gold", "Not enough gold."); replay(b, "wiggle"); return; }
+    placing = k; sel = null; pop.hidden = true; shop.querySelectorAll(".tdbuy").forEach(x => x.classList.toggle("on", x === b)); say(T.name);
+    say2(`${T.name}: ${T.info}`);
+  }));
+  goBtn.addEventListener("click", () => { if (state === "ready") return startPlay(); if (!qDone) { askQuestion(); return; } startWave(); });
+  speedBtn.addEventListener("click", () => { speed = speed === 1 ? 2 : 1; speedBtn.classList.toggle("on", speed === 2); speedBtn.textContent = speed === 2 ? "⏩×2" : "⏩"; });
+  loop((dt, t) => { update(dt); draw(t); });
+  onWin("resize", () => { layout(); });
+  if (window.__debug) window.__debug.towers = { info: () => ({ state, phase, wave, gold, lives, towers: towers.length, foes: foes.length, path: path.length, COLS, ROWS, qDone }), gold: v => { gold = v; setChip(); }, start: () => startPlay(), wave: () => { qDone = true; qBox.hidden = true; startWave(); }, build: (k, c, r) => { const why = canBuild(c, r); if (why) return why; const tw = { k, c, r, lv: 1, cd: 0, spent: 0 }; towers.push(tw); grid[r][c] = tw; recompute(); return "ok"; } };
+  reset();
 }
 
 /* ---------- Merge: drop fruit into a jar; two of the same fruit join into the next bigger one.
@@ -7454,13 +8378,13 @@ function gameDuel(root, tools) {
     later(function nudge() { if (round !== r0 || busy || !field.isConnected) return; if (!PRO) say(...round.ask); hint(); later(nudge, PRO ? 20000 : 12000); }, PRO ? 25000 : 14000);
   }
   function answer(ch, b) {
-    if (busy || anim || b.classList.contains("wait") || b.classList.contains("fade")) return;
+    if (busy || anim || tutorOpen || b.classList.contains("wait") || b.classList.contains("fade") || b.classList.contains("out")) return;
     const ok = ch === round.answer;
     if (!round._logged) { round._logged = true; logAnswer("d", track, round, ok, ok ? null : ch); }
     b.classList.remove("pop-in"); b.style.animationDelay = "0ms";
     if (ok) {
       busy = true; missStreak = 0; streak++;
-      if (!wrongHere && streak % 2 === 0) setLvl(lvl + 1);
+      if (!wrongHere && paceUp(track, lvl, streak)) setLvl(lvl + 1);
       b.classList.remove("hint"); b.classList.add("yes"); wrap.querySelectorAll(".choice").forEach(x => x !== b && x.classList.add("fade"));
       const combo = streak % 3 === 0;
       sfx.yay(); say(combo ? "Combo! Ninja star!" : praise());
@@ -7468,29 +8392,27 @@ function gameDuel(root, tools) {
       return;
     }
     streak = 0; wrongHere++;
-    if (wrongHere === 1 && ++missStreak >= 2) { setLvl(lvl - 1); missStreak = 0; }
+    if (wrongHere === 1) { missStreak++; if (paceDown(track, lvl, missStreak)) { setLvl(lvl - 1); missStreak = 0; } }
     if (!PRO) {
       // The little kid's shield blocks the hit; he tries the same question again.
-      replay(b, "wiggle"); b.classList.add("fade"); sfx.boop(); say(...round.wrong(ch));
+      replay(b, "wiggle"); b.classList.add("fade"); sfx.boop(); say(...round.wrong(ch), P(.3), wrongHere === 1 ? lukaHint(round) : "Look carefully and try again.");
       anim = { k: "block", t: 0, dur: .7 };
       if (wrongHere >= 2) hint();
       return;
     }
-    busy = true; hearts--; drawChip();
-    b.classList.add("no"); replay(b, "wiggle"); sfx.boop();
+    // Big kids: the first miss costs a heart and gets a hint and another try; a second miss shows how to solve it.
+    busy = true; b.classList.add("no", "out"); replay(b, "wiggle"); sfx.boop();
+    if (wrongHere === 1) {
+      hearts--; drawChip(); anim = { k: "ouch", t: 0, dur: .7 };
+      const h = tutorHint(round, ch); say("Not quite. Here's a hint.");
+      tutorSheet({ icon: h.slip ? "🔍" : "💡", title: h.slip ? "Check this" : "Here's a hint", html: `<p>${esc(h.text)}</p>`, button: "Try again ▶", onClose: () => { if (hearts <= 0) lose(); else busy = false; } });
+      return;
+    }
     const right = [...wrap.children].find(x => x._val === round.answer); if (right) right.classList.add("yes");
     wrap.querySelectorAll(".choice").forEach(x => x !== b && x !== right && x.classList.add("fade"));
     if (round.onRight) round.onRight(promptEl);
-    anim = { k: "ouch", t: 0, dur: .7 };
-    const guessed = performance.now() - unlockAt < 1500;
-    const why = round.right.length === 1 && !round.full ? ["The answer is", ...round.right] : round.right;
-    const parts = [...(guessed ? ["Slow down and read carefully.", P(.3)] : []), "Not quite.", P(.25), ...why];
-    const bar = document.createElement("div"); bar.className = "gexplain";
-    bar.innerHTML = `<p>${guessed ? "<b>Slow down and read carefully.</b> " : ""}${askText(why)}</p><button class="gotit" disabled>Got it ▶</button>`;
-    body.appendChild(bar); say(...parts);
-    const go = $(".gotit", bar);
-    later(() => { go.disabled = false; replay(go, "hop"); }, Math.min(4000, Math.max(1500, partTimes(parts).slice(-1)[0] * 1000 - 300)));
-    go.addEventListener("click", () => { bar.remove(); if (hearts <= 0) lose(); else next(); });
+    say("Let's look at how to solve it.");
+    teachSheet(round, () => { if (hearts <= 0) lose(); else next(); });
   }
   function win() {
     busy = true; wins++; stage++; store.set("duelStage", stage); award(30, 5);
@@ -7755,32 +8677,70 @@ function gameCastle(root, tools) {
     }
     g.globalAlpha = 1;
   }
+  // The scenery and the castle are painted once per screen size (two layers: behind and in front of the travelers).
+  let bgL = null, wallL = null, bgKey = "";
+  function paintLayers() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), mk = () => { const c = document.createElement("canvas"); c.width = Math.ceil(W * dpr); c.height = Math.ceil(H * dpr); const x = c.getContext("2d"); x.scale(dpr, dpr); return [c, x]; };
+    const [bc, x] = mk(), fy = top * 1.05;
+    const sky = x.createLinearGradient(0, 0, 0, fy); sky.addColorStop(0, "#56aefc"); sky.addColorStop(.7, "#a6dcff"); sky.addColorStop(1, "#e4f6ff"); x.fillStyle = sky; x.fillRect(0, 0, W, fy + 2);
+    const sg = x.createRadialGradient(W * .82, top * .32, 0, W * .82, top * .32, top * .9); sg.addColorStop(0, "rgba(255,252,220,1)"); sg.addColorStop(.16, "rgba(255,236,150,.95)"); sg.addColorStop(.42, "rgba(255,236,150,.22)"); sg.addColorStop(1, "rgba(255,236,150,0)"); x.fillStyle = sg; x.fillRect(0, 0, W, fy);
+    const cloud = (cx, cy, k) => { x.fillStyle = "rgba(255,255,255,.93)"; [[0, 0, 1], [-.9, .25, .7], [.9, .25, .75], [-.4, -.35, .65], [.45, -.3, .6]].forEach(([dx, dy, r]) => { x.beginPath(); x.arc(cx + dx * k * 30, cy + dy * k * 30, r * k * 30, 0, 7); x.fill(); }); };
+    cloud(W * .2, top * .32, Math.max(.6, W / 700)); cloud(W * .55, top * .16, Math.max(.45, W / 950));
+    const ridge = (base, amp, n, col, seed) => { x.fillStyle = col; x.beginPath(); x.moveTo(0, fy + 4); for (let i = 0; i <= n; i++) x.lineTo(W * i / n, base - amp * (.5 + .5 * Math.sin(i * seed + seed))); x.lineTo(W, fy + 4); x.closePath(); x.fill(); };
+    ridge(top * .98, top * .5, 7, "#a9c1df", 1.9); ridge(top * 1.03, top * .3, 9, "#86ab9f", 2.7);
+    x.fillStyle = "#3d8748"; for (let i = 0; i < W / 13 + 2; i++) { const px = i * 13 + (i % 3) * 3, ph = top * .1 + (i * 37 % 11) * top * .012; x.beginPath(); x.moveTo(px - 9, fy + 2); x.lineTo(px, fy + 2 - ph); x.lineTo(px + 9, fy + 2); x.fill(); }
+    const grass = x.createLinearGradient(0, fy, 0, wallY); grass.addColorStop(0, "#8ad667"); grass.addColorStop(1, "#4c9b3a"); x.fillStyle = grass; x.fillRect(0, fy, W, wallY - fy);
+    x.fillStyle = "#dcbc84"; x.beginPath(); x.moveTo(W * .48, fy); x.lineTo(W * .52, fy); x.lineTo(W * .6, wallY); x.lineTo(W * .4, wallY); x.closePath(); x.fill(); x.strokeStyle = "rgba(120,80,40,.3)"; x.lineWidth = 2; x.stroke();
+    for (let i = 0; i < 260; i++) { const px = (i * 137.5) % W, py = fy + ((i * 71.3) % Math.max(1, wallY - fy)); x.fillStyle = i % 3 ? "rgba(255,255,255,.08)" : "rgba(30,90,30,.16)"; x.fillRect(px, py, 2.5, 7); }
+    for (let i = 0; i < 46; i++) { const px = (i * 97.3) % W, py = fy + 10 + ((i * 53.7) % Math.max(1, wallY - fy - 10)); x.fillStyle = ["#fff", "#ffe066", "#ff9ad5"][i % 3]; x.beginPath(); x.arc(px, py, 2.4, 0, 7); x.fill(); }
+    bgL = bc;
+    const [wc, y] = mk(), mw = Math.max(18, W / 14), wy = wallY;
+    const stone = y.createLinearGradient(0, wy, 0, H); stone.addColorStop(0, "#d3ccbc"); stone.addColorStop(1, "#9c9483"); y.fillStyle = stone; y.fillRect(0, wy, W, H - wy);
+    for (let yy = wy + mw * .5, r = 0; yy < H + mw * .5; yy += mw * .5, r++) for (let xx = (r % 2) * mw * .5 - mw * .5; xx < W; xx += mw) {
+      y.fillStyle = (Math.floor(xx / mw) + r) % 3 ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.06)"; y.fillRect(xx + 1.5, yy - mw * .5 + 1.5, mw - 3, mw * .5 - 3);
+      y.strokeStyle = "rgba(60,50,40,.3)"; y.lineWidth = 1.5; y.strokeRect(xx + 1, yy - mw * .5 + 1, mw - 2, mw * .5 - 2);
+    }
+    const sh = y.createLinearGradient(0, wy, 0, wy + mw); sh.addColorStop(0, "rgba(0,0,0,.2)"); sh.addColorStop(1, "rgba(0,0,0,0)"); y.fillStyle = sh; y.fillRect(0, wy, W, mw);
+    for (let bx = 0; bx < W; bx += mw * 2) { y.fillStyle = "#cbc4b3"; y.fillRect(bx, wy - mw * .55, mw, mw * .6); y.fillStyle = "rgba(255,255,255,.45)"; y.fillRect(bx, wy - mw * .55, mw, 3); y.strokeStyle = "rgba(60,50,40,.5)"; y.lineWidth = 2; y.strokeRect(bx + 1, wy - mw * .55, mw - 2, mw * .6); }
+    y.fillStyle = "rgba(255,255,255,.35)"; y.fillRect(0, wy, W, 3);
+    const gw = Math.max(40, W * .1), gh = (H - wy) * .45, gx = W / 2;
+    y.fillStyle = "#8f8776"; y.beginPath(); y.moveTo(gx - gw * .66, H); y.lineTo(gx - gw * .66, H - gh); y.arc(gx, H - gh, gw * .66, Math.PI, 0); y.lineTo(gx + gw * .66, H); y.fill();
+    const door = y.createLinearGradient(gx - gw / 2, 0, gx + gw / 2, 0); door.addColorStop(0, "#7a4a26"); door.addColorStop(.5, "#a86a38"); door.addColorStop(1, "#6a3c1c");
+    y.fillStyle = door; y.beginPath(); y.moveTo(gx - gw / 2, H); y.lineTo(gx - gw / 2, H - gh); y.arc(gx, H - gh, gw / 2, Math.PI, 0); y.lineTo(gx + gw / 2, H); y.fill();
+    y.strokeStyle = "rgba(40,20,10,.5)"; y.lineWidth = 2; for (let i = 1; i < 4; i++) { y.beginPath(); y.moveTo(gx - gw / 2 + gw * i / 4, H); y.lineTo(gx - gw / 2 + gw * i / 4, H - gh - (i === 2 ? gw / 2 : gw * .43)); y.stroke(); }
+    y.fillStyle = "#3a3a4a"; [[-.3, .5], [.3, .5], [-.3, .8], [.3, .8]].forEach(([dx, dy]) => { y.beginPath(); y.arc(gx + dx * gw, H - gh * dy, 2.5, 0, 7); y.fill(); });
+    [W * .08, W * .92].forEach(tx => {
+      const tw = Math.max(40, W * .11), th = (H - wy) + s * .6, ty = H - th;
+      const tg = y.createLinearGradient(tx - tw / 2, 0, tx + tw / 2, 0); tg.addColorStop(0, "#ddd6c6"); tg.addColorStop(.55, "#bab2a1"); tg.addColorStop(1, "#8b8372"); y.fillStyle = tg; y.fillRect(tx - tw / 2, ty, tw, th);
+      y.strokeStyle = "rgba(60,50,40,.28)"; y.lineWidth = 1.5; for (let yy = ty + tw * .3; yy < H; yy += tw * .3) { y.beginPath(); y.moveTo(tx - tw / 2, yy); y.lineTo(tx + tw / 2, yy); y.stroke(); }
+      y.strokeStyle = "rgba(45,42,64,.6)"; y.lineWidth = 2.5; y.strokeRect(tx - tw / 2, ty, tw, th);
+      y.fillStyle = "#2d2a40"; y.beginPath(); y.moveTo(tx - tw * .14, ty + tw * .75); y.lineTo(tx - tw * .14, ty + tw * .45); y.arc(tx, ty + tw * .45, tw * .14, Math.PI, 0); y.lineTo(tx + tw * .14, ty + tw * .75); y.fill();
+      y.fillStyle = "rgba(255,200,90,.85)"; y.fillRect(tx - tw * .09, ty + tw * .5, tw * .18, tw * .2);
+      const rg = y.createLinearGradient(tx - tw * .62, 0, tx + tw * .62, 0); rg.addColorStop(0, "#ff8a7a"); rg.addColorStop(.5, "#d2462f"); rg.addColorStop(1, "#8e2416");
+      y.fillStyle = rg; y.beginPath(); y.moveTo(tx - tw * .62, ty); y.lineTo(tx, ty - tw * .9); y.lineTo(tx + tw * .62, ty); y.closePath(); y.fill(); y.strokeStyle = "rgba(45,42,64,.7)"; y.lineWidth = 2.5; y.stroke();
+      y.strokeStyle = "rgba(80,20,10,.35)"; y.lineWidth = 1.5; for (let k = 1; k < 4; k++) { const yy = ty - tw * .9 + tw * .9 * k / 4, half = tw * .62 * k / 4; y.beginPath(); y.moveTo(tx - half, yy); y.lineTo(tx + half, yy); y.stroke(); }
+      y.strokeStyle = "#5A3A20"; y.lineWidth = 2; y.beginPath(); y.moveTo(tx, ty - tw * .9); y.lineTo(tx, ty - tw * 1.35); y.stroke();
+    });
+    wallL = wc;
+  }
   function draw(t) {
-    const sky = g.createLinearGradient(0, 0, 0, top * 1.6); sky.addColorStop(0, "#7CC8FF"); sky.addColorStop(1, "#CDEFFF"); g.fillStyle = sky; g.fillRect(0, 0, W, top * 1.6);
-    g.fillStyle = "#8FD18A"; g.beginPath(); g.moveTo(0, top); for (let i = 0; i <= 8; i++) g.lineTo(W * i / 8, top - Math.sin(i * 1.7) * top * .25 - top * .1); g.lineTo(W, top * 1.2); g.lineTo(0, top * 1.2); g.fill();
-    const grass = g.createLinearGradient(0, top, 0, wallY); grass.addColorStop(0, "#7CCB5F"); grass.addColorStop(1, "#4FA03F"); g.fillStyle = grass; g.fillRect(0, top, W, wallY - top);
-    g.fillStyle = "rgba(255,255,255,.08)"; for (let i = 0; i < 18; i++) { const x = (i * 97) % W, y = top + ((i * 61) % (wallY - top)); g.fillRect(x, y, 3, 8); }
+    if (!bgL || bgKey !== W + "x" + H + "x" + wallY) { paintLayers(); bgKey = W + "x" + H + "x" + wallY; }
+    g.drawImage(bgL, 0, 0, W, H);
     J.begin(g, t);
     walkers.forEach(w => drawTraveler(w, t));
     arrows.forEach(a => {
       const k = Math.min(1, a.t / a.dur), x = a.x0 + (a.w.x - a.x0) * k, y = a.y0 + (a.w.y - a.y0) * k, ang = Math.atan2(a.w.y - a.y0, a.w.x - a.x0);
       g.save(); g.translate(x, y); g.rotate(ang); g.strokeStyle = "#5A3A20"; g.lineWidth = 3; g.beginPath(); g.moveTo(-s * .45, 0); g.lineTo(0, 0); g.stroke();
-      g.fillStyle = "#C9D3DD"; g.beginPath(); g.moveTo(s * .12, 0); g.lineTo(-s * .04, -s * .06); g.lineTo(-s * .04, s * .06); g.fill(); g.restore();
+      g.fillStyle = "#C9D3DD"; g.beginPath(); g.moveTo(s * .12, 0); g.lineTo(-s * .04, -s * .06); g.lineTo(-s * .04, s * .06); g.fill(); g.fillStyle = "#e5484d"; g.fillRect(-s * .45, -s * .05, s * .1, s * .1); g.restore();
     });
-    // The castle: stone wall with battlements, two towers and a gate.
-    const mw = Math.max(18, W / 14);
-    g.fillStyle = "#B9B3A6"; g.fillRect(0, wallY, W, H - wallY);
-    for (let x = 0; x < W; x += mw * 2) { g.fillRect(x, wallY - mw * .55, mw, mw * .6); }
-    g.strokeStyle = "rgba(60,50,40,.25)"; g.lineWidth = 2;
-    for (let y = wallY + mw * .5, r = 0; y < H; y += mw * .5, r++) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); for (let x = (r % 2) * mw * .5; x < W; x += mw) { g.beginPath(); g.moveTo(x, y - mw * .5); g.lineTo(x, y); g.stroke(); } }
+    g.drawImage(wallL, 0, 0, W, H);
+    // Waving flags and flickering torches by the gate.
     [W * .08, W * .92].forEach(tx => {
-      const tw = Math.max(40, W * .11), th = (H - wallY) + s * .6;
-      g.fillStyle = "#A8A194"; g.fillRect(tx - tw / 2, H - th, tw, th); g.strokeStyle = "rgba(60,50,40,.35)"; g.strokeRect(tx - tw / 2, H - th, tw, th);
-      g.fillStyle = "#D2462F"; g.beginPath(); g.moveTo(tx - tw * .62, H - th); g.lineTo(tx, H - th - tw * .9); g.lineTo(tx + tw * .62, H - th); g.fill();
-      g.strokeStyle = "#5A3A20"; g.lineWidth = 2; g.beginPath(); g.moveTo(tx, H - th - tw * .9); g.lineTo(tx, H - th - tw * 1.35); g.stroke();
-      g.fillStyle = "#FFD43B"; g.beginPath(); g.moveTo(tx, H - th - tw * 1.35); g.lineTo(tx + tw * .4, H - th - tw * 1.22 + Math.sin(t * 6) * 3); g.lineTo(tx, H - th - tw * 1.1); g.fill();
+      const tw = Math.max(40, W * .11), th = (H - wallY) + s * .6, ty = H - th;
+      g.fillStyle = "#FFD43B"; g.strokeStyle = "rgba(45,42,64,.6)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(tx, ty - tw * 1.35); g.quadraticCurveTo(tx + tw * .22, ty - tw * 1.32 + Math.sin(t * 6) * 4, tx + tw * .44, ty - tw * 1.22 + Math.sin(t * 6 + 1) * 3); g.lineTo(tx, ty - tw * 1.1); g.closePath(); g.fill(); g.stroke();
     });
-    const gw = Math.max(40, W * .1); g.fillStyle = "#5A3A20"; g.beginPath(); g.moveTo(W / 2 - gw / 2, H); g.lineTo(W / 2 - gw / 2, H - (H - wallY) * .45); g.arc(W / 2, H - (H - wallY) * .45, gw / 2, Math.PI, 0); g.lineTo(W / 2 + gw / 2, H); g.fill();
+    const gw = Math.max(40, W * .1), gh = (H - wallY) * .45;
+    [-1, 1].forEach(d => { const fx = W / 2 + d * gw * .95, fy = H - gh - gw * .1; GFX.glow(g, fx, fy, gw * .55, "#ffb347", .35 + .12 * Math.sin(t * 13 + d)); g.fillStyle = "#5A3A20"; g.fillRect(fx - 2, fy, 4, gw * .25); g.fillStyle = "#ffcf5a"; g.beginPath(); g.ellipse(fx, fy - 2, 4, 7 + Math.sin(t * 17 + d) * 1.5, 0, 0, 7); g.fill(); });
     // The archer on the wall turns toward the last target (the bow emoji points up and to the right).
     const a = archer(), bow = emojiSprite("🏹", s * .9);
     g.save(); g.translate(a.x, a.y); g.rotate(aim + Math.PI / 4); g.drawImage(bow, -bow.width / 2, -bow.height / 2); g.restore();
@@ -7876,6 +8836,7 @@ const CHALLENGE_PRO = [
   { id: "blocks", name: "Blocks", em: "🧱", run: gameBlocks },
 ];
 const ARCADE_PRO = [
+  { id: "towers", name: "Towers", em: "🗼", run: gameTowers },
   { id: "stack", name: "Stack", em: "🏗️", run: gameStack },
   { id: "flap", name: "Flap", em: "🐤", run: gameFlap },
   { id: "drop", name: "Drop", em: "🟪", run: gameDrop },
@@ -7920,13 +8881,13 @@ function summary(p) {
     if (rest.startsWith("skill.")) skills[rest.slice(6)] = readP(p, rest, 1); else if (rest.startsWith("lvl.")) levels[rest.slice(4)] = readP(p, rest, 1);
   });
   const days = range(0, 13).map(i => { const d0 = new Date(); d0.setHours(0, 0, 0, 0); const start = d0.getTime() - (13 - i) * day, xs = log.filter(e => e.t >= start && e.t < start + day); return { start, n: xs.length, a: acc(xs) }; });
-  return { log, week, total: log.length, weekN: week.length, weekAcc: acc(week), allAcc: acc(log), breaks: readP(p, "breaks", 0), learnN: log.filter(e => e.s === "l" || e.s === "d").length, topics, skills, levels, days };
+  return { log, week, total: log.length, weekN: week.length, weekAcc: acc(week), allAcc: acc(log), breaks: readP(p, "breaks", 0), learnN: log.filter(e => e.s === "l" || e.s === "d" || e.s === "t").length, topics, skills, levels, days };
 }
 // Notes from Claude to the parents. Updated in the code each time we work on the app together.
 const CLAUDE_NOTES = {
-  all: [["Nov 26", "Welcome to the parent dashboard. How we'll work together: the app records every answer and adapts on its own (harder after two right in a row, easier after misses, and it favors weak topics). I write notes and recommendations here. You pick choices below and leave me messages. When we work on the app, tap “Copy report for Claude” on each device the kids use and paste it into our chat. I'll review their answers, score their proficiency and update the curriculum."]],
+  all: [["Dec 6", "Wrong answers now teach instead of telling. The first miss gets a hint and another try: if it looks like a slip (off by one, a carrying or borrowing slip, swapped digits, the wrong sign, stopping after the first step), the hint points at exactly that; otherwise it's a tip about the concept. The wrong choice is crossed out. A second miss shows how to solve it, worked through (column adding with carrying, subtracting with borrowing, multiplying by tens and ones, dividing by multiplying back), plus the idea to remember. Only the first try counts in the record. Brain breaks also catch guessing: answering faster than the question could be read shows a 'Slow down!' warning, and every guess after that adds a question. Levels now follow each kid's real accuracy: Enzo moves up after 2 right in a row, Keira and Luka after 3; anyone moves up when 9 of their last 10 at a level were right, and down after 2 misses in a row or when fewer than half of the last 6 were right. Learn-game levels need few misses to move up (Keira 2, Enzo and Luka 3) and drop a level after a lot."], ["Nov 26", "Welcome to the parent dashboard. How we'll work together: the app records every answer and adapts on its own (harder after two right in a row, easier after misses, and it favors weak topics). I write notes and recommendations here. You pick choices below and leave me messages. When we work on the app, tap “Copy report for Claude” on each device the kids use and paste it into our chat. I'll review their answers, score their proficiency and update the curriculum."]],
   little: [["Dec 6", "Luka: you asked for numbers above 10 and no spelling yet. His number questions (brain breaks, the Numbers game and boss battles) now stay at 11 to 20: find the number, what's missing, bigger or smaller, tens and ones. After each sticker he gets Letter time instead of spelling: big and little letter, words that start with its sound, and a beginning-sound picture. Every letter keeps coming around, and missed ones come back sooner."], ["Nov 26", "Luka: brain breaks are numbers to 10, letters and animal sounds, all read aloud, with at most 2 extra questions after misses. I'm watching number recognition 1–10, letter names and beginning sounds. When those are steady (80%+), next is counting objects and numbers to 20."]],
-  big: [["Dec 6", "Enzo said bosses were too easy, so bosses are now real battles. He builds a hero and equips gear he has won (weapons hit harder, a shield blocks, helmets add hearts, a buddy hits on combos, a potion heals). Wrong answers and slow ones (30 seconds) let the boss hit back, and the boss can win. Boss questions use his current level, not the world's starting level."], ["Nov 26", "Enzo: starts at NYS 3rd-grade content and moves up to 4th and 5th grade as he gets questions right. I'm watching multi-digit multiplication, fractions, word problems and reading inference. Goal: a steady 80%+ at 4th-grade level, then 5th-grade fractions and decimals."]],
+  big: [["Dec 6", "New: Towers, a tower defense game for Enzo and Keira (Arcade tab). Towers are also walls, so they build a maze and the monsters walk the long way. Five towers with special powers and upgrades, flyers that ignore the maze, armored knights and a troll boss. Before each wave there's one question at their level for bonus gold (logged as 'tower defense')."], ["Dec 6", "Enzo said bosses were too easy, so bosses are now real battles. He builds a hero and equips gear he has won (weapons hit harder, a shield blocks, helmets add hearts, a buddy hits on combos, a potion heals). Wrong answers and slow ones (30 seconds) let the boss hit back, and the boss can win. Boss questions use his current level, not the world's starting level."], ["Nov 26", "Enzo: starts at NYS 3rd-grade content and moves up to 4th and 5th grade as he gets questions right. I'm watching multi-digit multiplication, fractions, word problems and reading inference. Goal: a steady 80%+ at 4th-grade level, then 5th-grade fractions and decimals."]],
   keira: [["Dec 6", "Keira: multi-step math now comes with a Work it out panel. The problem is split into labeled steps (for example, Step 1: 6 books at $8 each, then Step 2: add the bookmark). She types each step's answer on a number pad, and it carries into the next step, so she still does every calculation but doesn't have to hold it all in her head. Big division is done by taking out a big chunk first (the partial-quotients method schools use), and 2-digit multiplying by tens and ones. A step missed twice shows its answer so she doesn't get stuck; those answers show in the report as 'worked it out in steps' and count as needing help. Every math question also has a ✏️ Scratch paper button: a full-screen grid sheet to write on."], ["Dec 6", "Keira: boss battles now have a fight timer; hers is 50 seconds per question (Enzo's is 30), since the harder problems take her longer. Reading questions get extra time."], ["Nov 26", "Keira: starts at NYS 5th-grade level with extra word problems (your request). Word problems cover the 5th-grade test types: multi-step money, fractions with unlike denominators, fraction of a number, volume, unit conversions, remainders. I'll look at which types she misses and adjust. Reading: main idea, theme, inference and figurative language."]],
 };
 const TARGET_GRADE = { little: null, big: 3, keira: 5 }, lvGrade = lv => lv <= 2 ? 3 : lv <= 4 ? 4 : lv <= 6 ? 5 : 6;
@@ -8132,7 +9093,7 @@ function renderReport() {
       <div class="syncbtns"><button id="syncSave">Save &amp; sync now</button></div>
       <p><b>Devices sharing progress</b> (last saved):</p><ul class="recent" id="syncDevs"></ul>
       <p class="fine">Every synced device adds up all the devices, so each kid's levels, coins, stickers, play time and brain-break clock follow them to any device. The token stays on this device and is never sent anywhere except GitHub.</p></div>
-    <div class="rcardp"><h2>Latest answers</h2><ul class="recent">${S.log.slice(-25).reverse().map(e => `<li>${e.ok ? "✅" : "❌"} ${esc(e.q)} — ${e.ok ? `<b>${esc(e.a)}</b>` : `picked <b>${esc(e.p ?? "?")}</b>, right: <b>${esc(e.a)}</b>`} <small>· ${esc(e.c)} · L${e.lv} · ${e.s === "b" ? "brain break" : e.s === "s" ? "sticker spelling" : e.s === "x" ? "boss challenge" : e.s === "d" ? "ninja duel" : "learn"} · ${fmtD(e.t)}</small></li>`).join("") || "<li>Nothing yet.</li>"}</ul></div>`;
+    <div class="rcardp"><h2>Latest answers</h2><ul class="recent">${S.log.slice(-25).reverse().map(e => `<li>${e.ok ? "✅" : "❌"} ${esc(e.q)} — ${e.ok ? `<b>${esc(e.a)}</b>` : `picked <b>${esc(e.p ?? "?")}</b>, right: <b>${esc(e.a)}</b>`} <small>· ${esc(e.c)} · L${e.lv} · ${e.s === "b" ? "brain break" : e.s === "s" ? "sticker spelling" : e.s === "x" ? "boss challenge" : e.s === "d" ? "ninja duel" : e.s === "t" ? "tower defense" : "learn"} · ${fmtD(e.t)}</small></li>`).join("") || "<li>Nothing yet.</li>"}</ul></div>`;
   const R = recommendations(p, S);
   $("#repBody").querySelectorAll(".recopts button").forEach(b => b.addEventListener("click", () => { decide(p, R[Number(b.dataset.i)], b.dataset.k); sfx.tap(); const st = $("#repBody").scrollTop; renderReport(); $("#repBody").scrollTop = st; }));
   renderSyncStatus();
@@ -8448,32 +9409,32 @@ function openBattle(unit, onDone) {
   q(".bquit").addEventListener("click", () => { if (!over) close({ ran: true, got, n }); });
   q(".bpot").addEventListener("click", () => {
     if (!potion || over) return;
-    hearts = Math.min(st.hearts, hearts + potion); potion = 0; drawHearts(); sfx.yay(); pop("+❤️", 24, 30, "#ff8a8f", true); say("You drank the potion!");
+    hearts = Math.min(st.hearts, hearts + potion); potion = 0; drawHearts(); sfx.magic(); pop("+❤️", 24, 30, "#ff8a8f", true); say("You drank the potion!");
   });
   function slash() { const s = document.createElement("div"); s.className = "bslash"; s.innerHTML = `<svg viewBox="0 0 100 100"><path d="M10 82 Q44 6 92 20"/></svg>`; fx.appendChild(s); setTimeout(() => s.remove(), 500); }
   function heroHits(dmg, combo) {
-    anim(heroEl, "lunge-r"); tone(260, { d: .12, v: .08, type: "sawtooth", to: 900 });
+    anim(heroEl, "lunge-r"); sfx.swish();
     later(() => {
-      slash(); anim(bossEl, "hurt"); tone(140, { d: .18, v: .18, type: "square", to: 60 });
+      slash(); anim(bossEl, "hurt"); sfx.slash(); sfx.hit(combo ? 1.2 : .9);
       hp -= dmg; drawHP(); pop("-" + dmg, 68, 28, combo ? "#ff7ad9" : "#ffd84d", combo);
       if (combo) pop("Combo!", 40, 8, "#7cf5ff", true);
     }, 230);
   }
   function petHits(dmg) {
     const p = document.createElement("div"); p.className = "bpet"; p.innerHTML = stkArt(eq.pet.art); fx.appendChild(p);
-    say("Your buddy attacks!"); tone(500, { d: .2, v: .08, type: "triangle", to: 1200 });
+    say("Your buddy attacks!"); sfx.magic();
     later(() => { anim(bossEl, "hurt"); hp -= dmg; drawHP(); pop("-" + dmg, 72, 40, "#9dff8a", true); }, 550);
     setTimeout(() => p.remove(), 1100);
   }
   function bossHits() {
-    anim(bossEl, "lunge-l"); tone(180, { d: .15, v: .1, type: "sawtooth", to: 90 });
+    anim(bossEl, "lunge-l"); sfx.whoosh();
     later(() => {
       if (!PRO || block > 0) {
         if (PRO) block--;
         const b = document.createElement("div"); b.className = "bbubble"; fx.appendChild(b); setTimeout(() => b.remove(), 700);
-        pop("Blocked!", 26, 18, "#7cf5ff", true); tone(900, { d: .1, v: .1, type: "triangle", to: 1400 });
+        pop("Blocked!", 26, 18, "#7cf5ff", true); sfx.ice();
       } else {
-        hearts--; anim(heroEl, "hurt"); anim(ov, "bflash"); pop("-❤️", 24, 26, "#ff5f6a", true); tone(120, { d: .25, v: .2, type: "square", to: 50 });
+        hearts--; anim(heroEl, "hurt"); anim(ov, "bflash"); pop("-❤️", 24, 26, "#ff5f6a", true); sfx.thud(1); sfx.hit(.8);
       }
       drawHearts();
     }, 230);
@@ -8504,33 +9465,34 @@ function openBattle(unit, onDone) {
     const r0 = round;
     later(() => { if (round !== r0) return; wrap.querySelectorAll(".choice").forEach(x => x.classList.remove("wait")); unlockAt = performance.now(); if (TIME) { tMax = TIME * (round.kind === "long" ? 1.8 : 1) * (round._stepsOn ? 1 + round.steps.length * .8 : 1); tLeft = tMax; } }, lock);
   }
-  function explain(ch, guessed) {
+  // A time-out or a second miss: how to solve it, then the next question. A first miss: a hint and another try.
+  function explain(ch) {
+    if (ch != null && wrongHere === 1) {
+      const h = tutorHint(round, ch); say("Not quite. Here's a hint.");
+      tutorSheet({ icon: h.slip ? "🔍" : "💡", title: h.slip ? "Check this" : "Here's a hint", html: `<p>${esc(h.text)}</p>`, button: "Try again ▶",
+        onClose: () => { if (hearts <= 0) return lose(); busy = false; if (TIME) { tMax = TIME * (round.kind === "long" ? 1.2 : .7); tLeft = tMax; } } });
+      return;
+    }
     const right = [...wrap.children].find(x => x._val === round.answer); if (right) right.classList.add("yes");
     wrap.querySelectorAll(".choice").forEach(x => x !== right && !x.classList.contains("no") && x.classList.add("fade"));
     if (round.onRight) round.onRight(promptEl);
-    const why = round.right.length === 1 && !round.full ? ["The answer is", ...round.right] : round.right;
-    const lead = ch == null ? ["Too slow! The boss attacks!", P(.3)] : guessed ? ["Slow down and read carefully.", P(.3)] : [];
-    const bar = document.createElement("div"); bar.className = "gexplain";
-    bar.innerHTML = `<p>${ch == null ? "<b>Too slow!</b> " : guessed ? "<b>Slow down and read carefully.</b> " : ""}${askText(why)}</p><button class="gotit" disabled>Got it ▶</button>`;
-    ov.appendChild(bar); say(...lead, ...why);
-    const go = $(".gotit", bar);
-    later(() => { go.disabled = false; replay(go, "hop"); }, 1500);
-    go.addEventListener("click", () => { bar.remove(); if (hearts <= 0) lose(); else next(); });
+    say(ch == null ? "Too slow! The boss attacks!" : "Let's look at how to solve it.");
+    teachSheet(round, () => { if (hearts <= 0) lose(); else next(); }, ch == null ? "Too slow! The boss attacked." : "");
   }
   function answer(ch, b) {
-    if (busy || over || b.classList.contains("wait")) return;
+    if (busy || over || tutorOpen || b.classList.contains("wait") || b.classList.contains("out")) return;
     if (ch !== round.answer) {
       streak = 0;
       if (!PRO) {
         if (!wrongHere) { n++; logAnswer("x", track, round, false, ch); }
         wrongHere++; b.classList.remove("pop-in"); b.classList.add("no"); replay(b, "wiggle"); sfx.boop(); bossHits();
-        say(...(round.wrong ? round.wrong(ch) : ["That's", ch]), P(.3), "Try again!");
+        say(...(round.wrong ? round.wrong(ch) : ["That's", ch]), P(.3), wrongHere === 1 ? lukaHint(round) : "Try again!");
         if (wrongHere >= 2) { const r = [...wrap.children].find(x => x._val === round.answer); if (r) r.classList.add("hint"); }
         return;
       }
-      busy = true; tMax = 0; n++; logAnswer("x", track, round, false, ch);
-      b.classList.remove("pop-in"); b.classList.add("no"); replay(b, "wiggle"); sfx.boop(); bossHits();
-      return explain(ch, performance.now() - unlockAt < 1500);
+      busy = true; tMax = 0; wrongHere++; if (wrongHere === 1) { n++; logAnswer("x", track, round, false, ch); bossHits(); }
+      b.classList.remove("pop-in"); b.classList.add("no", "out"); replay(b, "wiggle"); sfx.boop();
+      return explain(ch);
     }
     busy = true; tMax = 0;
     if (!wrongHere) { got++; n++; logAnswer("x", track, round, true, null); }
@@ -8544,10 +9506,10 @@ function openBattle(unit, onDone) {
   }
   function timeout() {
     unstep(wrap); busy = true; tMax = 0; n++; streak = 0; logAnswer("x", track, round, false, "(time ran out)");
-    bossHits(); explain(null, false);
+    bossHits(); explain(null);
   }
   function win() {
-    over = true; drawHearts(); anim(bossEl, "ko"); celebrate(); sfx.yay(); say("You beat the boss!");
+    over = true; drawHearts(); anim(bossEl, "ko"); celebrate(); sfx.boom(.8); later(() => sfx.levelup(), 500); say("You beat the boss!");
     pop("Victory!", 34, 30, "#ffd84d", true);
     later(() => close({ won: true, got, n }), 2600);
   }
@@ -8560,7 +9522,7 @@ function openBattle(unit, onDone) {
   (function tick(now) {
     if (!ov.isConnected) return;
     const dt = Math.min(.1, (now - last) / 1000); last = now;
-    if (TIME && !busy && !over && tMax > 0 && !scratchOpen) {
+    if (TIME && !busy && !over && tMax > 0 && !scratchOpen && !tutorOpen) {
       tLeft -= dt; q(".btimer i").style.width = Math.min(100, 100 - Math.max(0, tLeft) / tMax * 100) + "%";
       q(".btimer").classList.toggle("hot", tLeft < tMax * .25);
       if (tLeft <= 0) timeout();
@@ -8574,6 +9536,39 @@ function openBattle(unit, onDone) {
 }
 
 // ---------- Adventure map ----------
+// Scenery for one world band on the map: layered ridges with props, themed per world. Drawn as one SVG (cheap to render).
+function bandScenery(w, h, seed) {
+  let s = seed * 9301 + 49297; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const W = 400, col = (c, k) => shade(c, k), [c1, c2] = [WORLDS[w][2], WORLDS[w][3]];
+  let out = "";
+  const ridge = (y, amp, color, n = 6) => { let d = `M0 ${y}`; for (let i = 0; i <= n; i++) { const x = i * W / n, yy = y - amp * (.5 + .5 * Math.sin(i * 1.7 + seed + y)); d += ` Q${x - W / n / 2} ${yy - amp * .6} ${x} ${yy}`; } return `<path d="${d} L${W} ${h} L0 ${h} Z" fill="${color}"/>`; };
+  const tree = (x, y, k) => `<rect x="${x - 2}" y="${y - 8 * k}" width="4" height="${10 * k}" fill="#7a4a26"/><circle cx="${x}" cy="${y - 14 * k}" r="${9 * k}" fill="${col(c2, .7)}" stroke="#2d2a40" stroke-width="1.5"/><circle cx="${x - 3 * k}" cy="${y - 17 * k}" r="${3 * k}" fill="#fff" opacity=".35"/>`;
+  const pine = (x, y, k) => `<path d="M${x} ${y - 30 * k} L${x + 10 * k} ${y - 4 * k} L${x - 10 * k} ${y - 4 * k} Z" fill="${col(c2, .55)}" stroke="#2d2a40" stroke-width="1.5"/><rect x="${x - 2}" y="${y - 5 * k}" width="4" height="${7 * k}" fill="#6e3a17"/>`;
+  const cactus = (x, y, k) => `<path d="M${x - 3 * k} ${y} L${x - 3 * k} ${y - 24 * k} Q${x} ${y - 30 * k} ${x + 3 * k} ${y - 24 * k} L${x + 3 * k} ${y} Z M${x - 3 * k} ${y - 12 * k} L${x - 9 * k} ${y - 12 * k} L${x - 9 * k} ${y - 20 * k}" fill="#46b45a" stroke="#2d2a40" stroke-width="1.5"/>`;
+  const peak = (x, y, k) => `<path d="M${x - 26 * k} ${y} L${x} ${y - 40 * k} L${x + 26 * k} ${y} Z" fill="#a9c3e0" stroke="#2d2a40" stroke-width="1.5"/><path d="M${x - 9 * k} ${y - 26 * k} L${x} ${y - 40 * k} L${x + 9 * k} ${y - 26 * k} L${x + 3 * k} ${y - 29 * k} L${x - 3 * k} ${y - 25 * k} Z" fill="#fff"/>`;
+  const volcano = (x, y, k) => `<path d="M${x - 30 * k} ${y} L${x - 8 * k} ${y - 34 * k} L${x + 8 * k} ${y - 34 * k} L${x + 30 * k} ${y} Z" fill="#8a4a3a" stroke="#2d2a40" stroke-width="1.5"/><path d="M${x - 8 * k} ${y - 34 * k} Q${x - 4 * k} ${y - 22 * k} ${x - 6 * k} ${y - 12 * k} L${x + 2 * k} ${y - 20 * k} L${x + 8 * k} ${y - 34 * k} Z" fill="#ff7a1a"/><circle cx="${x}" cy="${y - 40 * k}" r="${7 * k}" fill="#ffb347" opacity=".55"/>`;
+  const castle = (x, y, k) => `<rect x="${x - 12 * k}" y="${y - 22 * k}" width="${24 * k}" height="${22 * k}" fill="#f3e8ff" stroke="#2d2a40" stroke-width="1.5"/><path d="M${x - 16 * k} ${y - 22 * k} L${x - 10 * k} ${y - 36 * k} L${x - 4 * k} ${y - 22 * k} Z M${x + 4 * k} ${y - 22 * k} L${x + 10 * k} ${y - 36 * k} L${x + 16 * k} ${y - 22 * k} Z" fill="#ff8ad0" stroke="#2d2a40" stroke-width="1.5"/>`;
+  if (w === 5) { // space: stars, nebulas and planets
+    out += `<circle cx="${W * .25}" cy="${h * .3}" r="90" fill="#a991ff" opacity=".25"/><circle cx="${W * .8}" cy="${h * .7}" r="110" fill="#ff8ad0" opacity=".15"/>`;
+    for (let i = 0; i < 70; i++) out += `<circle cx="${(rnd() * W).toFixed(1)}" cy="${(rnd() * h).toFixed(1)}" r="${(rnd() * 1.6 + .4).toFixed(1)}" fill="#fff" opacity="${(.4 + rnd() * .6).toFixed(2)}"/>`;
+    [[.15, .2, 18, "#ffcf6b"], [.85, .45, 26, "#7cc6ff"], [.3, .8, 14, "#ff9ab0"]].forEach(([x, y, r, c]) => { out += `<circle cx="${W * x}" cy="${h * y}" r="${r}" fill="${c}" stroke="#2d2a40" stroke-width="2"/><ellipse cx="${W * x}" cy="${h * y}" rx="${r * 1.7}" ry="${r * .4}" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`; });
+    return `<svg class="scene" viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" aria-hidden="true">${out}</svg>`;
+  }
+  if (w === 6) out += [0, 1, 2, 3, 4].map(i => `<path d="M${-40} ${h * .28} A ${W * .7} ${W * .7} 0 0 1 ${W + 40} ${h * .28}" fill="none" stroke="${["#ff6b6b", "#ffb347", "#ffe066", "#7be495", "#7cc6ff"][i]}" stroke-width="10" opacity=".35" transform="translate(0 ${i * 10})"/>`).join("");
+  const n = 4;
+  for (let k = 0; k < n; k++) {
+    const y = h * (k + 1) / (n + .2), amp = 26 + rnd() * 18;
+    out += ridge(y - 30, amp * .7, col(c1, k % 2 ? .96 : 1.07), 5);
+    out += ridge(y, amp, col(c2, k % 2 ? 1.04 : .9), 6);
+    for (let i = 0; i < 6; i++) {
+      const x = 15 + rnd() * (W - 30), yy = y - amp * .3 + rnd() * 30, sc = .7 + rnd() * .6;
+      out += w === 1 ? pine(x, yy, sc) : w === 2 ? (rnd() < .5 ? cactus(x, yy, sc) : "") : w === 3 ? (rnd() < .4 ? peak(x, yy, sc) : pine(x, yy, sc * .8)) : w === 4 ? (rnd() < .3 ? volcano(x, yy, sc) : `<circle cx="${x}" cy="${yy}" r="${3 * sc}" fill="#ffb347" opacity=".7"/>`) : w === 6 ? (rnd() < .25 ? castle(x, yy, sc) : tree(x, yy, sc)) : tree(x, yy, sc);
+    }
+    if (w === 0 || w === 6) for (let i = 0; i < 14; i++) out += `<circle cx="${(rnd() * W).toFixed(1)}" cy="${(y + rnd() * 50).toFixed(1)}" r="2.2" fill="${pick(["#fff", "#ffe066", "#ff9ad5"])}"/>`;
+    if (w === 3) for (let i = 0; i < 20; i++) out += `<circle cx="${(rnd() * W).toFixed(1)}" cy="${(y - 60 + rnd() * 120).toFixed(1)}" r="1.8" fill="#fff" opacity=".8"/>`;
+  }
+  return `<svg class="scene" viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" aria-hidden="true">${out}</svg>`;
+}
 const AVATARS = [["🐘💥👻", 0], ["🦑💥🐋", 0], ["🐼", 0], ["🦄", 60], ["🐶", 40], ["🐱", 40], ["🐰", 60], ["🦊", 80], ["🐼", 100], ["🐸", 120], ["🐵", 150], ["🛡️", 150], ["🗡️", 200], ["🦁", 200], ["🐯", 200],
   ["⚔️", 250], ["🐧", 250], ["🐙", 300], ["🦖", 350], ["🏹💥🐺", 350], ["🐲", 400], ["🤖", 450], ["🧙💥👹", 450], ["👽", 500], ["🤺💥🐉", 550], ["🦸", 600], ["🧙", 700], ["🐉", 900], ["👑", 1200]];
 function renderMap() {
@@ -8590,14 +9585,14 @@ function renderMap() {
   for (let w = 0; w * 10 < N; w++) { // world bands, bottom to top
     const wd = worldOf(w * 10 + 1), top = H - 70 - (Math.min(N, w * 10 + 10) - 1) * gap - gap / 2, bot = w === 0 ? H : H - 70 - (w * 10) * gap + gap / 2;
     const un = U[Math.min(U.length - 1, w)];
-    html += `<div class="band" style="top:${top}px;height:${bot - top}px;background:linear-gradient(${wd.c1},${wd.c2})"><span class="bname">${wd.em} World ${w + 1}: ${un.name}</span></div>`;
+    html += `<div class="band" style="top:${top}px;height:${bot - top}px;background:linear-gradient(${wd.c1},${wd.c2})">${bandScenery(Math.min(WORLDS.length - 1, w), Math.round(bot - top), w + 1)}<span class="bname">${wd.em} World ${w + 1}: ${un.name}</span></div>`;
     for (let k = 0; k < 6; k++) { const yy = top + 40 + ((k * 137 + w * 59) % Math.max(60, bot - top - 80)), xx = (k % 2 ? 78 + (k * 7) % 14 : 6 + (k * 11) % 12); html += `<span class="deco" style="top:${yy}px;left:${xx}%">${wd.deco[k % 4]}</span>`; }
   }
   const pts = range(1, N).map(n => pos(n));
-  html += `<svg class="mpath" viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px"><polyline points="${pts.map(p => `${p.x},${p.y}`).join(" ")}" /><polyline class="done" points="${pts.slice(0, L.lv).map(p => `${p.x},${p.y}`).join(" ")}" /></svg>`;
+  html += `<svg class="mpath" viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px"><polyline class="edge" points="${pts.map(p => `${p.x},${p.y}`).join(" ")}" /><polyline class="trail" points="${pts.map(p => `${p.x},${p.y}`).join(" ")}" /><polyline class="glow" points="${pts.slice(0, L.lv).map(p => `${p.x},${p.y}`).join(" ")}" /><polyline points="${pts.map(p => `${p.x},${p.y}`).join(" ")}" /><polyline class="done" points="${pts.slice(0, L.lv).map(p => `${p.x},${p.y}`).join(" ")}" /></svg>`;
   for (let n = 1; n <= N; n++) {
     const p = pos(n), isBoss = n % 10 === 0, chest = n % 5 === 0 && !isBoss, cls = n < L.lv ? "done" : n === L.lv ? "cur" : "lock";
-    const icon = isBoss ? `<span class="bloot${n / 10 <= passed ? " got" : ""}">${stkArt(LOOT[(n / 10 - 1) % LOOT.length][0])}</span>` : chest ? (n <= L.lv ? "📦" : "🎁") : n < L.lv ? "⭐" : n;
+    const icon = isBoss ? `<span class="bloot${n / 10 <= passed ? " got" : ""}">${stkArt(LOOT[(n / 10 - 1) % LOOT.length][0])}</span>` : chest ? `<i class="nchest">${stkArt("svg:chest")}</i>` : n < L.lv ? "⭐" : n;
     html += `<div class="node ${cls}${chest ? " chest" : ""}${isBoss ? " boss" : ""}${isBoss && n === L.cap && L.capped ? " ready" : ""}" style="left:${p.x}%;top:${p.y}px">${icon}</div>`;
     if (n === L.lv) html += heroOf() ? `<div class="me hero" style="left:${p.x}%;top:${p.y - 80}px">${heroSVG(heroOf(), equipped())}</div>` : `<div class="me${isDuo(avatarOf()) ? " duo" : ""}" style="left:${p.x}%;top:${p.y - 54}px">${avatarOf()}</div>`;
   }
@@ -8630,7 +9625,7 @@ function showLoot(l, sub) {
   document.body.appendChild(ov);
   const t0 = performance.now(); ov.addEventListener("pointerdown", () => { if (performance.now() - t0 > 1200) ov.remove(); }); setTimeout(() => ov.remove(), 7000);
 }
-function openMap() { audio(); hub.hidden = true; $("#map").hidden = false; renderMap(); sfx.tap(); say("Adventure map"); }
+function openMap() { audio(); hub.hidden = true; $("#map").hidden = false; renderMap(); sfx.whoosh(); say("Adventure map"); }
 $("#xpHud").addEventListener("click", openMap);
 $("#mapClose").addEventListener("click", () => { $("#map").hidden = true; hub.hidden = false; renderHub(); });
 function renderShop() {
