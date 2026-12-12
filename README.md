@@ -12,6 +12,8 @@ Levels, stickers and settings are saved on the device only.
 ## How it's built
 
 - `index.html` is the whole game in one file.
+- `art/` holds pictures made ahead of time (for the Towers game): `art/real/` is the 3D look, `art/painted/` the painted one. `sfx/` holds recorded sound effects. Each has its own credits file and license.
+- `RESOURCES.md` lists free art, sound and learning material to use instead of starting from scratch.
 - `voice/` holds the recorded voice. Every line the games say is listed in the data block of `index.html`.
 - `docs/` is the home-screen app version that GitHub Pages serves. It's generated, so don't edit it by hand.
 
@@ -21,6 +23,9 @@ Levels, stickers and settings are saved on the device only.
 node tools/extract_lines.mjs                         # list every voice line
 tools/.venv/Scripts/python tools/make_voice.py       # record new or changed lines (Kokoro, runs offline)
 tools/.venv/Scripts/python tools/make_icons.py       # app icons
+node tools/render_art.mjs                            # painted Towers art (needs Chrome)
+node tools/pack_flare.mjs                            # 3D Towers art, from the Flare RPG (needs Chrome)
+tools/.venv/Scripts/python tools/pack_sounds.py      # recorded Towers sounds
 node tools/build_site.mjs                            # build docs/
 ```
 

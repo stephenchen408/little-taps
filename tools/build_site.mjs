@@ -44,14 +44,18 @@ const copy = (from, to) => fs.copyFileSync(path.join(root, from), path.join(out,
 for (const f of fs.readdirSync(path.join(root, "voice"))) copy(path.join("voice", f), path.join("voice", f));
 for (const f of fs.readdirSync(path.join(root, "site", "icons"))) copy(path.join("site", "icons", f), path.join("icons", f));
 copy(path.join("site", "manifest.webmanifest"), "manifest.webmanifest");
+// Pictures and sounds made ahead of time (art/painted, art/real, sfx).
+const extra = []; const walk = d => { if (!fs.existsSync(path.join(root, d))) return; fs.mkdirSync(path.join(out, d), { recursive: true }); for (const f of fs.readdirSync(path.join(root, d), { withFileTypes: true })) { const p = d + "/" + f.name; if (f.isDirectory()) walk(p); else { copy(p, p); extra.push(p); } } };
+walk("art"); walk("sfx");
 
 const files = ["./", "manifest.webmanifest",
   ...fs.readdirSync(path.join(out, "icons")).map(f => "icons/" + f),
-  ...fs.readdirSync(path.join(out, "voice")).map(f => "voice/" + f)];
+  ...fs.readdirSync(path.join(out, "voice")).map(f => "voice/" + f), ...extra];
 const version = crypto.createHash("sha1").update(head + body + files.map(f => {
   const p = path.join(out, f === "./" ? "index.html" : f); return fs.statSync(p).size + f;
 }).join()).digest("hex").slice(0, 10);
-const sw = fs.readFileSync(path.join(root, "site", "sw.js"), "utf8").replace(/__VERSION__/g, version).replace(/__FILES__/g, JSON.stringify(files));
+const prints = Object.fromEntries(files.map(f => [f, f === "./" ? version : crypto.createHash("sha1").update(fs.readFileSync(path.join(out, f))).digest("hex").slice(0, 8)]));
+const sw = fs.readFileSync(path.join(root, "site", "sw.js"), "utf8").replace(/__VERSION__/g, version).replace(/__FILES__/g, JSON.stringify(prints));
 fs.writeFileSync(path.join(out, "sw.js"), sw);
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 console.log(`built docs/ (version ${version}, ${files.length} cached files)`);

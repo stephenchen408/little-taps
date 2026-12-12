@@ -1,0 +1,10 @@
+# Little Taps
+
+Learning games for three kids (Luka 3, Enzo 8, Keira 10), a home-screen web app on iPad and iPhone. Never show ages in the app.
+
+- **Before making art, sound, question banks or utilities from scratch, read [RESOURCES.md](RESOURCES.md)** and use what is listed there. Add good finds to it, and drop things that turned out badly.
+- `index.html` is the whole app in one file and the only source for it. `docs/` is generated: never edit it. Build and voice commands are in `README.md`.
+- `art/` and `sfx/` hold pre-built pictures and sounds with their credits; rebuild them with the scripts in `tools/`.
+- Test with `docs/index.html` on the local preview (the root file has no charset tag). `window.__debug = {}` before opening a game turns on its test hooks.
+- Keep both Towers art sets ("real" and "painted"): the parent wants to be able to switch.
+- Sounds stay soft. Wrong answers get a hint first, never just the answer.

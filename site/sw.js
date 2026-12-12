@@ -1,10 +1,16 @@
 // Offline support: keeps the game, icons and voice files on the device after the first visit.
 // build_site.mjs fills in the version and file list on every build, so updates download automatically.
+// Each file has a fingerprint: on an update, files that didn't change are copied from the old cache, so only new ones are downloaded.
 const CACHE = "little-taps-__VERSION__";
-const FILES = __FILES__;
+const FILES = __FILES__; // { path: fingerprint }
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE), old = await Promise.all((await caches.keys()).filter(k => k.startsWith("little-taps-") && k !== CACHE).map(async k => { const c = await caches.open(k), m = await c.match("__files"); return m ? [c, await m.json()] : null; }));
+    const todo = []; for (const [f, h] of Object.entries(FILES)) { let hit = null; for (const o of old) if (!hit && o && o[1][f] === h && f !== "./") hit = await o[0].match(f); if (hit) await cache.put(f, hit); else todo.push(f); }
+    for (let i = 0; i < todo.length; i += 6) await Promise.all(todo.slice(i, i + 6).map(async f => { const r = await fetch(f, { cache: "no-cache" }); if (!r.ok) throw new Error(f); await cache.put(f, r); }));
+    await cache.put("__files", new Response(JSON.stringify(FILES))); await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", e => {
