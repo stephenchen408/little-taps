@@ -20,16 +20,26 @@ const FOES = {
   golem: { name: "Magma Beetle", from: "antlion_armored", look: "magma", glow: "magma", atk: "swing", px: 166, ms: [800, , 533] },
   dragon: { name: "Fire Dragon", from: "wyvern_air_boss", look: "fire", glow: "fire", atk: "cast", scale: .6, px: 178, pick: { atk: [0, 2, 3, 4, 5, 7], die: [0, 1, 2, 3, 5, 7] } },
   lord: { name: "Skeleton King", from: "skeleton_knight_boss", atk: "swing", px: 158 },
+  zombie: { name: "Zombie", from: "zombie", look: "undead", px: 118 },
+  runner: { name: "Goblin Racer", from: "goblin_runner", look: "redskin", px: 70 },
+  archer: { name: "Skeleton Archer", from: "skeleton_archer", atk: "shoot", px: 123 },
+  iceant: { name: "Ice Ant", from: "ice_ant", px: 118 },
+  cart: { name: "Cart Bomber", from: "goblin_minecart", px: 104 },
+  necro: { name: "Necromancer", from: "skeleton_mage_high_boss", look: "violet", glow: "violet", atk: "cast", px: 140 },
 };
 const plate = { feet: "plate_boots", legs: "plate_greaves", hands: "plate_gauntlets", chest: "plate_cuirass", head: "plate_helm", main: "longsword", off: "kite_shield" };
 const leather = { feet: "leather_boots", legs: "leather_pants", hands: "leather_gloves", chest: "leather_chest", head: "leather_hood", main: "shortsword" };
 const mage = { feet: "mage_boots_alt1", legs: "mage_skirt_alt1", hands: "mage_sleeves_alt1", chest: "mage_vest_alt1", head: "mage_hood_alt1", main: "greatstaff" };
+const chain = { feet: "chain_boots", legs: "chain_greaves", hands: "chain_gloves", chest: "chain_cuirass", head: "chain_coif", main: "longbow" };
 const HEROES = {
   knight: { gear: plate, looks: { off: "banner" } },
   ninja: { gear: leather, looks: { feet: "night", legs: "night", chest: "night", head: "mask", hands: "crimson" } },
   viking: { m: { ...leather, chest: "default_chest", head: "head_short", main: "battle_axe" }, f: { ...leather, head: "head_long", main: "battle_axe" }, looks: { head: { m: "ginger", f: "gold" }, chest: { m: "fur", f: "sea" }, legs: "fur", hands: "fur", feet: "fur" } },
   wizard: { gear: mage, looks: { feet: "royal", legs: "royal", hands: "royal", chest: "royal", head: "royal" }, glow: "blue" },
+  soldier: { gear: chain, atk: "shoot", looks: { hands: "olive", feet: "olive", legs: "olive" } },
 };
+// Heroes that are creatures, cut from a monster: the friendly dragon is green, so nobody mixes it up with the red one that attacks.
+const BEASTS = { dragon: { from: "wyvern_air_boss", look: "jade", glow: "jade", scale: .46, px: 136, atk: "cast", pick: { atk: [0, 2, 4, 5, 6, 7] } } };
 // v = which "direction" in the file when a file holds variants instead of directions; fly = the thing flies, so its anchor is its own middle; drop = leave out its shadow on the ground.
 const FX = {
   fireball: { dirs: 8, fly: 1, px: 130 }, icicle: { dirs: 8, fly: 1, px: 130 }, arrow: { from: "arrows", dirs: 8, fly: 1, px: 110, look: "plain", drop: 1 }, axe: { from: "throw_axe", fly: 1, px: 100, look: "plain", drop: 1 }, knife: { from: "throw_knife", fly: 1, px: 100, look: "plain", drop: 1 }, lightning: { fly: 1, px: 100, look: "lit" }, plasma: { from: "plasmaball", fly: 1, px: 100, look: "lit" },
@@ -66,6 +76,11 @@ function kit() {
     healer: (r, g, b) => { const l = lum(r, g, b); return r > 150 && r > b * 2 ? [120, 255, 120] : l < .3 && r < 100 ? mix(pop([r, g, b]), [l * 130, l * 560 + 6, l * 190], .85) : pop([r, g, b]); },
     ice: (r, g, b) => mix(pop([r, g, b], .9, 1.5), ramp(BLUE, Math.pow(lum(r, g, b), .9) * 1.06), r > b * 1.12 ? .62 : .84),
     fire: (r, g, b) => ramp(FIRE, Math.pow(lum(r, g, b), .95) * 1.08 + Math.min(.12, Math.max(0, r / (b + 1) - 1) * .3) - .03),
+    undead: (r, g, b) => { const l = lum(r, g, b); return r > g * 1.35 && r > b * 1.2 ? ramp([[0, [0, 0, 0]], [.12, [24, 38, 66]], [.4, [58, 92, 140]], [1, [190, 214, 240]]], l * 1.5 + .05) : ramp([[0, [0, 0, 0]], [.2, [44, 70, 40]], [.5, [112, 158, 88]], [.8, [186, 220, 140]], [1, [240, 252, 214]]], l * 1.12); }, // no blood: green skin and a blue shirt
+    redskin: (r, g, b) => g > r * 1.12 && g > b * 1.2 ? ramp([[0, [0, 0, 0]], [.15, [92, 16, 12]], [.42, [208, 54, 30]], [.7, [255, 132, 70]], [1, [255, 226, 180]]], lum(r, g, b) * 1.12) : pop([r, g, b]),
+    violet: (r, g, b) => { const l = lum(r, g, b); return Math.max(r, g, b) - Math.min(r, g, b) < 46 && l > .42 ? pop([r, g, b]) : ramp([[0, [0, 0, 0]], [.14, [40, 14, 74]], [.4, [112, 46, 186]], [.7, [196, 120, 255]], [1, [246, 226, 255]]], l * 1.2); },
+    jade: (r, g, b) => ramp([[0, [0, 0, 0]], [.13, [6, 54, 34]], [.36, [20, 138, 78]], [.62, [92, 214, 112]], [.84, [222, 246, 130]], [1, [255, 255, 214]]], Math.pow(lum(r, g, b), .95) * 1.1 + Math.min(.12, Math.max(0, r / (b + 1) - 1) * .3) - .02),
+    olive: (r, g, b) => isSkin(r, g, b) && r > 110 ? pop([r, g, b]) : mix(pop([r, g, b], .8, 1.1), ramp([[0, [0, 0, 0]], [.2, [44, 58, 26]], [.5, [112, 134, 64]], [1, [222, 232, 176]]], lum(r, g, b) * 1.25), .7),
     magma: (r, g, b) => { const l = lum(r, g, b), purple = r > g * 1.22; return purple ? ramp(FIRE, Math.pow(l, .62) * .98) : l > .62 ? ramp(FIRE, .6 + (l - .62) * 1.2) : pop([r * 1.02, g * .94, b * .92], .88, 1); },
     night: (r, g, b) => isSkin(r, g, b) && r > 110 ? pop([r, g, b]) : r > 45 && r > b * 1.5 && lum(r, g, b) > .2 ? ramp(RED, lum(r, g, b) * .9) : ramp(NIGHT, lum(r, g, b) * 1.15 + .03),
     crimson: (r, g, b) => isSkin(r, g, b) && r > 110 ? pop([r, g, b]) : ramp(RED, lum(r, g, b) * 1.2),
@@ -80,7 +95,7 @@ function kit() {
   };
   LOOKS.mask = LOOKS.night;
   const GLOWS = { // which finished pixels shine, the colour, how far, how strong
-    spirit: [() => true, "#4ab4ff", 7, .75], green: [(r, g, b) => g > 225 && r < 190 && b < 190, "#5dff6a", 7, 1.6], blue: [(r, g, b) => b > 190 && r < 120 && g < 170, "#4a78ff", 5, .9], magma: [(r, g, b) => r > 235 && g > 95 && b < 150, "#ff7a1a", 6, .5], fire: [(r, g, b) => r > 245 && g > 185, "#ff9a2a", 7, .5],
+    spirit: [() => true, "#4ab4ff", 7, .75], green: [(r, g, b) => g > 225 && r < 190 && b < 190, "#5dff6a", 7, 1.6], blue: [(r, g, b) => b > 190 && r < 120 && g < 170, "#4a78ff", 5, .9], magma: [(r, g, b) => r > 235 && g > 95 && b < 150, "#ff7a1a", 6, .5], fire: [(r, g, b) => r > 245 && g > 185, "#ff9a2a", 7, .5], violet: [(r, g, b) => b > 235 && r > 170 && g < 215, "#c07bff", 8, .7], jade: [(r, g, b) => g > 240 && r > 205, "#9dff8a", 6, .5],
   };
   const canvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; return [c, g]; };
   function frame(parts, o) { // parts: [image, x, y, w, h, ax, ay, look, enlarge]
@@ -133,15 +148,19 @@ async function cut(p, an, dirs, key, o, grp, J, pick) { // the frames of one ani
 }
 const all8 = DIRS.map((_, d) => [d, d]);
 for (const [k, f] of Object.entries(FOES)) sheet("f-" + k, async J => {
-  const o = { look: f.look, glow: f.glow, shadow: f.shadow, scale: f.scale }, p = "enemies/" + f.from, ms = f.ms || [], run = await cut(p, f.run || "run", all8, (d, i) => `f-${k}-${d}-${i}`, o, 0, J), atk = f.atk && await cut(p, f.atk, all8, (d, i) => `a-${k}-${d}-${i}`, o, 1, J, (f.pick || {}).atk), die = await cut(p, "die", all8, (d, i) => `d-${k}-${d}-${i}`, o, 2, J, (f.pick || {}).die);
-  J.info = ["foes", k, { name: f.name, dirs: 8, run: run.n, runMs: ms[0] || run.ms, die: die.n, dieMs: ms[1] || die.ms, ...(atk ? { atk: atk.n, atkMs: ms[2] || atk.ms } : {}), px: f.px }];
+  const o = { look: f.look, glow: f.glow, shadow: f.shadow, scale: f.scale }, p = "enemies/" + f.from, ms = f.ms || [], run = await cut(p, f.run || "run", all8, (d, i) => `f-${k}-${d}-${i}`, o, 0, J), atk = f.atk && await cut(p, f.atk, all8, (d, i) => `a-${k}-${d}-${i}`, o, 1, J, (f.pick || {}).atk), die = (await anim(p)).a.die && await cut(p, "die", all8, (d, i) => `d-${k}-${d}-${i}`, o, 2, J, (f.pick || {}).die);
+  J.info = ["foes", k, { name: f.name, dirs: 8, run: run.n, runMs: Math.max(500, ms[0] || run.ms), ...(die ? { die: die.n, dieMs: ms[1] || die.ms } : {}), ...(atk ? { atk: atk.n, atkMs: ms[2] || atk.ms } : {}), px: f.px }];
 });
 for (const [id, h] of Object.entries(HEROES)) for (const g of ["m", "f"]) sheet(`h-${id}-${g}`, async J => {
   const gear = h[g] || h.gear, order = {}, A = {}, sex = g === "m" ? "male" : "female", info = { dirs: 8 }; for (const m of fs.readFileSync(await find("engine/hero_layers.txt"), "utf8").matchAll(/^layer=(\w+),(.+)$/gm)) order[m[1]] = m[2].trim().split(",");
   for (const [slot, it] of Object.entries(gear)) { A[slot] = await anim(`avatar/${sex}/${it}`); J.images[it] = await find(A[slot].images[""]); }
-  for (const [grp, [name, an]] of Object.entries([["run", "run"], ["idle", "stance"], ["atk", "swing"], ["cast", "cast"]])) { const a = A.chest.a[an], n = a.n, back = a.type === "back_forth"; info[name] = back ? n * 2 - 2 : n; info[name + "Ms"] = a.ms;
+  for (const [grp, [name, an]] of Object.entries([["run", "run"], ["idle", "stance"], ["atk", h.atk || "swing"], ["cast", h.atk || "cast"]])) { const a = A.chest.a[an], n = a.n, back = a.type === "back_forth"; info[name] = back ? n * 2 - 2 : n; info[name + "Ms"] = a.ms;
     for (let d = 0; d < 8; d++) for (let i = 0; i < n; i++) { const K = j => `h-${id}-${g}-${name}-${d}-${j}`; J.frames.push([back && i && i < n - 1 ? [K(i), K(n * 2 - 2 - i)] : K(i), order[DIRS[d]].filter(s => A[s] && A[s].a[an].f[d + "," + i]).map(s => { const f = A[s].a[an].f[d + "," + i]; const l = (h.looks || {})[s]; return [gear[s], ...f.slice(1), l && l[g] || l]; }), { glow: h.glow, solid: 1 }, +grp]); } }
   J.info = ["heroes", `${id}-${g}`, { ...info, px: 105 }];
+});
+for (const [id, b] of Object.entries(BEASTS)) sheet("h-" + id, async J => {
+  const o = { look: b.look, glow: b.glow, scale: b.scale }, p = "enemies/" + b.from, go = (name, an, grp, pick) => cut(p, an, all8, (d, i) => `h-${id}-${name}-${d}-${i}`, o, grp, J, pick), run = await go("run", "run", 0), idle = await go("idle", "stance", 1), atk = await go("atk", b.atk, 2, b.pick.atk);
+  J.info = ["heroes", id, { dirs: 8, run: run.n, runMs: run.ms, idle: idle.n, idleMs: idle.ms, atk: atk.n, atkMs: atk.ms, px: b.px }];
 });
 async function tiles(set) { const t = {}, ani = {}; let img; for (const l of fs.readFileSync(await find(`tilesetdefs/tileset_${set}.txt`), "utf8").split(/\r?\n/)) { let m; if ((m = l.match(/^img=(.+)/))) img = m[1]; else if ((m = l.match(/^tile=(.+)/))) { const v = m[1].split(",").map(Number); t[v[0]] = [img, ...v.slice(1)]; } else if ((m = l.match(/^animation=(\d+);(.+)/))) ani[m[1]] = m[2].split(";").filter(Boolean).map(s => s.split(",").map(x => parseInt(x))); } return { t, ani }; }
 const inset = p => [p[0], p[1] + 1, p[2] + 1, p[3] - 2, p[4] - 2, p[5] - 1, p[6] - 1]; // neighbours in a tile sheet touch: leave out the outermost pixel
