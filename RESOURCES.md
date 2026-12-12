@@ -21,7 +21,7 @@ This repo is public, so anything committed must allow **redistributing the files
 | [LuizMelo monsters](https://luizmelo.itch.io/monsters-creatures-fantasy), [Gothicvania](https://opengameart.org/content/gothicvania-patreons-collection) | CC0 | 2D pixel-art bosses |
 
 ## Stickers, icons, textures
-- [Microsoft Fluent Emoji 3D](https://github.com/microsoft/fluentui-emoji): MIT, about 40 KB each. Best source for new **stickers** and game icons.
+- [Microsoft Fluent Emoji 3D](https://github.com/microsoft/fluentui-emoji): MIT, about 40 KB each. **In use since v41**: `node tools/pack_stickers.mjs` shrinks them to about 6 KB in `art/stickers/`; a sticker is then `["3d:<id>", name, 2]`. Also good for game icons.
 - [Noto Animated Emoji](https://googlefonts.github.io/noto-emoji-animation/): CC BY 4.0 (U). Animated reward stickers.
 - [game-icons.net](https://github.com/game-icons/icons): CC BY 3.0, credit each artist. Gear, weapons, skills.
 - [Tabler Icons](https://github.com/tabler/tabler-icons): MIT. Parent dashboard.
@@ -35,8 +35,8 @@ This repo is public, so anything committed must allow **redistributing the files
 - Keep everything soft: route it through `bus()`.
 
 ## Small libraries worth embedding (minified, inline; stay on plain Canvas 2D)
-- [perfect-freehand](https://github.com/steveruizok/perfect-freehand) (MIT, 2 KB): beautiful pen strokes. **Use it for Keira's scratch paper and for Trace.**
-- [$Q recognizer](https://depts.washington.edu/acelab/proj/dollar/qdollar.html) (BSD): recognizes a drawn letter offline. For Luka's letter tracing.
+- [perfect-freehand](https://github.com/steveruizok/perfect-freehand) (MIT, 2 KB): beautiful pen strokes. **In use since v41** as `drawInk()` in index.html (scratch paper and Trace). Use it anywhere a child draws; Paint is the next good place.
+- [$Q recognizer](https://depts.washington.edu/acelab/proj/dollar/qdollar.html) (BSD): recognizes a drawn letter offline. **In use since v41** in Trace as `inkCloud()`/`inkDist()`, with each point's line direction added (the plain version mixed up too many letters: 60% right, now about 90%) and an ink check that stops scribbles.
 - [Hershey fonts JSON](https://github.com/techninja/hersheytextjs) (MIT): single-line letter paths for tracing guides.
 - [canvas-confetti](https://github.com/catdad/canvas-confetti) (ISC, 4 KB), [Matter.js](https://github.com/liabru/matter-js) (MIT, 25 KB, physics for Merge and Stack), [KaTeX](https://github.com/KaTeX/KaTeX) (MIT, 75 KB, only if CSS fractions aren't enough).
 - [Three.js](https://github.com/mrdoob/three.js) (MIT): only offline, to render 3D models into sprites. PixiJS and Phaser would mean a rewrite.

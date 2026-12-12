@@ -6,5 +6,6 @@ Learning games for three kids (Luka 3, Enzo 8, Keira 10), a home-screen web app 
 - `index.html` is the whole app in one file and the only source for it. `docs/` is generated: never edit it. Build and voice commands are in `README.md`.
 - `art/` and `sfx/` hold pre-built pictures and sounds with their credits; rebuild them with the scripts in `tools/`.
 - Test with `docs/index.html` on the local preview (the root file has no charset tag). `window.__debug = {}` before opening a game turns on its test hooks.
+- The family uses it as an installed home-screen app, some at 50% Safari page zoom. Check layout changes with `node tools/phone.mjs out.png promax 50` (clock bar, home bar, zoom; see its header). Use `var(--sat)`, `--sab`, `--sal`, `--sar`, never `env(safe-area-…)` directly.
 - Keep both Towers art sets ("real" and "painted"): the parent wants to be able to switch.
 - Sounds stay soft. Wrong answers get a hint first, never just the answer.

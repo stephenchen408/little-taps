@@ -1,0 +1,17 @@
+// Downloads Microsoft's Fluent 3D emoji (MIT license) used as stickers and saves them as small pictures in art/stickers/.
+// Run: node tools/pack_stickers.mjs    To add one: put it in LIST, then in STICKERS or PRO_STICKERS in index.html as "3d:<id>".
+import fs from "fs"; import path from "path"; import { openChrome } from "./chrome.mjs";
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), ".."), cache = path.join(root, "tools/.cache/fluent"), out = path.join(root, "art/stickers"), SIZE = 224;
+const LIST = { trex: "T-rex", sauropod: "Sauropod", mammoth: "Mammoth", gorilla: "Gorilla", wolf: "Wolf", eagle: "Eagle", snake: "Snake", bat: "Bat", croc: "Crocodile", ghost: "Ghost", alien: "Alien monster", ogre: "Ogre", orb: "Crystal ball", planet: "Ringed planet", volcano: "Volcano", tornado: "Tornado", comet: "Comet", arm: "Mechanical arm", moai: "Moai", pumpkin: "Jack-o-lantern", moto: "Motorcycle", racer: "Racing car", glove: "Boxing glove", boomerang: "Boomerang", joystick: "Joystick", parachute: "Parachute", anchor: "Anchor", fire: "Fire", crown: "Crown", medal: "Sports medal", hourglass: "Hourglass not done", teddy: "Teddy bear", yoyo: "Yo-yo", kite: "Kite", drum: "Drum", guitar: "Guitar", magnet: "Magnet", bullseye: "Bullseye", egg: "Hatching chick", coaster: "Roller coaster", scooter: "Kick scooter" };
+fs.mkdirSync(cache, { recursive: true }); fs.mkdirSync(out, { recursive: true }); const c = await openChrome(), bad = [];
+try {
+  for (const [id, name] of Object.entries(LIST)) {
+    const f = path.join(cache, id + ".png"); if (!fs.existsSync(f)) { const n = name.toLowerCase().replace(/ /g, "_"); const r = await fetch(`https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/${encodeURIComponent(name)}/3D/${encodeURIComponent(n)}_3d.png`); if (!r.ok) { bad.push(name); continue; } fs.writeFileSync(f, Buffer.from(await r.arrayBuffer())); }
+    await c.image(id, f);
+    const url = await c.run(`(() => { const i = IM[${JSON.stringify(id)}], k = document.createElement("canvas"); k.width = k.height = ${SIZE}; const x = k.getContext("2d"); x.imageSmoothingQuality = "high"; const s = Math.min(${SIZE} / i.width, ${SIZE} / i.height); x.drawImage(i, (${SIZE} - i.width * s) / 2, (${SIZE} - i.height * s) / 2, i.width * s, i.height * s); return k.toDataURL("image/webp", .9); })()`);
+    fs.writeFileSync(path.join(out, id + ".webp"), Buffer.from(url.split(",")[1], "base64"));
+  }
+  const ids = fs.readdirSync(out).filter(f => f.endsWith(".webp")), kb = ids.reduce((a, f) => a + fs.statSync(path.join(out, f)).size, 0) / 1024;
+  const ids2 = Object.keys(LIST).filter(i => ids.includes(i + ".webp")), sheet = await c.run(`(() => { const ids = ${JSON.stringify(ids2)}, k = document.createElement("canvas"); k.width = 1200; k.height = Math.ceil(ids.length / 10) * 136; const x = k.getContext("2d"); x.fillStyle = "#fffdf6"; x.fillRect(0, 0, k.width, k.height); x.fillStyle = "#234"; x.font = "12px sans-serif"; ids.forEach((id, i) => { x.drawImage(IM[id], (i % 10) * 120 + 6, Math.floor(i / 10) * 136, 108, 108); x.fillText(id, (i % 10) * 120 + 30, Math.floor(i / 10) * 136 + 124); }); return k.toDataURL("image/png"); })()`);
+  fs.writeFileSync(path.join(root, "tools/.cache/stickers.png"), Buffer.from(sheet.split(",")[1], "base64")); console.log(ids.length, "stickers", Math.round(kb) + "KB", bad.length ? "missing: " + bad.join(", ") : "");
+} finally { c.close(); }

@@ -11,9 +11,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<style>:root{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding:var(--sat) 0 var(--sab)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Little Taps</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
@@ -36,6 +35,10 @@
   --btn: 56px;
   color-scheme: light;
 }
+/* Safe areas (clock bar, home bar, notch). --z: Safari page zoom, which iOS does not apply to the safe areas itself. --gap: the strip iOS leaves at the
+   bottom of an installed app. --soft: room below the clock, where iOS 26 blurs whatever is under it. All three are set by the script before #app. */
+:root { --z: 1; --gap: 0px; --soft: 0px; --sat: calc(env(safe-area-inset-top, 0px) * var(--z) + var(--soft)); --sab: max(0px, calc(env(safe-area-inset-bottom, 0px) * var(--z) - var(--gap)));
+  --sal: calc(env(safe-area-inset-left, 0px) * var(--z)); --sar: calc(env(safe-area-inset-right, 0px) * var(--z)); }
 html { box-sizing: border-box; height: 100%; }
 *, *::before, *::after { box-sizing: inherit; }
 body {
@@ -52,13 +55,13 @@ body {
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(16px, var(--sal));
+  padding-right: max(16px, var(--sar));
 }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 #app { position: relative; z-index: 1; height: 100%; padding-block: 12px; }
-#bgfx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+#bgfx { position: fixed; inset: 0; bottom: calc(-1 * var(--gap)); background: inherit; z-index: 0; pointer-events: none; overflow: hidden; }
 #bgfx i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: .55; will-change: transform; animation: drift 26s ease-in-out infinite alternate; }
 #bgfx i:nth-child(1) { left: -25vmax; top: -30vmax; background: radial-gradient(circle, #FFE07A 0, rgba(255,224,122,0) 65%); }
 #bgfx i:nth-child(2) { right: -30vmax; top: -10vmax; background: radial-gradient(circle, #FFA9D6 0, rgba(255,169,214,0) 65%); animation-duration: 31s; animation-delay: -8s; }
@@ -115,6 +118,8 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .gtitle { flex: 1; min-width: 0; font-size: clamp(1.3rem, 6vw, 1.8rem); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tools { display: flex; gap: 8px; align-items: center; }
 @media (max-width: 520px) { .topbar:has(.tools > :nth-child(3)) .gtitle .nm, .topbar:has(.tools .chip) .gtitle .nm { display: none; } }
+/* On phones the bar shrinks step by step until everything fits (fitTop). The height stays the same so the game below does not jump. */
+.topbar.t1 { --btn: 48px; min-height: 60px; gap: 7px; } .topbar.t1 .tools { gap: 6px; } .topbar.t2 .gxp { display: none; } .topbar.t2 .gtitle { flex: 0 1 0; min-width: 0; overflow: hidden; } .topbar.t3 { --btn: 42px; gap: 5px; } .topbar.t3 .tools { gap: 4px; } .topbar.t3 .chip { font-size: .86rem; padding-left: 8px; padding-right: 8px; } .topbar.t4 .chip { font-size: .72rem; padding-left: 6px; padding-right: 6px; }
 .tool {
   position: relative; flex: none; width: var(--btn); height: var(--btn); border-radius: 50%;
   background: var(--paper); border: 4px solid var(--ink); box-shadow: 0 4px 0 var(--ink);
@@ -179,6 +184,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .rcard.lootcard { max-width: min(92vw, 460px); }
 .rcard.lootcard .rt:last-of-type { font-size: clamp(1.3rem, 6vw, 2rem); }
 .stksvg { display: block; overflow: visible; }
+.stk3d { display: block; width: 1em; height: 1em; max-width: none; object-fit: contain; -webkit-user-drag: none; pointer-events: none; }
 .rcard.epic { background: radial-gradient(circle at 50% 30%, #fbf5ff, #dcc6ff 55%, #8fd8ff); }
 .rcard.epic .big { filter: drop-shadow(0 0 18px rgba(170,110,255,.9)) drop-shadow(0 8px 0 rgba(23,58,94,.22)); }
 .stk.rare:not(.locked) { background: radial-gradient(circle, #fffbe8, #ffe9a8 70%, #f7c75a); }
@@ -229,7 +235,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 @media (max-width: 480px) { .chip.tdchip { font-size: .74rem; padding: 5px 8px; letter-spacing: -.2px; } .tdshop { gap: 3px; left: 4px; right: 4px; } .tdbuy { padding: 2px 0 3px; border-width: 2px; } .tdbuy b { display: none; } .tdgo { font-size: .82rem; } }
 /*TDX-END*/
 /* Tutoring sheet */
-.tsheet { position: fixed; inset: 0; z-index: 97; display: flex; align-items: flex-end; justify-content: center; padding: 12px 12px max(14px, env(safe-area-inset-bottom)); background: rgba(23,58,94,.35); animation: tfade .2s; }
+.tsheet { position: fixed; inset: 0; z-index: 97; display: flex; align-items: flex-end; justify-content: center; bottom: calc(-1 * var(--gap)); padding: 12px 12px calc(max(14px, var(--sab)) + var(--gap)); background: rgba(23,58,94,.35); animation: tfade .2s; }
 .tcard { width: min(100%, 640px); max-height: 72vh; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; background: linear-gradient(#FFFDF3, #FFF0C8); border: 4px solid var(--ink); border-radius: 24px; box-shadow: 0 8px 0 var(--ink); animation: tup .35s cubic-bezier(.3,1.5,.5,1); }
 .thead { display: flex; align-items: center; gap: 10px; font-size: clamp(1.25rem, 5vw, 1.65rem); }
 .ticon { font-size: 1.5em; line-height: 1; }
@@ -271,7 +277,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .spad button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
 .spad .sgo { grid-column: 1 / -1; background: linear-gradient(#B4F0A8, var(--leaf)); }
 .gbody.land .stepsbox, .quiz.land .stepsbox { flex-basis: 55%; }
-.scratch { position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; gap: 8px; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); background: rgba(23,58,94,.75); }
+.scratch { position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; gap: 8px; bottom: calc(-1 * var(--gap)); padding: max(10px, var(--sat)) max(10px, var(--sar)) calc(max(10px, var(--sab)) + var(--gap)) max(10px, var(--sal)); background: rgba(23,58,94,.75); }
 .scq { flex: none; max-height: 30vh; overflow: auto; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; padding: 8px 12px; font-weight: 700; font-size: clamp(1rem, 4vw, 1.35rem); line-height: 1.3; }
 .scratch canvas { flex: 1 1 auto; min-height: 0; width: 100%; border: 4px solid var(--ink); border-radius: 18px; touch-action: none; background-color: #fff;
   background-image: linear-gradient(#d4e6f8 1.5px, transparent 1.5px), linear-gradient(90deg, #d4e6f8 1.5px, transparent 1.5px); background-size: 38px 38px; }
@@ -315,7 +321,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .me.hero { width: 70px; top: 0; }
 .me.hero .herosvg { width: 70px; height: 76px; display: block; overflow: visible; }
 /* Boss battle */
-.battle { position: fixed; inset: 0; z-index: 85; display: flex; flex-direction: column; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); background: linear-gradient(#2B1B4E, #5A2660); }
+.battle { position: fixed; inset: 0; z-index: 85; display: flex; flex-direction: column; gap: 8px; bottom: calc(-1 * var(--gap)); padding: max(8px, var(--sat)) max(10px, var(--sar)) calc(max(10px, var(--sab)) + var(--gap)) max(10px, var(--sal)); background: linear-gradient(#2B1B4E, #5A2660); }
 .battle.bflash { animation: bflash .4s; }
 @keyframes bflash { 30% { background: #b3203a; } }
 .bbar { flex: none; display: flex; align-items: center; gap: 8px; color: #fff; }
@@ -415,7 +421,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- Grown-ups sheet ---------- */
 .sheet { position: fixed; inset: 0; z-index: 60; background: rgba(23,58,94,.55); display: grid; place-items: center;
-  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+  bottom: calc(-1 * var(--gap)); padding: max(16px, var(--sat)) max(16px, var(--sar)) calc(max(16px, var(--sab)) + var(--gap)) max(16px, var(--sal)); }
 .sheet .sheetcard { width: 100%; max-width: 540px; max-height: 100%; overflow: auto; touch-action: pan-y; overscroll-behavior: contain;
   background: var(--paper); border: 4px solid var(--ink); border-radius: 26px; box-shadow: 0 7px 0 var(--ink); padding: 20px; font-size: 1rem; line-height: 1.4; }
 .sheet h2 { margin: 0 0 4px; font-size: 1.7rem; line-height: 1.1; }
@@ -561,6 +567,8 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .swatch { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--ink); background: var(--c); padding: 0; font-size: 24px; line-height: 1; transition: transform .15s; }
 .swatch.on { transform: scale(1.2); box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--ink); }
 .tracepad { background: #FFFDF6; }
+.tracebar { position: absolute; right: 14px; bottom: 14px; display: flex; gap: 10px; z-index: 2; } .tracebar[hidden] { display: none; } .tracebar button { width: 72px; height: 72px; border-radius: 50%; border: 4px solid var(--ink); font-size: 2rem; font-weight: 800; background: #fff; box-shadow: 0 5px 0 var(--ink); } .tracebar [data-ok] { background: linear-gradient(#B4F0A8, var(--leaf)); color: #fff; }
+.tracestars { position: absolute; left: 0; right: 0; top: 12%; text-align: center; font-size: clamp(3rem, 14vw, 6rem); line-height: 1; pointer-events: none; filter: drop-shadow(0 5px 0 rgba(23,58,94,.3)); animation: popin .4s ease-out; } .tracestars[hidden] { display: none; } .tracestars i { font-style: normal; filter: grayscale(1); opacity: .35; }
 .tracepic { position: absolute; right: 12px; top: 10px; z-index: 2; padding: 4px 12px; border: 3px solid var(--ink); border-radius: 999px; background: var(--paper);
   font-size: clamp(1rem, 4.5vw, 1.6rem); font-weight: 800; pointer-events: none; }
 
@@ -609,7 +617,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 /* ---------- Sticker book ---------- */
 .book { background: #FFF7E0; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
 .bookhead { text-align: center; font-size: clamp(1.3rem, 6vw, 2rem); font-weight: 800; }
-.bookgrid { flex: 1; min-height: 0; display: grid; gap: 8px; }
+.bookgrid { flex: 1; min-height: 0; display: grid; gap: 10px; grid-auto-rows: max-content; grid-template-columns: repeat(auto-fill, minmax(clamp(68px, 19vw, 104px), 1fr)); align-content: start; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 6px 4px 14px; } .bookgrid .stk { aspect-ratio: 1; }
 .stk { min-width: 0; min-height: 0; border: 3px solid var(--ink); border-radius: 18px; background: var(--paper); container-type: size; display: grid; place-items: center; padding: 0; }
 .stk span { font-size: 2rem; font-size: 66cqmin; line-height: 1; }
 .stk.locked { background: rgba(255,255,255,.4); border-style: dashed; }
@@ -852,7 +860,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .xpbar i { display: block; height: 100%; background: linear-gradient(90deg, #7CF5FF, #4DA8FF); border-radius: 99px; transition: width .6s cubic-bezier(.3,1.4,.5,1); }
 .xpbar.big { height: 18px; margin: 6px 0; }
 .xphud .coins { white-space: nowrap; font-size: 1.05rem; } .xphud .mapic { font-size: 1.5rem; }
-.xppop { position: fixed; right: 18px; top: 74px; z-index: 80; pointer-events: none; padding: 6px 14px; border: 3px solid var(--ink); border-radius: 999px; background: linear-gradient(#E6FBFF, #9DE6FF); font-weight: 800; box-shadow: 0 4px 0 var(--ink); }
+.xppop { position: fixed; right: max(18px, var(--sar)); top: calc(74px + var(--sat)); z-index: 80; pointer-events: none; padding: 6px 14px; border: 3px solid var(--ink); border-radius: 999px; background: linear-gradient(#E6FBFF, #9DE6FF); font-weight: 800; box-shadow: 0 4px 0 var(--ink); }
 .xppop span { margin-left: 6px; }
 .xppop[hidden] { display: none; }
 .xpin { animation: xpin .4s cubic-bezier(.3,1.6,.5,1); }
@@ -883,7 +891,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .node.cur { background: linear-gradient(#B4F0A8, var(--leaf)); color: var(--ink); width: 62px; height: 62px; margin: -31px 0 0 -31px; animation: gogo 1.4s ease-in-out infinite; }
 .node.chest { font-size: 1.6rem; background: linear-gradient(#FFD8F0, #FF9AD0); }
 .me { position: absolute; transform: translateX(-50%); font-size: 3rem; line-height: 1; filter: drop-shadow(0 6px 0 rgba(23,58,94,.3)); animation: bob 1.6s ease-in-out infinite; pointer-events: none; }
-.shop { position: fixed; inset: 0; z-index: 62; display: grid; place-items: center; background: rgba(23,58,94,.55); padding: 16px; }
+.shop { position: fixed; inset: 0; bottom: calc(-1 * var(--gap)); z-index: 62; display: grid; place-items: center; background: rgba(23,58,94,.55); padding: max(16px, var(--sat)) max(16px, var(--sar)) calc(max(16px, var(--sab)) + var(--gap)) max(16px, var(--sal)); }
 .shop[hidden] { display: none; }
 .shopcard { width: min(100%, 620px); max-height: 100%; overflow: auto; background: var(--paper); border: 4px solid var(--ink); border-radius: 26px; padding: 14px; box-shadow: 0 7px 0 var(--ink); }
 .shopgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 10px; }
@@ -1013,6 +1021,11 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .picker h1 { -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; color: var(--paper); text-shadow: 0 5px 0 var(--ink); animation: letterbob 3s ease-in-out infinite; --r: -2deg; }
 .whocard small { font-size: .5em; font-weight: 600; opacity: .8; }
 .hubfoot { flex-wrap: wrap; }
+/* Home screen on phones: tabs and the bottom row each stay on one line, and tile pictures shrink to fit their tile so names never get cut off. */
+@media (max-width: 480px) { .hub .tabs { flex-wrap: nowrap; gap: 6px; justify-content: center; } .hub .tabs button { font-size: clamp(.9rem, 4.1vw, 1.15rem); padding-left: 10px; padding-right: 10px; white-space: nowrap; min-width: 0; } .hubfoot { --btn: 50px; gap: 8px; flex-wrap: nowrap; } .hubfoot .pill { padding: 0 12px; min-width: 0; } }
+@supports (container-type: size) { .tiles .tile { container-type: size; } .tiles .tile .em { font-size: clamp(1.2rem, 46cqh, 42cqw); max-width: 92cqw; } .tiles .tile .em.word { font-size: clamp(1rem, 34cqh, 25cqw); } .tiles .tile > span:last-child { font-size: min(max(1em, min(12cqh, 12cqw)), 25cqh); } .tiles .tile .lvl { font-size: min(.7em, 16cqh); top: 4%; right: 4%; } @container (max-height: 90px) { .tiles .tile .lvl { border-width: 2px; padding: 0 5px; } } }
+/* A phone on its side: no logo, and each tile is a picture next to its name. */
+@media (max-height: 480px) and (orientation: landscape) { .hub { gap: 8px; } .hub h1 { display: none; } .hub .tiles { gap: 9px; } .tiles .tile { flex-direction: row; gap: 6px; border-radius: 20px; } .tiles .tile .em { font-size: min(52cqh, 26cqw); } .tiles .tile .em.word { font-size: min(40cqh, 17cqw); } .tiles .tile > span:last-child { font-size: min(1em, 34cqh, 13cqw); } .hub .hubfoot { --btn: 44px; } }
 .names { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
 .names label { display: flex; gap: 8px; align-items: center; font-weight: 800; }
 .names input { flex: 1; min-width: 0; font: inherit; padding: 8px 12px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; user-select: text; -webkit-user-select: text; touch-action: auto; }
@@ -1109,6 +1122,28 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 </style>
 
 <div id="bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+/* Fits the app to the glass on iPhone and iPad. Two things iOS gets wrong for an installed app:
+   1. With Safari's page zoom at 50%, the page is laid out twice as wide but the safe areas stay the same number, so the clock covers the top.
+   2. The page starts at the very top of the glass, but its height is reported without the clock bar (WebKit bug 254868), which leaves a strip at the bottom.
+      Backgrounds are stretched over that strip; buttons stay above it, in case an iOS version does not draw there. Try it: node tools/phone.mjs */
+(() => {
+  const root = document.documentElement, probe = document.createElement("div"); probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;width:0;height:env(safe-area-inset-top,0px)"; let was = "", busy = false;
+  const fit = () => {
+    if (busy) return; if (!probe.isConnected) root.appendChild(probe);
+    const app = !!navigator.standalone || matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches, side = typeof window.orientation === "number" ? Math.abs(window.orientation) === 90 : innerWidth > innerHeight;
+    const a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height), top = probe.offsetHeight; let z = innerWidth / (side ? b : a); 
+    if (!(z > 1.04 && z < 4.1)) { z = 1; const vv = window.visualViewport, t = [vv && vv.scale ? 1 / vv.scale : 1, window.outerWidth > 0 ? innerWidth / outerWidth : 1]; [2, 4 / 3, 1 / .85].forEach(k => { if (z === 1 && t.some(v => Math.abs(v - k) < .03)) z = k; }); } // an iPad window smaller than the screen
+    z = Math.round(z * 100) / 100;
+    const miss = (side ? a : b) - innerHeight / z, gap = app && top > 0 && Math.abs(miss - top) <= 8 ? Math.round(miss * z) : 0, soft = app && top >= 28 ? Math.round(12 * z) : 0, now = [z, gap, soft].join();
+    if (now === was) return; was = now; root.style.setProperty("--z", z); root.style.setProperty("--gap", gap + "px"); root.style.setProperty("--soft", soft + "px");
+    if (document.readyState === "complete") { busy = true; window.dispatchEvent(new Event("resize")); busy = false; }
+  };
+  fit(); ["load", "resize", "orientationchange", "pageshow"].forEach(ev => window.addEventListener(ev, () => { fit(); setTimeout(fit, 350); })); document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(fit, 350); });
+  // Typing (names, the sync token) makes iOS scroll the page up, and it does not always scroll back.
+  document.addEventListener("focusout", () => setTimeout(() => { const t = document.activeElement; if (!t || !/^(INPUT|TEXTAREA)$/.test(t.tagName)) window.scrollTo(0, 0); }, 80));
+})();
+</script>
 
 </head>
 <body>
@@ -1170,7 +1205,6 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
     <h3>Players</h3>
     <div class="names"><label>🐘 <input id="nm_little" maxlength="16" placeholder="Luka" autocomplete="off"></label><label>🦑 <input id="nm_big" maxlength="16" placeholder="Enzo" autocomplete="off"></label><label>🐼 <input id="nm_keira" maxlength="16" placeholder="Keira" autocomplete="off"></label></div>
     <p class="ver">Names are saved only on this device.</p>
-    <p class="ver">Towers 3D characters, effects and sounds: the <a href="https://github.com/flareteam/flare-game" target="_blank" rel="noopener">Flare</a> game artists, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, recolored and repacked (full list in art/real/CREDITS.md and sfx/CREDITS.md).</p>
     <h3>Voice</h3>
     <div class="seg" id="voiceMode" style="margin-bottom:12px">
       <button data-mode="recorded">Natural (recorded)</button><button data-mode="device">Phone voice</button>
@@ -1195,6 +1229,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
     <p>Levels and stickers are saved on this device.</p>
     <button id="resetAll" class="danger">Start over for the current player (clear levels and stickers)</button>
     <button id="sheetDone" class="done">Done</button>
+    <p class="ver" style="margin-top:14px">Credits. Towers 3D characters, effects and sounds: the <a href="https://github.com/flareteam/flare-game" target="_blank" rel="noopener">Flare</a> game artists, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, recolored and repacked (full list in art/real/CREDITS.md and sfx/CREDITS.md). 3D stickers: <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener">Microsoft Fluent Emoji</a> (MIT). Smooth pen: <a href="https://github.com/steveruizok/perfect-freehand" target="_blank" rel="noopener">perfect-freehand</a> (MIT). Writing check: after the <a href="https://depts.washington.edu/acelab/proj/dollar/qdollar.html" target="_blank" rel="noopener">$Q recognizer</a> (BSD).</p>
   </div>
 </div>
 
@@ -1230,6 +1265,8 @@ window.LT = (() => {
     { id: "svg:helmet", slot: "helmet", name: "Knight Helmet", hearts: 1 }, { id: "👑", slot: "helmet", name: "Crown", hearts: 1 },
     { id: "svg:dragon", slot: "pet", name: "Fire Dragon", pet: 3 }, { id: "svg:robot", slot: "pet", name: "Battle Robot", pet: 2 },
     { id: "svg:shark", slot: "pet", name: "Shark", pet: 2 }, { id: "svg:ufo", slot: "pet", name: "Alien", pet: 2 }, { id: "🐎", slot: "pet", name: "Horse", pet: 1 },
+    { id: "3d:trex", slot: "pet", name: "T-Rex", pet: 3 }, { id: "3d:mammoth", slot: "pet", name: "Mammoth", pet: 3 }, { id: "3d:wolf", slot: "pet", name: "Wolf", pet: 2 }, { id: "3d:eagle", slot: "pet", name: "Eagle", pet: 2 },
+    { id: "3d:boomerang", slot: "weapon", name: "Boomerang", dmg: 2 }, { id: "3d:glove", slot: "weapon", name: "Boxing Glove", dmg: 2 }, { id: "3d:crown", slot: "helmet", name: "Royal Crown", hearts: 1 },
     { id: "svg:potion", slot: "potion", name: "Potion", heal: 2 },
   ];
   const BOSSES = [["goblin","Goblin King"],["golem","Stone Golem"],["samurai","Shadow Samurai"],["dragon","Ice Dragon"],["wizard","Dark Wizard"]];
@@ -1304,7 +1341,12 @@ window.LT = (() => {
     ["🦁","lion"],["🐯","tiger"],["🐼","panda"],["🐨","koala"],["🦊","fox"],["🐸","frog"],["🐙","octopus"],["🦄","unicorn"],["🐲","dragon"],["🦖","dinosaur"],
     ["🐬","dolphin"],["🦋","butterfly"],["🐝","bee"],["🐢","turtle"],["🦉","owl"],["🐧","penguin"],["🦒","giraffe"],["🐘","elephant"],["🦓","zebra"],["🐳","whale"],
     ["🚀","rocket"],["🚒","fire truck"],["🚂","train"],["🚁","helicopter"],["✈️","airplane"],["🚜","tractor"],["🏎️","race car"],["⛵","sailboat"],["🚌","bus"],["🚓","police car"],
-    ["🌈","rainbow"],["⭐","star"],["🌙","moon"],["☀️","sun"],["🍦","ice cream"],["🍕","pizza"],["🎂","cake"],["🍩","donut"],["🎈","balloon"],["🏆","trophy"]];
+    ["🌈","rainbow"],["⭐","star"],["🌙","moon"],["☀️","sun"],["🍦","ice cream"],["🍕","pizza"],["🎂","cake"],["🍩","donut"],["🎈","balloon"],["🏆","trophy"],
+    // 3D stickers (art/stickers, Microsoft Fluent Emoji)
+    ["3d:trex","T-rex",2],["3d:sauropod","long-neck dinosaur",2],["3d:mammoth","mammoth",2],["3d:gorilla","gorilla",2],["3d:wolf","wolf",2],["3d:eagle","eagle",2],["3d:snake","snake",2],["3d:bat","bat",2],["3d:croc","crocodile",2],
+    ["3d:ghost","ghost",2],["3d:alien","space monster",2],["3d:ogre","monster",2],["3d:orb","magic ball",2],["3d:planet","planet",2],["3d:volcano","volcano",2],["3d:tornado","tornado",2],["3d:comet","comet",2],["3d:fire","fire",2],
+    ["3d:pumpkin","pumpkin",2],["3d:moto","motorcycle",2],["3d:glove","boxing glove",2],["3d:parachute","parachute",2],["3d:anchor","anchor",2],["3d:medal","gold medal",2],["3d:teddy","teddy bear",2],["3d:yoyo","yo-yo",2],["3d:kite","kite",2],
+    ["3d:drum","drum",2],["3d:guitar","guitar",2],["3d:magnet","magnet",2],["3d:egg","baby chick",2],["3d:coaster","roller coaster",2],["3d:scooter","scooter",2]];
   // The big kid's sticker book: longer, trickier words to spell.
   const PRO_STICKERS = [["svg:shuriken","shuriken",1],["svg:katana","katana",1],["svg:nunchucks","nunchucks",1],["svg:axe","battle axe",1],
     ["svg:mace","mace",1],["svg:helmet","helmet",1],["svg:catapult","catapult",1],["svg:ninja","ninja",1],["🗡️","dagger",1],["⚔️","sword fight",1],
@@ -1316,7 +1358,11 @@ window.LT = (() => {
     ["🚁","helicopter"],["🚀","spaceship"],["🛰️","satellite"],["🚂","locomotive"],["🚑","ambulance"],["🚲","bicycle"],["🛹","skateboard"],["🚤","speedboat"],
     ["🌋","volcano"],["🌪️","tornado"],["🌈","rainbow"],["☄️","comet"],["🌌","galaxy"],["🏔️","mountain"],["🏝️","island"],["🌵","cactus"],["🍄","mushroom"],
     ["🍍","pineapple"],["🍉","watermelon"],["🥦","broccoli"],["🥑","avocado"],["🍫","chocolate"],["🧁","cupcake"],["🥨","pretzel"],["🍝","spaghetti"],
-    ["🔭","telescope"],["🔬","microscope"],["🧭","compass"],["🎸","guitar"],["🎺","trumpet"],["🎻","violin"],["🏰","castle"],["💎","diamond"],["🏆","trophy"]];
+    ["🔭","telescope"],["🔬","microscope"],["🧭","compass"],["🎸","guitar"],["🎺","trumpet"],["🎻","violin"],["🏰","castle"],["💎","diamond"],["🏆","trophy"],
+    ["3d:trex","tyrannosaurus",2],["3d:sauropod","brachiosaurus",2],["3d:mammoth","woolly mammoth",2],["3d:gorilla","gorilla",2],["3d:wolf","timber wolf",2],["3d:eagle","bald eagle",2],["3d:snake","python",2],["3d:bat","vampire bat",2],
+    ["3d:ghost","phantom",2],["3d:alien","alien invader",2],["3d:ogre","monster mask",2],["3d:orb","crystal ball",2],["3d:planet","ringed planet",2],["3d:arm","bionic arm",2],["3d:moai","stone giant",2],["3d:fire","wildfire",2],["3d:pumpkin","pumpkin lantern",2],
+    ["3d:moto","motorcycle",2],["3d:racer","race car",2],["3d:glove","boxing glove",2],["3d:boomerang","boomerang",2],["3d:joystick","joystick",2],["3d:parachute","parachute",2],["3d:anchor","anchor",2],["3d:medal","gold medal",2],["3d:crown","royal crown",2],
+    ["3d:hourglass","hourglass",2],["3d:drum","snare drum",2],["3d:guitar","electric guitar",2],["3d:magnet","magnet",2],["3d:bullseye","bullseye",2],["3d:coaster","roller coaster",2],["3d:scooter","scooter",2]];
   const LOOT = [["svg:shuriken","Golden Ninja Star"],["🛡️","Dragon Shield"],["svg:katana","Thunder Katana"],["svg:axe","Viking Battle Axe"],
     ["🏹","Phoenix Bow"],["🔱","Ocean Trident"],["👑","Crown of Legends"]];
   const PAIR_PICS = [["🐻","bear"],["🐳","whale"],["🦒","giraffe"],["🍌","banana"],["🚀","rocket"],["🌈","rainbow"],["🐙","octopus"],["🍉","watermelon"],
@@ -1382,7 +1428,7 @@ window.LT = (() => {
     "That costs","cents.","cents","Pay the exact amount.","The customer paid one dollar.","How much change do they get?","Too much! Take some coins back.",
     "Not enough yet. Keep adding coins.","Can you use fewer coins?","Perfect! The fewest coins!",
     // Trace
-    "Now try it on your own!","Great writing!",
+    "Now try it on your own!","Great writing!","Now write it all by yourself!","Good try! Look at it again and try one more time.","Nice try! You're getting better!",
     "Robot","Balance","Times","Words","Puzzle","Shop","Play","Challenge",
     // Arcade
     "Arcade","Snake","Space","Maze","Swipe or tap the arrows to steer.","Eat the numbers in order, all the way to one hundred!",
@@ -1420,7 +1466,7 @@ window.LT = (() => {
   };
   const COUNTBY = { 2: "twos", 3: "threes", 4: "fours", 5: "fives", 6: "sixes", 7: "sevens", 8: "eights", 9: "nines", 10: "tens", 11: "elevens", 12: "twelves" };
   const PRO_PHRASES = [
-    "Who's playing?","Learn","Vocab","Science","What is the value of the","in","is worth","Look at which place the digit is in.",
+    "Who's playing?","Learn","Problems","Reading","Vocab","Science","What is the value of the","in","is worth","Look at which place the digit is in.",
     "Round","to the nearest ten.","to the nearest hundred.","rounds to","Which number is the biggest?","Which number is the smallest?",
     "Which number is odd?","Which number is even?","is odd.","is even.","Which number is a multiple of","is a multiple of","because",
     "What number is missing?","thousand","divided by","What number times","out of","is shaded.","What fraction is shaded?",
@@ -2018,7 +2064,7 @@ const STK_SVG = {
     <path d="M53 40.5 L53 45.5 M56 40.5 L56 45.5 M59 40.5 L59 45.5" stroke="${SK_INK}" stroke-width="1.5"/>${skSpark(86, 80, 6)}${skSpark(36, 82, 4)}`,
 };
 const STK_EMOJI = { "🗡️": () => PRO ? "dagger" : "sword", "⚔️": "swords", "🛡️": "shield", "🏹": "bow", "🔱": "trident" };
-const stkArt = em => { const m = STK_EMOJI[em]; if (m) em = "svg:" + (typeof m === "function" ? m() : m); if (!String(em).startsWith("svg:")) return em; skDefs(); return `<svg class="stksvg" viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true">${STK_SVG[em.slice(4)] || ""}</svg>`; };
+const stkArt = em => { if (String(em).startsWith("3d:")) return `<img class="stk3d" src="art/stickers/${em.slice(3)}.webp" alt="" draggable="false">`; const m = STK_EMOJI[em]; if (m) em = "svg:" + (typeof m === "function" ? m() : m); if (!String(em).startsWith("svg:")) return em; skDefs(); return `<svg class="stksvg" viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true">${STK_SVG[em.slice(4)] || ""}</svg>`; };
 const $ = (s, el = document) => el.querySelector(s);
 const rand = (a, b) => a + Math.random() * (b - a);
 const ri = (a, b) => Math.floor(rand(a, b + 1));
@@ -2159,7 +2205,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "40 (Dec 12, all-new Towers: swarms, heroes, bosses, 3D and painted art)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "41 (Dec 12, smooth pens, Luka writes by himself, 3D stickers, home screen app fits the screen)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -3320,6 +3366,34 @@ function stepify(round, wrap, promptEl, track) {
   }
   return true;
 }
+// ---------- Smooth ink: perfect-freehand 1.2.3, github.com/steveruizok/perfect-freehand ----------
+/* MIT License
+
+Copyright (c) 2021 Stephen Ruiz Ltd
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. */
+const inkOutline = (() => {const{PI:e}=Math,t=e+1e-4,n=.5,r=[1,1];function i(e,t,n,r=e=>e){return e*r(.5-t*(.5-n))}const{min:a}=Math;function o(e,t,n){let r=a(1,t/n);return a(1,e+(a(1,1-r)-e)*(r*.275))}function s(e){return[-e[0],-e[1]]}function c(e,t){return[e[0]+t[0],e[1]+t[1]]}function l(e,t,n){return e[0]=t[0]+n[0],e[1]=t[1]+n[1],e}function u(e,t){return[e[0]-t[0],e[1]-t[1]]}function d(e,t,n){return e[0]=t[0]-n[0],e[1]=t[1]-n[1],e}function f(e,t){return[e[0]*t,e[1]*t]}function p(e,t,n){return e[0]=t[0]*n,e[1]=t[1]*n,e}function m(e,t){return[e[0]/t,e[1]/t]}function h(e){return[e[1],-e[0]]}function g(e,t){let n=t[0];return e[0]=t[1],e[1]=-n,e}function ee(e,t){return e[0]*t[0]+e[1]*t[1]}function _(e,t){return e[0]===t[0]&&e[1]===t[1]}function v(e){return Math.hypot(e[0],e[1])}function y(e,t){let n=e[0]-t[0],r=e[1]-t[1];return n*n+r*r}function b(e){return m(e,v(e))}function x(e,t){return Math.hypot(e[1]-t[1],e[0]-t[0])}function S(e,t,n){let r=Math.sin(n),i=Math.cos(n),a=e[0]-t[0],o=e[1]-t[1],s=a*i-o*r,c=a*r+o*i;return[s+t[0],c+t[1]]}function C(e,t,n,r){let i=Math.sin(r),a=Math.cos(r),o=t[0]-n[0],s=t[1]-n[1],c=o*a-s*i,l=o*i+s*a;return e[0]=c+n[0],e[1]=l+n[1],e}function w(e,t,n){return c(e,f(u(t,e),n))}function te(e,t,n,r){let i=n[0]-t[0],a=n[1]-t[1];return e[0]=t[0]+i*r,e[1]=t[1]+a*r,e}function T(e,t,n){return c(e,f(t,n))}const E=[0,0],D=[0,0],O=[0,0];function k(e,n){let r=T(e,b(h(u(e,c(e,[1,1])))),-n),i=[],a=1/13;for(let n=a;n<=1;n+=a)i.push(S(r,e,t*2*n));return i}function A(e,n,r){let i=[],a=1/r;for(let r=a;r<=1;r+=a)i.push(S(n,e,t*r));return i}function j(e,t,n){let r=u(t,n),i=f(r,.5),a=f(r,.51);return[u(e,i),u(e,a),c(e,a),c(e,i)]}function M(e,n,r,i){let a=[],o=T(e,n,r),s=1/i;for(let n=s;n<1;n+=s)a.push(S(o,e,t*3*n));return a}function ne(e,t,n){return[c(e,f(t,n)),c(e,f(t,n*.99)),u(e,f(t,n*.99)),u(e,f(t,n))]}function N(e,t,n){return e===!1||e===void 0?0:e===!0?Math.max(t,n):e}function re(e,t,n){return e.slice(0,10).reduce((e,r)=>{let i=r.pressure;return t&&(i=o(e,r.distance,n)),(e+i)/2},e[0].pressure)}function P(e,n={}){let{size:r=16,smoothing:a=.5,thinning:f=.5,simulatePressure:m=!0,easing:_=e=>e,start:v={},end:b={},last:x=!1}=n,{cap:S=!0,easing:w=e=>e*(2-e)}=v,{cap:T=!0,easing:P=e=>--e*e*e+1}=b;if(e.length===0||r<=0)return[];let F=e[e.length-1].runningLength,I=N(v.taper,r,F),L=N(b.taper,r,F),R=(r*a)**2,z=[],B=[],V=re(e,m,r),H=i(r,f,e[e.length-1].pressure,_),U,W=e[0].vector,G=e[0].point,K=G,q=G,J=K,Y=!1;for(let n=0;n<e.length;n++){let{pressure:a}=e[n],{point:s,vector:h,distance:v,runningLength:b}=e[n],x=n===e.length-1;if(!x&&F-b<3)continue;f?(m&&(a=o(V,v,r)),H=i(r,f,a,_)):H=r/2,U===void 0&&(U=H);let S=b<I?w(b/I):1,T=F-b<L?P((F-b)/L):1;H=Math.max(.01,H*Math.min(S,T));let k=(x?e[n]:e[n+1]).vector,A=x?1:ee(h,k),j=ee(h,W)<0&&!Y,M=A!==null&&A<0;if(j||M){g(E,W),p(E,E,H);for(let e=0;e<=1;e+=.07692307692307693)d(D,s,E),C(D,D,s,t*e),q=[D[0],D[1]],z.push(q),l(O,s,E),C(O,O,s,t*-e),J=[O[0],O[1]],B.push(J);G=q,K=J,M&&(Y=!0);continue}if(Y=!1,x){g(E,h),p(E,E,H),z.push(u(s,E)),B.push(c(s,E));continue}te(E,k,h,A),g(E,E),p(E,E,H),d(D,s,E),q=[D[0],D[1]],(n<=1||y(G,q)>R)&&(z.push(q),G=q),l(O,s,E),J=[O[0],O[1]],(n<=1||y(K,J)>R)&&(B.push(J),K=J),V=a,W=h}let X=[e[0].point[0],e[0].point[1]],Z=e.length>1?[e[e.length-1].point[0],e[e.length-1].point[1]]:c(e[0].point,[1,1]),Q=[],$=[];if(e.length===1){if(!(I||L)||x)return k(X,U||H)}else{I||L&&e.length===1||(S?Q.push(...A(X,B[0],13)):Q.push(...j(X,z[0],B[0])));let t=h(s(e[e.length-1].vector));L||I&&e.length===1?$.push(Z):T?$.push(...M(Z,t,H,29)):$.push(...ne(Z,t,H))}return z.concat($,B.reverse(),Q)}const F=[0,0];function I(e){return e!=null&&e>=0}function L(e,t={}){let{streamline:i=.5,size:a=16,last:o=!1}=t;if(e.length===0)return[];let s=.15+(1-i)*.85,l=Array.isArray(e[0])?e:e.map(({x:e,y:t,pressure:r=n})=>[e,t,r]);if(l.length===2){let e=l[1];l=l.slice(0,-1);for(let t=1;t<5;t++)l.push(w(l[0],e,t/4))}l.length===1&&(l=[...l,[...c(l[0],r),...l[0].slice(2)]]);let u=[{point:[l[0][0],l[0][1]],pressure:I(l[0][2])?l[0][2]:.25,vector:[...r],distance:0,runningLength:0}],f=!1,p=0,m=u[0],h=l.length-1;for(let e=1;e<l.length;e++){let t=o&&e===h?[l[e][0],l[e][1]]:w(m.point,l[e],s);if(_(m.point,t))continue;let r=x(t,m.point);if(p+=r,e<h&&!f){if(p<a)continue;f=!0}d(F,m.point,t),m={point:t,pressure:I(l[e][2])?l[e][2]:n,vector:b(F),distance:r,runningLength:p},u.push(m)}return u[0].vector=u[1]?.vector||[0,0],u}function R(e,t={}){return P(L(e,t),t)}var z=R;;return R;})();
+// Draws one pen stroke. pts: [x, y, pressure]. A stylus uses its real pressure; a finger gets thinner when it moves fast.
+function drawInk(g, pts, size, color, pen, live) {
+  const o = inkOutline(pts, { size, thinning: pen ? .6 : .3, smoothing: .6, streamline: .42, simulatePressure: !pen, last: !live }); if (o.length < 3) return;
+  g.fillStyle = color; g.beginPath(); g.moveTo((o[0][0] + o[1][0]) / 2, (o[0][1] + o[1][1]) / 2); for (let i = 1; i < o.length; i++) { const a = o[i], b = o[(i + 1) % o.length]; g.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } g.closePath(); g.fill();
+}
 // Scratch paper: a big grid sheet to write on with a finger or pencil. The drawing stays with the problem until it changes.
 const PEN_COLORS = [["#2d2a40", "Black"], ["#3D9BFF", "Blue"], ["#E5484D", "Red"], ["#2fb65a", "Green"], ["#9b5de5", "Purple"], ["#ff8a1f", "Orange"], ["#ff5fa8", "Pink"], ["#14b8b0", "Teal"], ["#8b5a2b", "Brown"], ["#e0a800", "Gold"]];
 function openScratch(round) {
@@ -3329,32 +3403,43 @@ function openScratch(round) {
   const qtext = round._qa || askText(round.ask || []);
   ov.innerHTML = `<div class="scq">${esc(qtext)}</div><canvas></canvas>
     <div class="scpens">${PEN_COLORS.map(([c, n]) => `<button class="scdot" data-c="${c}" style="--c:${c}" aria-label="${n} pen"></button>`).join("")}</div>
-    <div class="scbar"><button data-w aria-label="Pen size"></button><button data-e aria-label="Eraser">🧽</button><button data-clear aria-label="Clear">🗑️</button><button class="scdone">Done ✓</button></div>`;
+    <div class="scbar"><button data-w aria-label="Pen size"></button><button data-e aria-label="Eraser">🧽</button><button data-u aria-label="Undo">↩️</button><button data-clear aria-label="Clear">🗑️</button><button class="scdone">Done ✓</button></div>`;
   document.body.appendChild(ov);
   const cv = ov.querySelector("canvas"), g = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
-  const r = cv.getBoundingClientRect(); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); g.scale(dpr, dpr);
-  if (round._scratch) { const img = new Image(); img.onload = () => g.drawImage(img, 0, 0, r.width, r.height); img.src = round._scratch; }
+  const r = { width: cv.clientWidth, height: cv.clientHeight }; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); // inside the border
+  // The page is kept as a list of strokes, so it can be undone and stays sharp when it's opened again for the same problem.
+  // Finished strokes live on a second canvas; only the one being drawn is redrawn while the pen moves.
+  const done = document.createElement("canvas"), d = done.getContext("2d"); done.width = cv.width; done.height = cv.height; d.scale(dpr, dpr); d.lineCap = "round"; d.lineJoin = "round";
+  let ink = round._ink || [], now = null, penAt = 0;
+  const put = (c, k, live) => { if (k.e) { c.save(); c.globalCompositeOperation = "destination-out"; c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = 28; c.beginPath(); k.p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); if (k.p.length === 1) c.lineTo(k.p[0][0] + .1, k.p[0][1]); c.stroke(); c.restore(); } else drawInk(c, k.p, k.s, k.c, k.pen, live); };
+  const show = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(done, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0); if (now) put(g, now, true); };
+  const redo = () => { d.clearRect(0, 0, r.width, r.height); ink.forEach(k => put(d, k)); show(); };
   // Pen color and size are remembered for next time (Keira asked to pick her own colors).
-  let color = store.get("penColor", PEN_COLORS[0][0]), thick = store.get("penThick", false), erase = false, last = null;
+  let color = store.get("penColor", PEN_COLORS[0][0]), thick = store.get("penThick", false), erase = false, frame = 0;
   if (!PEN_COLORS.some(([c]) => c === color)) color = PEN_COLORS[0][0];
   const wBtn = ov.querySelector("[data-w]"), showW = () => { wBtn.innerHTML = `<i class="scw${thick ? " fat" : ""}" style="--c:${color}"></i>`; };
   const pickPen = () => { ov.querySelectorAll(".on").forEach(x => x.classList.remove("on")); (erase ? ov.querySelector("[data-e]") : ov.querySelector(`.scdot[data-c="${color}"]`)).classList.add("on"); showW(); };
-  pickPen();
-  g.lineCap = "round"; g.lineJoin = "round";
-  const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  cv.addEventListener("pointerdown", e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} last = pt(e); g.beginPath(); g.arc(last[0], last[1], erase ? 12 : thick ? 4 : 2, 0, 7); g.globalCompositeOperation = erase ? "destination-out" : "source-over"; g.fillStyle = color; g.fill(); });
-  cv.addEventListener("pointermove", e => {
-    if (!last) return; const p = pt(e);
-    g.globalCompositeOperation = erase ? "destination-out" : "source-over"; g.strokeStyle = color; g.lineWidth = erase ? 26 : (e.pressure && e.pointerType === "pen" ? 2 + e.pressure * 4 : 4) * (thick ? 2 : 1);
-    g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke(); last = p;
+  pickPen(); redo();
+  const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left - cv.clientLeft, e.clientY - b.top - cv.clientTop, e.pressure || .5]; };
+  cv.addEventListener("pointerdown", e => {
+    e.preventDefault(); const pen = e.pointerType === "pen"; if (pen) penAt = performance.now(); else if (e.pointerType === "touch" && penAt && performance.now() - penAt < 4000) return; // a hand resting on the glass while writing with a stylus
+    if (now && !pen) return; try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+    now = { id: e.pointerId, p: [pt(e)], c: color, s: thick ? 14 : 7, pen, e: erase }; show();
   });
-  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => cv.addEventListener(ev, () => { last = null; }));
+  cv.addEventListener("pointermove", e => {
+    if (!now || e.pointerId !== now.id) return; if (now.pen) penAt = performance.now();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (evs.length ? evs : [e]).forEach(v => now.p.push(pt(v)));
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; show(); });
+  });
+  const lift = e => { if (!now || e.pointerId !== now.id) return; const k = now; now = null; delete k.id; ink.push(k); redo(); };
+  ["pointerup", "pointercancel"].forEach(ev => cv.addEventListener(ev, lift));
   ov.querySelectorAll(".scdot, [data-e]").forEach(b => b.addEventListener("click", () => {
     erase = b.hasAttribute("data-e"); if (!erase) { color = b.dataset.c; store.set("penColor", color); } pickPen(); sfx.tap();
   }));
   wBtn.addEventListener("click", () => { thick = !thick; store.set("penThick", thick); if (erase) erase = false; pickPen(); sfx.tap(); });
-  ov.querySelector("[data-clear]").addEventListener("click", () => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.restore(); sfx.flip(); });
-  ov.querySelector(".scdone").addEventListener("click", () => { round._scratch = cv.toDataURL(); ov.remove(); scratchOpen = false; sfx.tap(); });
+  ov.querySelector("[data-u]").addEventListener("click", () => { if (ink.length) { const k = ink.pop(); if (k.wiped) ink = k.wiped; redo(); sfx.flip(); } else sfx.boop(); });
+  ov.querySelector("[data-clear]").addEventListener("click", () => { if (ink.length) { ink = [{ p: [[-99, -99, .5]], c: color, s: 1, wiped: ink }]; redo(); } sfx.flip(); });
+  ov.querySelector(".scdone").addEventListener("click", () => { round._ink = ink; cancelAnimationFrame(frame); ov.remove(); scratchOpen = false; sfx.tap(); });
 }
 const someOf = (answer, pool, k) => { const s = new Set([answer]); for (const x of shuffle(pool)) { if (s.size >= k) break; s.add(x); } return shuffle([...s]); };
 
@@ -4754,6 +4839,52 @@ const measure = (() => {
     return (cache[d] = { pts, len });
   };
 })();
+// ---------- Recognizing what a child wrote: point-cloud matching after the $P and $Q recognizers. Stroke order and direction don't matter, only the shape. ----------
+/* $Q Super-Quick Recognizer, Radu-Daniel Vatavu, Lisa Anthony, Nathan O. Magrofuoco and Jacob O. Wobbrock, depts.washington.edu/acelab/proj/dollar/qdollar.html
+This software is distributed under the "New BSD License" agreement:
+
+Copyright (c) 2018-2019, Nathan Magrofuoco, Jacob O. Wobbrock, Radu-Daniel Vatavu,
+and Lisa Anthony. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+Neither the names of the University Stefan cel Mare of Suceava,
+University of Washington, nor University of Florida, nor the names of its
+contributors may be used to endorse or promote products derived from this
+software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL Radu-Daniel Vatavu OR Lisa Anthony
+OR Jacob O. Wobbrock BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT
+OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE. */
+// Turns strokes into 36 evenly spread points [x, y, which way the line runs there], centered and scaled, half stretched to a square
+// (little kids write letters too wide or too thin). The line direction tells round letters from straight ones.
+function inkCloud(strokes) {
+  const N = 36, WAY = .22, st = strokes.filter(k => k.length), len = k => k.reduce((a, p, i) => i ? a + Math.hypot(p[0] - k[i - 1][0], p[1] - k[i - 1][1]) : 0, 0), total = st.reduce((a, k) => a + len(k), 0) || 1, pts = [], step = total / (N - 1);
+  st.forEach((k, si) => { let left = step * .5; pts.push([k[0][0], k[0][1], si]); for (let i = 1; i < k.length; i++) { let [x, y] = k[i - 1]; const [a, b] = k[i]; let d = Math.hypot(a - x, b - y); while (d >= left && d > 0) { x += (a - x) * left / d; y += (b - y) * left / d; pts.push([x, y, si]); d = Math.hypot(a - x, b - y); left = step; } left -= d; } });
+  const n = pts.length, ev = Array.from({ length: N }, (_, i) => pts[Math.min(n - 1, Math.round(i * (n - 1) / (N - 1)))]), xs = ev.map(p => p[0]), ys = ev.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0 || 1, h = Math.max(...ys) - y0 || 1, big = Math.max(w, h);
+  const fx = Math.sqrt(big * Math.max(w, big * .3)), fy = Math.sqrt(big * Math.max(h, big * .3)), q = ev.map(p => [(p[0] - x0) / fx, (p[1] - y0) / fy, p[2]]), mx = q.reduce((a, p) => a + p[0], 0) / N, my = q.reduce((a, p) => a + p[1], 0) / N;
+  return q.map((p, i) => { const a = i && q[i - 1][2] === p[2] ? q[i - 1] : p, b = i < N - 1 && q[i + 1][2] === p[2] ? q[i + 1] : p, dx = b[0] - a[0], dy = b[1] - a[1], m = dx * dx + dy * dy; return [p[0] - mx, p[1] - my, m ? (dx * dx - dy * dy) / m * WAY : 0, m ? 2 * dx * dy / m * WAY : 0]; });
+}
+// How different two clouds are (0 is the same): pair every point with its nearest free partner, early pairs counting most.
+// How much ink was used for the size of the writing. A scribble uses several times more than a letter.
+const inkUsed = st => { const P = st.flat(), xs = P.map(p => p[0]), ys = P.map(p => p[1]), big = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) || 1; return st.reduce((a, k) => k.reduce((b, p, i) => i ? b + Math.hypot(p[0] - k[i - 1][0], p[1] - k[i - 1][1]) : b, a), 0) / big; };
+function inkDist(A, B) {
+  const n = A.length, go = (P, Q, s) => { const free = Q.map((_, i) => i); let sum = 0, i = s, w = n; do { let bi = 0, bd = Infinity; const p = P[i]; for (let j = 0; j < free.length; j++) { const q = Q[free[j]], d = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2 + (p[3] - q[3]) ** 2; if (d < bd) { bd = d; bi = j; } } free.splice(bi, 1); sum += w-- / n * Math.sqrt(bd); i = (i + 1) % n; } while (i !== s); return sum; };
+  let best = Infinity; for (let s = 0; s < n; s += 6) best = Math.min(best, go(A, B, s), go(B, A, s)); return best / (n / 2);
+}
 function gameTrace(root, tools) {
   const MODES = ["ABC", "abc", "123"];
   const ITEMS = {
@@ -4764,9 +4895,18 @@ function gameTrace(root, tools) {
   let mode = store.get("traceMode", "ABC"); if (!MODES.includes(mode)) mode = "ABC";
   tools.innerHTML = '<button class="tool" data-mode aria-label="Switch between big letters, little letters and numbers"></button><button class="tool big" data-show aria-label="Show me how">👀</button><button class="tool big" data-next aria-label="Next">⏭️</button>';
   const modeBtn = $("[data-mode]", tools);
-  root.innerHTML = '<div class="field tracepad"><canvas></canvas><div class="tracepic"></div></div>';
+  root.innerHTML = '<div class="field tracepad"><canvas></canvas><div class="tracepic"></div><div class="tracestars" hidden></div><div class="tracebar" hidden><button data-wipe aria-label="Erase">🧽</button><button data-ok aria-label="Done">✔</button></div></div>';
   const field = root.firstChild, cv = $("canvas", field), g = cv.getContext("2d"), picEl = $(".tracepic", field);
   let W = 0, H = 0, s = 1, R = 20, strokes = [], cur = 0, k = 0, drawing = null, demo = null, done = false, lines = null, traced = 0, lastHint = 0, hintSaid = 0, item = null, pass = 0;
+  // Step 3, "all by yourself": blank lines, his own ink, and the game works out whether it looks like the letter.
+  let free = [], pen = null, tries = 0, checkT = 0, ghost = 0, fade = 0, run = 0; const soon = (f, ms) => { const r = run; later(() => r === run && f(), ms); }; const bar = $(".tracebar", field), starsEl = $(".tracestars", field), clouds = {}, statKey = () => mode + ":" + item.t, stat = () => store.get("traceStat", {});
+  const cloudFor = (m, t) => clouds[m + t] || (clouds[m + t] = (() => { let x = 0; const all = []; [...t].forEach(ch => { const q = STROKES[ch].map(measure), xs = q.flatMap(k => k.pts.map(p => p.x)), lo = Math.min(...xs), hi = Math.max(...xs); q.forEach(k => all.push(k.pts.map(p => [p.x - lo + x, p.y]))); x += Math.max(30, hi - lo) + 26; }); const c = inkCloud(all); c.ink = inkUsed(all); return c; })());
+  function judge(lines) { // how close it is to the letter he was asked for, and what else it looks like
+    const mine = inkCloud(lines), all = ITEMS[mode].map(o => [o.t, inkDist(mine, cloudFor(mode, o.t))]).sort((a, b) => a[1] - b[1]), rank = all.findIndex(a => a[0] === item.t), d = all[rank][1];
+    // Tested on fake wobbly handwriting: "good" takes about 98% of right letters, 2% of wrong ones and very few scribbles.
+    const ink = inkUsed(lines) / cloudFor(mode, item.t).ink, limit = .3 - Math.max(0, ink - 1.25) * .12;
+    return { d, rank, ink, looks: all[0][0], sure: rank === 0 && d < Math.min(.17, limit), good: d < all[0][1] * 1.4 && d < limit };
+  }
   const idx = () => store.get("trace." + mode, 0);
   const setIdx = v => store.set("trace." + mode, v);
   function build() {
@@ -4795,11 +4935,27 @@ function gameTrace(root, tools) {
     R = Math.max(22, 15 * s);
     picEl.textContent = mode === "123" ? item.t : `${LETTERS.find(l => l[0] === item.t.toUpperCase())[2]} ${item.t}`;
   }
-  function start() {
-    build(); cur = 0; k = 0; drawing = null; done = false; pass = 0;
+  function start(show) {
+    run++; build(); cur = 0; k = 0; drawing = null; done = false; pass = 0;
     modeBtn.textContent = mode;
+    free = []; pen = null; tries = 0; checkT = 0; ghost = 0; fade = 0; bar.hidden = true; starsEl.hidden = true;
+    // Letters he has already written by himself skip the step-by-step part, so each one takes two tries instead of three.
+    if (show !== true && (stat()[statKey()] || {}).ok) { pass = 1; demo = null; say(item.key, P(.2), "Now try it on your own!"); return; }
     demo = { si: 0, t: 0, pause: .5 };
     say("Watch how to write", item.key);
+  }
+  function byYourself() { pass = 2; free = []; pen = null; checkT = 0; ghost = 0; bar.hidden = false; say("Now write it all by yourself!"); }
+  function check(auto) {
+    checkT = 0; if (pass !== 2 || done || ghost > 0 || !free.length) return; const v = judge(free.map(k => k.p));
+    if (auto && !v.sure) return; tries++;
+    if (tries === 1) { logAnswer("l", "trace", { ask: ["Write", item.t], answer: item.t, _lv: 0, _c: mode === "123" ? "Writing numbers" : "Writing letters" }, v.good, v.good ? null : `something like ${v.looks}`); const a = stat(), k = statKey(), o = a[k] || { ok: 0, n: 0 }; o.n++; if (v.good) o.ok++; a[k] = o; store.set("traceStat", a); }
+    if (v.good || tries >= 2) return finish(v.good ? v.d < .13 ? 3 : v.d < .2 ? 2 : 1 : 1, v.good);
+    ghost = 2.8; sfx.soft("hint"); say("Good try! Look at it again and try one more time.");
+  }
+  function finish(n, good) {
+    done = true; traced++; bar.hidden = true; starsEl.innerHTML = "⭐".repeat(n) + `<i>${"⭐".repeat(3 - n)}</i>`; starsEl.hidden = false; replay(starsEl, "popin"); sfx.yay(); celebrate();
+    say(...(good ? [...item.done, mode === "123" ? praise() : "Great writing!"] : ["Nice try! You're getting better!"])); setIdx(idx() + 1);
+    if (traced % 5 === 0) soon(() => reward("Fantastic!", start), 2800); else soon(start, 3400);
   }
   const polyline = (pts, upto, color, width) => {
     if (upto < 1) return;
@@ -4825,6 +4981,10 @@ function gameTrace(root, tools) {
     [lines.top, lines.base].forEach(y => { g.beginPath(); g.moveTo(lines.left, y); g.lineTo(lines.right, y); g.stroke(); });
     g.setLineDash([12, 10]); g.strokeStyle = "#F2B8B0"; g.beginPath(); g.moveTo(lines.left, lines.mid); g.lineTo(lines.right, lines.mid); g.stroke(); g.setLineDash([]);
     const gw = 15 * s;
+    if (pass === 2) { // his own writing; after a miss the letter shows underneath for a moment, then faintly for the second try
+      if (ghost > 0 || tries && !done) { g.globalAlpha = ghost > 0 ? Math.min(1, ghost) * .9 : .45; strokes.forEach(st => { if (st.dot) { g.beginPath(); g.arc(st.pts[0].x, st.pts[0].y, gw * .7, 0, 7); g.fillStyle = "#CFE6B8"; g.fill(); } else polyline(st.pts, st.pts.length, ghost > 0 ? "#BFE3A0" : "#EDE4CF", gw); }); g.globalAlpha = 1; }
+      g.globalAlpha = ghost > 0 ? Math.min(1, ghost / 2) : 1; [...free, pen].forEach((k, i) => k && drawInk(g, k.p, gw * 1.05, COLORS[[0, 4, 3, 5][i % 4]].c, k.pen, k === pen)); g.globalAlpha = 1; return;
+    }
     // Pale guide strokes with a dashed centre line.
     strokes.forEach(st => {
       if (st.dot) { g.beginPath(); g.arc(st.pts[0].x, st.pts[0].y, gw * .7, 0, Math.PI * 2); g.fillStyle = "#EDE4CF"; g.fill(); return; }
@@ -4886,6 +5046,8 @@ function gameTrace(root, tools) {
         if (demo.t >= 1) { demo.t = 0; demo.si++; demo.pause = .3; }
       } else { demo = null; say("Now you try! Start at the green dot."); }
     }
+    if (ghost > 0 && (ghost -= dt) <= 0) { ghost = 0; free = []; }
+    if (pass === 2 && !done && !pen && free.length && ghost <= 0) { checkT += dt; if (checkT > .9 && !fade) { fade = 1; check(true); } else if (checkT > 9) check(false); } // clearly right: no need to press the check mark
     if (strokes.length) draw(time);
   });
   const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
@@ -4903,21 +5065,19 @@ function gameTrace(root, tools) {
       later(() => say("Now try it on your own!"), 300);
       return;
     }
-    done = true; traced++;
-    sfx.yay(); celebrate();
-    say(...item.done, mode === "123" ? praise() : "Great writing!");
-    setIdx(idx() + 1);
-    if (traced % 5 === 0) later(() => reward("Fantastic!", start), 2600); else later(start, 3200);
+    sfx.snap(); soon(byYourself, 350);
   }
   cv.addEventListener("pointerdown", e => {
     e.preventDefault();
     if (demo || done || !strokes.length) return;
+    if (pass === 2) { if (ghost > 0 || pen) return; const q = pos(e); pen = { id: e.pointerId, p: [[q.x, q.y, e.pressure || .5]], pen: e.pointerType === "pen" }; checkT = 0; fade = 0; try { cv.setPointerCapture(e.pointerId); } catch (err) {} return; }
     const p = pos(e), st = strokes[cur];
     if (st.dot) { if (dist(p, st.pts[0]) < R * 1.5) completeStroke(); else hintStart(); return; }
     if (dist(p, st.pts[k]) < R * 1.4) { drawing = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (err) {} }
     else hintStart();
   });
   cv.addEventListener("pointermove", e => {
+    if (pass === 2) { if (pen && pen.id === e.pointerId) { const q = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (q.length ? q : [e]).forEach(v => { const a = pos(v); pen.p.push([a.x, a.y, v.pressure || .5]); }); } return; }
     if (drawing !== e.pointerId) return;
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     for (const ev of (evs.length ? evs : [e])) {
@@ -4929,17 +5089,19 @@ function gameTrace(root, tools) {
       if (k >= n - 2) { completeStroke(); return; }
     }
   });
-  const end = e => { if (drawing === e.pointerId) drawing = null; };
+  const end = e => { if (pen && pen.id === e.pointerId) { free.push(pen); pen = null; checkT = 0; fade = 0; sfx.note(Math.min(8, free.length)); } if (drawing === e.pointerId) drawing = null; };
+  $("[data-wipe]", bar).addEventListener("click", () => { if (ghost > 0) return; free = []; checkT = 0; sfx.flip(); });
+  $("[data-ok]", bar).addEventListener("click", () => { if (free.length) check(false); else { sfx.boop(); say("Now write it all by yourself!"); } });
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
   tools.querySelectorAll(".tool").forEach(b => b.addEventListener("click", () => {
     sfx.tap();
     if (b.hasAttribute("data-mode")) { mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length]; store.set("traceMode", mode); }
     else if (b.hasAttribute("data-next")) setIdx(idx() + 1);
-    start();
+    start(b.hasAttribute("data-show"));
   }));
   start();
   onWin("resize", () => { if (strokes.length) build(); });
-  if (window.__debug) { window.__debug.trace = () => ({ strokes, cur, k, done, demo, R, pass, skipDemo: () => { demo = null; } }); window.__debug.STROKES = STROKES; window.__debug.measure = measure; }
+  if (window.__debug) { window.__debug.trace = () => ({ strokes, cur, k, done, demo, R, pass, skipDemo: () => { demo = null; }, alone: byYourself, judge, item, free, tries, set: (m, t) => { mode = m; setIdx(ITEMS[m].findIndex(o => o.t === t)); start(); }, ITEMS }); window.__debug.STROKES = STROKES; window.__debug.measure = measure; }
 }
 
 /* ======================================================================
@@ -7536,14 +7698,13 @@ function gameBook(root) {
   const set = stickerSet(), got = set.filter(([em]) => have.includes(em)).length;
   root.innerHTML = `<div class="field book"><div class="bookhead">${got} of ${set.length} stickers</div><div class="bookgrid"></div></div>`;
   const gridEl = $(".bookgrid", root);
-  set.forEach(([em, name, kind]) => {
+  // Won stickers first (newest at the top), then the ones still to win.
+  [...set].sort((a, b) => have.indexOf(b[0]) - have.indexOf(a[0])).forEach(([em, name, kind]) => {
     const got = have.includes(em), b = document.createElement("button");
     b.className = "stk" + (got ? "" : " locked") + (kind === 2 ? " epic" : kind ? " rare" : ""); b.style.setProperty("--rot", `${((em.codePointAt(0) + name.length * 7) % 13) - 6}deg`); b.innerHTML = `<span>${stkArt(em)}</span>`; b.setAttribute("aria-label", got ? name : "locked sticker");
     b.addEventListener("click", () => { if (got) { replay(b, "hop"); sfx.tap(); say(name); } else { sfx.boop(); say("Play games to win stickers!"); } });
     gridEl.appendChild(b);
   });
-  const layout = () => fitGrid(gridEl, set.length, 1, 0, 8);
-  layout(); onWin("resize", layout);
   say("Your sticker book!");
 }
 
@@ -9269,13 +9430,13 @@ function summary(p) {
 }
 // Notes from Claude to the parents. Updated in the code each time we work on the app together.
 const CLAUDE_NOTES = {
-  all: [["Dec 6", "Wrong answers now teach instead of telling. The first miss gets a hint and another try: if it looks like a slip (off by one, a carrying or borrowing slip, swapped digits, the wrong sign, stopping after the first step), the hint points at exactly that; otherwise it's a tip about the concept. The wrong choice is crossed out. A second miss shows how to solve it, worked through (column adding with carrying, subtracting with borrowing, multiplying by tens and ones, dividing by multiplying back), plus the idea to remember. Only the first try counts in the record. Brain breaks also catch guessing: answering faster than the question could be read shows a 'Slow down!' warning, and every guess after that adds a question. Levels now follow each kid's real accuracy: Enzo moves up after 2 right in a row, Keira and Luka after 3; anyone moves up when 9 of their last 10 at a level were right, and down after 2 misses in a row or when fewer than half of the last 6 were right. Learn-game levels need few misses to move up (Keira 2, Enzo and Luka 3) and drop a level after a lot."], ["Nov 26", "Welcome to the parent dashboard. How we'll work together: the app records every answer and adapts on its own (harder after two right in a row, easier after misses, and it favors weak topics). I write notes and recommendations here. You pick choices below and leave me messages. When we work on the app, tap “Copy report for Claude” on each device the kids use and paste it into our chat. I'll review their answers, score their proficiency and update the curriculum."]],
-  little: [["Dec 12", "Luka wanted Towers to be harder. He now plays on an open field like his brother and sister: crowds of monsters run at the castle from a magic gate, and his towers are walls that steer them. He has five towers, his own hero (tap the ground to move him), ten waves, a Minotaur King and a dragon. The castle can fall now, but then he just tries that wave again with extra gold. Sounds and words are still read aloud."], ["Dec 11", "Luka asked for Towers, so he has his own version in the Arcade tab: a ready-made road to the castle, three towers to put on the grass, tap a tower to make it stronger, and a meteor button. Six short waves, and his castle can't fall. Before each wave there's one of his questions (numbers 11 to 20, letters or animals), read aloud, for bonus gold; it's logged as 'tower defense'."], ["Dec 6", "Luka: you asked for numbers above 10 and no spelling yet. His number questions (brain breaks, the Numbers game and boss battles) now stay at 11 to 20: find the number, what's missing, bigger or smaller, tens and ones. After each sticker he gets Letter time instead of spelling: big and little letter, words that start with its sound, and a beginning-sound picture. Every letter keeps coming around, and missed ones come back sooner."], ["Nov 26", "Luka: brain breaks are numbers to 10, letters and animal sounds, all read aloud, with at most 2 extra questions after misses. I'm watching number recognition 1–10, letter names and beginning sounds. When those are steady (80%+), next is counting objects and numbers to 20."]],
-  big: [["Dec 12", "Towers is rebuilt to play like the Warcraft maps you remember. There is no drawn road any more: swarms pour out of a gate and find their own way across an open field, so his towers are walls and the skill is leaving one gap and stacking power there. He has a hero (the class he picked for boss battles) that he sends around the field; it levels up and he picks the upgrades. Four bosses: a Minotaur King, a giant beetle with armor, a dragon that flies over walls, and a Skeleton King who calls up more monsters. The book button explains every tower, specialty and monster and how to use or beat it, and a card pops up the first time he meets something new. The palette button switches between 3D and painted art. In test games, a player who builds funnels wins with about half the hearts left, and one who scatters towers usually loses between wave 15 and 20."], ["Dec 12", "New stickers: Enzo and Keira just see the word and hear it once. No more letter-by-letter out loud."], ["Dec 11", "Towers is more strategic now (you asked, remembering the old Warcraft tower defense maps). Damage types: knights' armor and ghosts mean he has to mix in Lightning and Magic, not just arrows and cannons. A scouting report shows the next wave and what beats it. Saved gold earns 10% interest each wave (capped at 40), so spend-or-save is a real choice and a little percent practice. A War Drum tower powers up its neighbors, so where towers go matters. At ★3 each tower picks one of two specialties (Sniper or Volley, Mortar or Fire, and so on). He can also pick what each tower aims at, and there's a meteor spell on a cooldown. New monsters: fast wolves, healing shamans, ghosts and a dragon boss, over 20 waves. Night falls in the middle waves and the towers light up."], ["Dec 6", "New: Towers, a tower defense game for Enzo and Keira (Arcade tab). Towers are also walls, so they build a maze and the monsters walk the long way. Five towers with special powers and upgrades, flyers that ignore the maze, armored knights and a troll boss. Before each wave there's one question at their level for bonus gold (logged as 'tower defense')."], ["Dec 6", "Enzo said bosses were too easy, so bosses are now real battles. He builds a hero and equips gear he has won (weapons hit harder, a shield blocks, helmets add hearts, a buddy hits on combos, a potion heals). Wrong answers and slow ones (30 seconds) let the boss hit back, and the boss can win. Boss questions use his current level, not the world's starting level."], ["Nov 26", "Enzo: starts at NYS 3rd-grade content and moves up to 4th and 5th grade as he gets questions right. I'm watching multi-digit multiplication, fractions, word problems and reading inference. Goal: a steady 80%+ at 4th-grade level, then 5th-grade fractions and decimals."]],
-  keira: [["Dec 12", "Towers is all new (see the note for Enzo). Keira's monsters are about a quarter weaker than his, and her hero starts as a girl; she can change the hero in the first wave by tapping the hero's picture."], ["Dec 12", "Keira asked not to hear every letter said out loud when she wins a sticker. Now she and Enzo just see the word and hear its name once, then spell it on their own; letters aren't spoken as they tap them either. Luka's Letter time is unchanged."], ["Dec 11", "Keira asked to change her pen color on the scratch paper: it now has 10 colors and a thick or thin pen, and it remembers her last choice."], ["Dec 6", "Keira: multi-step math now comes with a Work it out panel. The problem is split into labeled steps (for example, Step 1: 6 books at $8 each, then Step 2: add the bookmark). She types each step's answer on a number pad, and it carries into the next step, so she still does every calculation but doesn't have to hold it all in her head. Big division is done by taking out a big chunk first (the partial-quotients method schools use), and 2-digit multiplying by tens and ones. A step missed twice shows its answer so she doesn't get stuck; those answers show in the report as 'worked it out in steps' and count as needing help. Every math question also has a ✏️ Scratch paper button: a full-screen grid sheet to write on."], ["Dec 6", "Keira: boss battles now have a fight timer; hers is 50 seconds per question (Enzo's is 30), since the harder problems take her longer. Reading questions get extra time."], ["Nov 26", "Keira: starts at NYS 5th-grade level with extra word problems (your request). Word problems cover the 5th-grade test types: multi-step money, fractions with unlike denominators, fraction of a number, volume, unit conversions, remainders. I'll look at which types she misses and adjust. Reading: main idea, theme, inference and figurative language."]],
+  all: [["Dec 12", "Opened from the home screen, the app no longer slides under the clock, and the plain strip at the bottom is gone. On phones, the top buttons and game names no longer get cut off. If everything looks small, Safari's page zoom for this site is below 100%: open iPad or iPhone Settings, Apps, Safari, Page Zoom, set it to 100%, then close and reopen the app."], ["Dec 6", "Wrong answers now teach instead of telling. The first miss gets a hint and another try: if it looks like a slip (off by one, a carrying or borrowing slip, swapped digits, the wrong sign, stopping after the first step), the hint points at exactly that; otherwise it's a tip about the concept. The wrong choice is crossed out. A second miss shows how to solve it, worked through (column adding with carrying, subtracting with borrowing, multiplying by tens and ones, dividing by multiplying back), plus the idea to remember. Only the first try counts in the record. Brain breaks also catch guessing: answering faster than the question could be read shows a 'Slow down!' warning, and every guess after that adds a question. Levels now follow each kid's real accuracy: Enzo moves up after 2 right in a row, Keira and Luka after 3; anyone moves up when 9 of their last 10 at a level were right, and down after 2 misses in a row or when fewer than half of the last 6 were right. Learn-game levels need few misses to move up (Keira 2, Enzo and Luka 3) and drop a level after a lot."], ["Nov 26", "Welcome to the parent dashboard. How we'll work together: the app records every answer and adapts on its own (harder after two right in a row, easier after misses, and it favors weak topics). I write notes and recommendations here. You pick choices below and leave me messages. When we work on the app, tap “Copy report for Claude” on each device the kids use and paste it into our chat. I'll review their answers, score their proficiency and update the curriculum."]],
+  little: [["Dec 12", "Trace has a new last step. After tracing a letter or number, Luka writes it by himself on blank lines, in any stroke order, and the app works out whether it looks right. It is forgiving (wobbly, slanted or stretched is fine). If it doesn't look like the letter, he sees the letter underneath and tries once more, and after the second try he always moves on. Once he has written a letter by himself, the step-by-step demo is skipped for it; the eyes button brings it back. How his writing goes shows up under Writing in the report. His sticker book also has 33 new 3D stickers (dinosaurs, a wolf, a volcano, a motorcycle and more)."], ["Dec 12", "Luka wanted Towers to be harder. He now plays on an open field like his brother and sister: crowds of monsters run at the castle from a magic gate, and his towers are walls that steer them. He has five towers, his own hero (tap the ground to move him), ten waves, a Minotaur King and a dragon. The castle can fall now, but then he just tries that wave again with extra gold. Sounds and words are still read aloud."], ["Dec 11", "Luka asked for Towers, so he has his own version in the Arcade tab: a ready-made road to the castle, three towers to put on the grass, tap a tower to make it stronger, and a meteor button. Six short waves, and his castle can't fall. Before each wave there's one of his questions (numbers 11 to 20, letters or animals), read aloud, for bonus gold; it's logged as 'tower defense'."], ["Dec 6", "Luka: you asked for numbers above 10 and no spelling yet. His number questions (brain breaks, the Numbers game and boss battles) now stay at 11 to 20: find the number, what's missing, bigger or smaller, tens and ones. After each sticker he gets Letter time instead of spelling: big and little letter, words that start with its sound, and a beginning-sound picture. Every letter keeps coming around, and missed ones come back sooner."], ["Nov 26", "Luka: brain breaks are numbers to 10, letters and animal sounds, all read aloud, with at most 2 extra questions after misses. I'm watching number recognition 1–10, letter names and beginning sounds. When those are steady (80%+), next is counting objects and numbers to 20."]],
+  big: [["Dec 12", "33 new 3D stickers to win. Seven of them are also gear for boss battles: a T-rex, mammoth, wolf or eagle as a buddy, a boomerang and a boxing glove as weapons, and a royal crown. The sticker book now scrolls, with bigger stickers and his own at the top."], ["Dec 12", "Towers is rebuilt to play like the Warcraft maps you remember. There is no drawn road any more: swarms pour out of a gate and find their own way across an open field, so his towers are walls and the skill is leaving one gap and stacking power there. He has a hero (the class he picked for boss battles) that he sends around the field; it levels up and he picks the upgrades. Four bosses: a Minotaur King, a giant beetle with armor, a dragon that flies over walls, and a Skeleton King who calls up more monsters. The book button explains every tower, specialty and monster and how to use or beat it, and a card pops up the first time he meets something new. The palette button switches between 3D and painted art. In test games, a player who builds funnels wins with about half the hearts left, and one who scatters towers usually loses between wave 15 and 20."], ["Dec 12", "New stickers: Enzo and Keira just see the word and hear it once. No more letter-by-letter out loud."], ["Dec 11", "Towers is more strategic now (you asked, remembering the old Warcraft tower defense maps). Damage types: knights' armor and ghosts mean he has to mix in Lightning and Magic, not just arrows and cannons. A scouting report shows the next wave and what beats it. Saved gold earns 10% interest each wave (capped at 40), so spend-or-save is a real choice and a little percent practice. A War Drum tower powers up its neighbors, so where towers go matters. At ★3 each tower picks one of two specialties (Sniper or Volley, Mortar or Fire, and so on). He can also pick what each tower aims at, and there's a meteor spell on a cooldown. New monsters: fast wolves, healing shamans, ghosts and a dragon boss, over 20 waves. Night falls in the middle waves and the towers light up."], ["Dec 6", "New: Towers, a tower defense game for Enzo and Keira (Arcade tab). Towers are also walls, so they build a maze and the monsters walk the long way. Five towers with special powers and upgrades, flyers that ignore the maze, armored knights and a troll boss. Before each wave there's one question at their level for bonus gold (logged as 'tower defense')."], ["Dec 6", "Enzo said bosses were too easy, so bosses are now real battles. He builds a hero and equips gear he has won (weapons hit harder, a shield blocks, helmets add hearts, a buddy hits on combos, a potion heals). Wrong answers and slow ones (30 seconds) let the boss hit back, and the boss can win. Boss questions use his current level, not the world's starting level."], ["Nov 26", "Enzo: starts at NYS 3rd-grade content and moves up to 4th and 5th grade as he gets questions right. I'm watching multi-digit multiplication, fractions, word problems and reading inference. Goal: a steady 80%+ at 4th-grade level, then 5th-grade fractions and decimals."]],
+  keira: [["Dec 12", "Her scratch paper pen is much smoother now, more like real ink. There is an undo button that also brings back a page cleared by accident. With an Apple Pencil, pressing harder makes a thicker line and a hand resting on the screen is ignored. She also has 33 new 3D stickers to win, and some of them are gear for boss battles."], ["Dec 12", "Towers is all new (see the note for Enzo). Keira's monsters are about a quarter weaker than his, and her hero starts as a girl; she can change the hero in the first wave by tapping the hero's picture."], ["Dec 12", "Keira asked not to hear every letter said out loud when she wins a sticker. Now she and Enzo just see the word and hear its name once, then spell it on their own; letters aren't spoken as they tap them either. Luka's Letter time is unchanged."], ["Dec 11", "Keira asked to change her pen color on the scratch paper: it now has 10 colors and a thick or thin pen, and it remembers her last choice."], ["Dec 6", "Keira: multi-step math now comes with a Work it out panel. The problem is split into labeled steps (for example, Step 1: 6 books at $8 each, then Step 2: add the bookmark). She types each step's answer on a number pad, and it carries into the next step, so she still does every calculation but doesn't have to hold it all in her head. Big division is done by taking out a big chunk first (the partial-quotients method schools use), and 2-digit multiplying by tens and ones. A step missed twice shows its answer so she doesn't get stuck; those answers show in the report as 'worked it out in steps' and count as needing help. Every math question also has a ✏️ Scratch paper button: a full-screen grid sheet to write on."], ["Dec 6", "Keira: boss battles now have a fight timer; hers is 50 seconds per question (Enzo's is 30), since the harder problems take her longer. Reading questions get extra time."], ["Nov 26", "Keira: starts at NYS 5th-grade level with extra word problems (your request). Word problems cover the 5th-grade test types: multi-step money, fractions with unlike denominators, fraction of a number, volume, unit conversions, remainders. I'll look at which types she misses and adjust. Reading: main idea, theme, inference and figurative language."]],
 };
 const TARGET_GRADE = { little: null, big: 3, keira: 5 }, lvGrade = lv => lv <= 2 ? 3 : lv <= 4 ? 4 : lv <= 6 ? 5 : 6;
-const AREA_NAMES = { stickers: "Sticker spelling", numbers: "Number sense", math: "Computation", story: "Word problems", reading: "Reading", vocab: "Grammar & vocabulary", science: "Science", letters: "Letters & sounds", animals: "Animals" };
+const AREA_NAMES = { trace: "Writing", stickers: "Sticker spelling", numbers: "Number sense", math: "Computation", story: "Word problems", reading: "Reading", vocab: "Grammar & vocabulary", science: "Science", letters: "Letters & sounds", animals: "Animals" };
 // Play time summary for a player: minutes per day, split into arcade, learning and brain breaks.
 const fmtMin = sec => { const m = Math.round(sec / 60); if (sec > 0 && m === 0) return "<1m"; return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`; };
 function playTime(p) {
@@ -9549,6 +9710,7 @@ function gearArt(g, x, y, s) {
   if (!g) return "";
   let em = g.art; const m = STK_EMOJI[em]; if (m) em = "svg:" + (typeof m === "function" ? m() : m);
   const inner = String(em).startsWith("svg:") ? `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 100 100" overflow="visible">${STK_SVG[em.slice(4)] || ""}</svg>`
+    : String(em).startsWith("3d:") ? `<image href="art/stickers/${em.slice(3)}.webp" x="${x}" y="${y}" width="${s}" height="${s}"/>`
     : `<text x="${x + s / 2}" y="${y + s / 2}" font-size="${s * .78}" text-anchor="middle" dominant-baseline="central" font-family='${EMOJI_FONT}'>${em}</text>`;
   return `<g class="gart${g.legend ? " legend" : ""}">${inner}</g>`;
 }
@@ -10182,6 +10344,10 @@ $("#resetAll").addEventListener("click", e => {
 
 document.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("gesturestart", e => e.preventDefault());
+{ const bar = $(".topbar"), tl = $("#tools"), steps = ["t1", "t2", "t3", "t4"]; let was = "", due = 0;
+  const fitTop = () => { due = 0; const key = innerWidth + ":" + tl.children.length + ":" + tl.textContent.length; if (key === was) return; was = key; bar.classList.remove(...steps); if (innerWidth > 760 || !tl.children.length) return;
+    for (const c of steps) { if (tl.getBoundingClientRect().right <= bar.getBoundingClientRect().right + 1) break; bar.classList.add(c); } };
+  const soon = () => { due = due || requestAnimationFrame(fitTop); }; new MutationObserver(soon).observe(tl, { childList: true, subtree: true, characterData: true }); window.addEventListener("resize", soon); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !stage.hidden) keepAwake(); });
 })();
 </script>

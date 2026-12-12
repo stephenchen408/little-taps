@@ -28,7 +28,7 @@ const head = `<!doctype html>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<style>:root{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding:var(--sat) 0 var(--sab)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 ${headExtra}
 </head>
 <body>

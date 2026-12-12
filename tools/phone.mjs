@@ -1,0 +1,21 @@
+// Pictures of the app as an installed iPhone or iPad app, including the clock bar, the home bar and Safari's page zoom (which iOS applies without scaling the safe areas).
+// Run: node tools/phone.mjs <out.png> [device] [zoom%] [player] [js to run first]     Needs the local preview server on port 8765.
+// Devices: promax (iPhone 430 x 932), phone (390 x 844), land (phone on its side), se (375 x 667, no notch), mini (iPad mini on iPadOS 26), miniland, ipad (820 x 1180), ipadland
+import fs from "fs"; import { openChrome } from "./chrome.mjs";
+const D = { promax: [430, 932, 59, 34, 0, 59], phone: [390, 844, 47, 34, 0, 47], land: [844, 390, 0, 21, 47, 0], se: [375, 667, 20, 0, 0, 20], mini: [744, 1133, 32, 20, 0, 32], miniland: [1133, 744, 32, 20, 0, 32], ipad: [820, 1180, 24, 20, 0, 0], ipadland: [1180, 820, 24, 20, 0, 0], tab: [430, 740, 0, 0, 0, 0] };
+const [out, dev = "promax", zoom = "100", player = "little", js = "", base = "http://localhost:8765/docs/index.html"] = process.argv.slice(2), [w, h, top, bottom, side, short] = D[dev], z = 100 / Number(zoom);
+// "short": iOS reports an installed app's height without the clock bar, though the page starts at the very top of the glass (WebKit bug 254868).
+const c = await openChrome();
+try {
+  const W = Math.round(w * z), H = Math.round((h - short) * z), px = 2 / z;
+  await c.cdp("Page.enable"); await c.cdp("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: px, mobile: true, screenWidth: Math.min(w, h), screenHeight: Math.max(w, h), screenOrientation: w > h ? { type: "landscapePrimary", angle: 90 } : { type: "portraitPrimary", angle: 0 } });
+  await c.cdp("Emulation.setSafeAreaInsetsOverride", { insets: { top, bottom, left: side, right: side } });
+  if (dev !== "tab") { await c.cdp("Emulation.setEmulatedMedia", { features: [{ name: "display-mode", value: "standalone" }] }); await c.cdp("Page.addScriptToEvaluateOnNewDocument", { source: `Object.defineProperty(Navigator.prototype, "standalone", { get: () => true });` }); }
+  await c.cdp("Page.addScriptToEvaluateOnNewDocument", { source: `try { localStorage.setItem("littletaps.profile", ${JSON.stringify(JSON.stringify(player))}); for (const p of ["", "p2.", "p3."]) localStorage.setItem("littletaps." + p + "gateMins", "0"); } catch (e) {} window.__errs = []; addEventListener("error", e => __errs.push(e.message)); window.W = ms => new Promise(r => setTimeout(r, ms)); window.B = re => [...document.querySelectorAll("button")].find(b => b.offsetParent && re.test(b.textContent.trim()));` });
+  await c.cdp("Page.navigate", { url: base }); await new Promise(r => setTimeout(r, 3500));
+  const said = js ? await c.run(`(async () => { ${js} })()`) : null;
+  const shot = await c.cdp("Page.captureScreenshot", { format: "png" }); const info = await c.run(`JSON.stringify({ inner: [innerWidth, innerHeight], screen: [screen.width, screen.height], dm: matchMedia("(display-mode: standalone)").matches, z: getComputedStyle(document.documentElement).getPropertyValue("--z"), gap: getComputedStyle(document.documentElement).getPropertyValue("--gap"), pad: getComputedStyle(document.documentElement).paddingTop + " " + getComputedStyle(document.documentElement).paddingBottom, errs: __errs })`);
+  // Put it on the glass: the clock over the page, and the strip iOS leaves at the bottom.
+  const full = await c.run(`(async () => { const i = await createImageBitmap(await (await fetch("data:image/png;base64,${shot.data}")).blob()), k = document.createElement("canvas"); k.width = ${w * 2}; k.height = ${h * 2}; const x = k.getContext("2d"); x.fillStyle = "#9FE3D8"; x.fillRect(0, 0, k.width, k.height); x.drawImage(i, 0, 0, k.width, i.height * k.width / i.width); if (${top} && ${dev === "promax" || dev === "phone"}) { x.fillStyle = "#000"; x.beginPath(); x.roundRect(k.width / 2 - 125, 22, 250, 72, 36); x.fill(); x.font = "600 34px sans-serif"; x.fillText("12:08", 60, 74); } if (${bottom}) { x.fillStyle = "#000"; x.beginPath(); x.roundRect(k.width / 2 - 140, k.height - 26, 280, 10, 5); x.fill(); } return k.toDataURL("image/png"); })()`);
+  fs.writeFileSync(out, Buffer.from(full.split(",")[1], "base64")); console.log(info, said == null ? "" : JSON.stringify(said));
+} finally { c.close(); }
