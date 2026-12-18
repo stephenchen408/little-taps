@@ -34,7 +34,7 @@ Grassland plants, trees, fences and props include models by the Blender Foundati
 
 ## What was changed
 
-The images were cropped, recoloured, brightened, in places shrunk, given a glow, put together from Flare's separate clothing and weapon layers (the heroes) and repacked into new sheets by `tools/pack_flare.mjs`. The artists above did not make or endorse these changed versions.
+The images were cropped, recoloured, brightened, in places shrunk, given a glow, put together from Flare's separate clothing and weapon layers (the heroes), given wings and stripes (the Giant Wasp and Wasp Queen are its ant and armored antlion) and repacked into new sheets by `tools/pack_flare.mjs`. The artists above did not make or endorse these changed versions.
 
 ## License of these sheets
 

@@ -11,7 +11,7 @@ This repo is public, so anything committed must allow **redistributing the files
 ## Characters, monsters, worlds
 | What | License | Good for |
 |---|---|---|
-| [Flare RPG](https://github.com/flareteam/flare-game) | CC BY-SA 3.0 (credit, share sheets alike) | **Used in Towers.** Warcraft-style heroes with layered armor, goblins, minotaur, wyverns, skeletons, spells, sounds, all in 8 directions |
+| [Flare RPG](https://github.com/flareteam/flare-game) | CC BY-SA 3.0 (credit, share sheets alike) | **Used in Towers.** Warcraft-style heroes with layered armor, goblins, minotaur, wyverns, skeletons, spells, sounds, all in 8 directions. Its only flyers are dragons, so `bug` in `tools/pack_flare.mjs` turns its giant ants into wasps with wings (dragons are heroes only) |
 | [Cethiel's Dragon 2D](https://opengameart.org/content/dragon-fully-animated) / [3D](https://opengameart.org/content/cethiels-dragon-3d) | CC0 | Serious-looking dragon boss; 2D frames (139 MB) or a small rigged model |
 | [Mesh2Motion dragon and kaiju](https://github.com/Mesh2Motion/mesh2motion-app/tree/main/static/assets) | CC0 art (skip the CC-SA folder in their assets repo) | Dragon with fire breath, roar, flying; T-rex |
 | [KayKit](https://github.com/KayKit-Game-Assets) | CC0 | Polished stylized knight, mage, rogue, barbarian, skeletons, dungeon, medieval buildings, 75+ animations |

@@ -15,10 +15,11 @@ const FOES = {
   knight: { name: "Skeleton Knight", from: "skeleton", px: 123 },
   ghost: { name: "Spirit", from: "skeleton_weak", look: "spirit", glow: "spirit", shadow: 0, px: 123 },
   shaman: { name: "Dark Healer", from: "skeleton_mage", look: "healer", glow: "green", px: 125 },
-  bat: { name: "Wyvern", from: "wyvern_air", look: "ice", px: 150 },
+  // Flyers that aren't dragons (a dragon is a hero): giant ants painted as wasps, lifted off the ground, with buzzing wings (see "bug" in frame below).
+  bat: { name: "Giant Wasp", from: "fire_ant", px: 112, bug: { lift: 46, h: 40, len: 46, r: 23, wing: 78 } },
   troll: { name: "Minotaur King", from: "minotaur", atk: "swing", px: 156 },
   golem: { name: "Magma Beetle", from: "antlion_armored", look: "magma", glow: "magma", atk: "swing", px: 166, ms: [800, , 533] },
-  dragon: { name: "Fire Dragon", from: "wyvern_air_boss", look: "fire", glow: "fire", atk: "cast", scale: .6, px: 178, pick: { atk: [0, 2, 3, 4, 5, 7], die: [0, 1, 2, 3, 5, 7] } },
+  queen: { name: "Wasp Queen", from: "antlion_armored", glow: "queen", atk: "cast", px: 168, pick: { die: [0, 1, 2, 3, 4, 5] }, bug: { lift: 62, h: 58, len: 66, r: 36, wing: 132, queen: 1 } },
   lord: { name: "Skeleton King", from: "skeleton_knight_boss", atk: "swing", px: 158 },
   zombie: { name: "Zombie", from: "zombie", look: "undead", px: 118 },
   runner: { name: "Goblin Racer", from: "goblin_runner", look: "redskin", px: 70 },
@@ -38,7 +39,7 @@ const HEROES = {
   wizard: { gear: mage, looks: { feet: "royal", legs: "royal", hands: "royal", chest: "royal", head: "royal" }, glow: "blue" },
   soldier: { gear: chain, atk: "shoot", looks: { hands: "olive", feet: "olive", legs: "olive" } },
 };
-// Heroes that are creatures, cut from a monster: the friendly dragon is green, so nobody mixes it up with the red one that attacks.
+// Heroes that are creatures, cut from a monster: the dragon is green.
 const BEASTS = { dragon: { from: "wyvern_air_boss", look: "jade", glow: "jade", scale: .46, px: 136, atk: "cast", pick: { atk: [0, 2, 4, 5, 6, 7] } } };
 // v = which "direction" in the file when a file holds variants instead of directions; fly = the thing flies, so its anchor is its own middle; drop = leave out its shadow on the ground.
 const FX = {
@@ -95,12 +96,30 @@ function kit() {
   };
   LOOKS.mask = LOOKS.night;
   const GLOWS = { // which finished pixels shine, the colour, how far, how strong
-    spirit: [() => true, "#4ab4ff", 7, .75], green: [(r, g, b) => g > 225 && r < 190 && b < 190, "#5dff6a", 7, 1.6], blue: [(r, g, b) => b > 190 && r < 120 && g < 170, "#4a78ff", 5, .9], magma: [(r, g, b) => r > 235 && g > 95 && b < 150, "#ff7a1a", 6, .5], fire: [(r, g, b) => r > 245 && g > 185, "#ff9a2a", 7, .5], violet: [(r, g, b) => b > 235 && r > 170 && g < 215, "#c07bff", 8, .7], jade: [(r, g, b) => g > 240 && r > 205, "#9dff8a", 6, .5],
+    spirit: [() => true, "#4ab4ff", 7, .75], green: [(r, g, b) => g > 225 && r < 190 && b < 190, "#5dff6a", 7, 1.6], blue: [(r, g, b) => b > 190 && r < 120 && g < 170, "#4a78ff", 5, .9], magma: [(r, g, b) => r > 235 && g > 95 && b < 150, "#ff7a1a", 6, .5], fire: [(r, g, b) => r > 245 && g > 185, "#ff9a2a", 7, .5], violet: [(r, g, b) => b > 235 && r > 170 && g < 215, "#c07bff", 8, .7], queen: [(r, g, b) => r > 245 && g > 190 && b < 170, "#ffc02a", 6, .5], jade: [(r, g, b) => g > 240 && r > 205, "#9dff8a", 6, .5],
   };
   const canvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; return [c, g]; };
+  // Turns a giant ant into a wasp: gold body with dark stripes, dark legs, lifted into the air, two pairs of see-through wings. B: lift, h = height of its middle, len and r = half length and half width of its body, wing = wing length, dir, i of n, die.
+  function wasp(B, bg, W, H, L, T) {
+    const a = (180 + 45 * B.dir) * Math.PI / 180, C = Math.cos(a), N = Math.sin(a), t = B.die ? B.i / (B.n - 1) : 0, up = B.die ? B.lift * Math.max(0, 1 - (t * 1.7) ** 2) : B.lift + Math.sin(B.i / B.n * 6.283) * 3, im = bg.getImageData(0, 0, W, H), d = im.data, cy0 = T - B.h * .87, ex = C * B.len, ey = N * B.len * .5, ee = ex * ex + ey * ey;
+    const GOLD = B.queen ? [[0, [0, 0, 0]], [.1, [110, 48, 4]], [.35, [226, 138, 18]], [.65, [255, 206, 70]], [1, [255, 250, 206]]] : [[0, [0, 0, 0]], [.12, [120, 70, 6]], [.4, [240, 170, 20]], [.7, [255, 222, 84]], [1, [255, 250, 206]]], DARK = B.queen ? [[0, [0, 0, 0]], [.2, [48, 16, 66]], [.5, [122, 52, 150]], [1, [236, 190, 255]]] : [[0, [0, 0, 0]], [.25, [36, 28, 34]], [.6, [92, 76, 84]], [1, [220, 210, 214]]];
+    for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) { if (!d[i + 3]) continue; const dx = x - L, dy = y - cy0, k = Math.max(-1, Math.min(1, (dx * ex + dy * ey) / ee)), q = Math.hypot(dx - k * ex, dy - k * ey), l = lum(d[i], d[i + 1], d[i + 2]), plate = d[i] <= d[i + 1] * 1.2 + 3; // the queen's armor is gray in the original, the rest of her is purple
+      const along = (dx * ex + dy * ey) / ee * B.len / B.r, band = along < -.1 && q < B.r && Math.sin(along * 5.2 + .6) > .25 ? 1 : 0, inside = Math.max(0, Math.min(1, (B.r - q) / 5)), gold = B.queen ? plate ? 1 - band * .9 : 0 : B.die ? d[i + 2] > d[i + 1] ? 0 : 1 : band ? 0 : inside;
+      const c = mix(ramp(DARK, l * (B.queen ? 1.5 : 1.1)), ramp(GOLD, Math.pow(l, .8) * (B.queen ? 1.2 : 1.42) + .03), gold); d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; }
+    bg.clearRect(0, 0, W, H); const [tmp, tg] = canvas(W, H); tg.putImageData(im, 0, 0); bg.drawImage(tmp, 0, -up);
+    const [shade, hg] = canvas(W, H); hg.filter = "blur(2px)"; hg.setTransform(.94, 0, 0, .55, L * .06, T - cy0 * .55); hg.drawImage(tmp, 0, 0); hg.setTransform(1, 0, 0, 1, 0, 0); hg.filter = "none"; hg.globalCompositeOperation = "source-in"; hg.fillStyle = "rgba(8,10,16,.5)"; hg.fillRect(0, 0, W, H); // its own flat shadow: the original one has holes where the ant stood on it
+    const [back, gb] = canvas(W, H), [front, gf] = canvas(W, H), pr = (F, S, U) => [L + F * C - S * N, T + (F * N + S * C) * .5 - U * .87 - up], life = Math.max(0, 1 - t * 2.2);
+    const one = (g, side, len, f0, sweep, w, phi, al) => { const cp = Math.cos(phi), sp = Math.sin(phi), at = (u, v) => { const l = u * len; return pr(f0 - l * Math.sin(sweep) + v * w * Math.cos(sweep), side * (B.r * .25 + l * Math.cos(sweep) * cp), B.h + B.r * .72 + l * sp); }, rim = []; for (let j = 0; j <= 14; j++) { const u = j / 14; rim.push(at(u, .16 * Math.sin(u * 3.1))); } for (let j = 14; j >= 0; j--) { const u = j / 14; rim.push(at(u, -Math.pow(Math.sin(Math.min(1, u * .86 + .14) * 2.75), .75) * .84)); }
+      const r0 = at(0, 0), r1 = at(1, -.3), gr = g.createLinearGradient(...r0, ...r1), A = B.queen ? ["255,214,120", "255,240,200", "214,150,255"] : ["255,236,170", "240,248,255", "190,226,255"]; gr.addColorStop(0, `rgba(${A[0]},${.8 * al})`); gr.addColorStop(.45, `rgba(${A[1]},${.62 * al})`); gr.addColorStop(1, `rgba(${A[2]},${.72 * al})`);
+      g.lineJoin = "round"; g.beginPath(); rim.forEach(p => g.lineTo(...p)); g.closePath(); g.fillStyle = gr; g.fill(); g.strokeStyle = B.queen ? `rgba(90,30,90,${.85 * al})` : `rgba(64,44,20,${.8 * al})`; g.lineWidth = B.queen ? 2 : 1.7; g.stroke(); if (al < .6) return;
+      g.lineWidth = B.queen ? 1.3 : 1.1; g.strokeStyle = B.queen ? `rgba(110,50,120,${.6 * al})` : `rgba(90,70,40,${.55 * al})`; for (const v of [-.12, -.34, -.58]) { g.beginPath(); for (let j = 1; j <= 9; j++) { const u = j / 10; g.lineTo(...at(u, v * Math.sin(u * 2.4 + .3))); } g.stroke(); } for (const u of [.45, .7]) { g.beginPath(); g.moveTo(...at(u, .1)); g.lineTo(...at(u + .05, -.66)); g.stroke(); } };
+    if (life > .05) for (const side of [-1, 1]) { const g = side * C < -.2 ? gb : gf, hi = B.i % 2, ph = B.die ? .1 : hi ? .95 : .3, gh = B.die ? ph : hi ? .62 : .64; // the far pair goes behind the body
+      for (const [len, f0, sw, w] of [[B.wing * .7, B.len * .02, .62, B.wing * .3], [B.wing, B.len * .34, .12, B.wing * .36]]) { if (!B.die) one(g, side, len, f0, sw, w, gh, .34 * life); one(g, side, len, f0, sw, w, ph, life); } }
+    return { back, front, shade };
+  }
   function frame(parts, o) { // parts: [image, x, y, w, h, ax, ay, look, enlarge]
     parts = parts.map(p => { const z = (o.scale || 1) * (p[8] || 1); return { im: IM[p[0]], src: p.slice(1, 5), w: p[3] * z, h: p[4] * z, ax: p[5] * z, ay: p[6] * z, mask: p[7] === "mask", flame: p[7] === "flame", look: LOOKS[p[7] || o.look || "plain"] }; });
-    const pad = o.glow ? 18 : 3, most = f => Math.ceil(Math.max(...parts.map(f))), L = most(p => p.ax) + pad, T = most(p => p.ay) + pad, W = L + most(p => p.w - p.ax) + pad, H = T + most(p => p.h - p.ay) + pad, [body, bg] = canvas(W, H), [dark, dg] = canvas(W, H);
+    const pad = (o.glow ? 18 : 3) + (o.bug ? Math.ceil(o.bug.wing * 1.1 + o.bug.lift) : 0), most = f => Math.ceil(Math.max(...parts.map(f))), L = most(p => p.ax) + pad, T = most(p => p.ay) + pad, W = L + most(p => p.w - p.ax) + pad, H = T + most(p => p.h - p.ay) + pad, [body, bg] = canvas(W, H), [dark, dg] = canvas(W, H);
     for (const p of parts) { // every layer: its soft shadow goes to one canvas, its recoloured body to the other
       const [t, g] = canvas(W, H), [k, kg] = canvas(W, H); g.drawImage(p.im, ...p.src, L - p.ax, T - p.ay, p.w, p.h); const im = g.getImageData(0, 0, W, H), d = im.data, sh = kg.createImageData(W, H), hard = new Uint8Array(W * H); let y0 = 0, y1 = -1;
       for (let i = 0, j = 0; i < d.length; i += 4, j++) { hard[j] = d[i + 3] >= 225 || (d[i + 3] > 60 && Math.max(d[i], d[i + 1], d[i + 2]) >= 14); if (p.mask && d[i + 3] > 200 && d[i] > 70 && isSkin(d[i], d[i + 1], d[i + 2])) { const y = j / W | 0; if (y1 < 0) y0 = y; y1 = y; } } // y0..y1 = the ninja's face: a cloth covers its lower part
@@ -109,11 +128,12 @@ function kit() {
         const y = j / W | 0, c = y1 - y0 > 2 && y > y0 + (y1 - y0) * .42 && isSkin(d[i], d[i + 1], d[i + 2]) ? ramp(RED, lum(d[i], d[i + 1], d[i + 2]) * .8) : p.look(d[i], d[i + 1], d[i + 2], d[i + 3]); d[i] = cl(c[0]); d[i + 1] = cl(c[1]); d[i + 2] = cl(c[2]); if (c[3] != null) d[i + 3] = cl(c[3]); }
       g.putImageData(im, 0, 0); bg.drawImage(t, 0, 0); kg.putImageData(sh, 0, 0); dg.drawImage(k, 0, 0);
     }
+    const bug = o.bug && wasp(o.bug, bg, W, H, L, T);
     if (o.solid) { const im = bg.getImageData(0, 0, W, H), d = im.data, A = Uint8Array.from({ length: W * H }, (_, j) => d[j * 4 + 3]); for (let j = W; j < A.length - W; j++) if (A[j] > 90 && A[j] < 255 && ((A[j - 1] > 230 && A[j + 1] > 230) || (A[j - W] > 230 && A[j + W] > 230))) d[j * 4 + 3] = 255; bg.putImageData(im, 0, 0); } // no hairlines of grass between two layers
     const [out, g] = canvas(W, H);
-    if (o.shadow !== 0 && !o.fly && !o.fx) { const [s, sg] = canvas(W, H); sg.filter = "blur(1.2px)"; sg.globalAlpha = .85; sg.drawImage(dark, 0, 0); g.drawImage(s, 0, 0); }
+    if (o.shadow !== 0 && !o.fly && !o.fx) { const [s, sg] = canvas(W, H); sg.filter = "blur(1.2px)"; sg.globalAlpha = .85; sg.drawImage(bug ? bug.shade : dark, 0, 0); g.drawImage(s, 0, 0); }
     let halo; if (o.glow) { const [test, col, r, k] = GLOWS[o.glow], [c, cg] = canvas(W, H), im = bg.getImageData(0, 0, W, H), d = im.data; for (let i = 0; i < d.length; i += 4) d[i + 3] = d[i + 3] > 60 && test(d[i], d[i + 1], d[i + 2]) ? 255 : 0; cg.putImageData(im, 0, 0); cg.globalCompositeOperation = "source-in"; cg.fillStyle = col; cg.fillRect(0, 0, W, H); halo = () => { g.filter = `blur(${r}px)`; for (let s = k; s > 0; s--) { g.globalAlpha = Math.min(1, s); g.drawImage(c, 0, 0); } g.filter = "none"; g.globalAlpha = 1; }; halo(); }
-    g.drawImage(body, 0, 0); if (halo && o.glow !== "spirit") { g.globalCompositeOperation = "lighter"; halo(); g.globalCompositeOperation = "source-over"; }
+    if (bug) g.drawImage(bug.back, 0, 0); g.drawImage(body, 0, 0); if (bug) g.drawImage(bug.front, 0, 0); if (halo && o.glow !== "spirit") { g.globalCompositeOperation = "lighter"; halo(); g.globalCompositeOperation = "source-over"; }
     if (o.under) { const [a, b, c, e] = o.under; g.globalCompositeOperation = "destination-out"; g.beginPath(); g.moveTo(L + a, T + b); g.lineTo(L + c, T + e); g.lineTo(L + c, H); g.lineTo(L + a, H); g.fill(); g.globalCompositeOperation = "source-over"; }
     const fin = g.getImageData(0, 0, W, H), d = fin.data, cut = o.cut || 8; if (!o.fx) { for (let i = 3; i < d.length; i += 4) if (d[i] < 250) d[i] = Math.round(d[i] / 8) * 8; g.putImageData(fin, 0, 0); } // see-through parts in a few steps: much smaller files
     let x0 = W, y0 = H, x1 = -1, y1 = -1, cx = 0, cy = 0, n = 0;
@@ -144,11 +164,11 @@ const sheets = {}; // name -> { images: { name: file }, frames: [...], info: (in
 const sheet = (name, make) => sheets[name] = make;
 async function cut(p, an, dirs, key, o, grp, J, pick) { // the frames of one animation
   const a = await anim(p), A = a.a[an]; for (const [k, f] of Object.entries(a.images)) if (Object.values(A.f).some(v => v[0] === k)) J.images[p + "|" + k] = await find(f);
-  const n = pick ? pick.length : new Set(Object.keys(A.f).map(k => k.split(",")[1])).size; for (const [d, dk] of dirs) for (let i = 0; i < n; i++) { const f = A.f[d + "," + (pick ? pick[i] : i)]; J.frames.push([key(dk, i), [[p + "|" + f[0], ...f.slice(1)]], o, grp]); } return { n, ms: A.ms };
+  const n = pick ? pick.length : new Set(Object.keys(A.f).map(k => k.split(",")[1])).size; for (const [d, dk] of dirs) for (let i = 0; i < n; i++) { const f = A.f[d + "," + (pick ? pick[i] : i)]; J.frames.push([key(dk, i), [[p + "|" + f[0], ...f.slice(1)]], o.bug ? { ...o, bug: { ...o.bug, dir: d, i, n, die: an === "die" } } : o, grp]); } return { n, ms: A.ms };
 }
 const all8 = DIRS.map((_, d) => [d, d]);
 for (const [k, f] of Object.entries(FOES)) sheet("f-" + k, async J => {
-  const o = { look: f.look, glow: f.glow, shadow: f.shadow, scale: f.scale }, p = "enemies/" + f.from, ms = f.ms || [], run = await cut(p, f.run || "run", all8, (d, i) => `f-${k}-${d}-${i}`, o, 0, J), atk = f.atk && await cut(p, f.atk, all8, (d, i) => `a-${k}-${d}-${i}`, o, 1, J, (f.pick || {}).atk), die = (await anim(p)).a.die && await cut(p, "die", all8, (d, i) => `d-${k}-${d}-${i}`, o, 2, J, (f.pick || {}).die);
+  const o = { look: f.bug ? "raw" : f.look, glow: f.glow, shadow: f.shadow, scale: f.scale, bug: f.bug }, p = "enemies/" + f.from, ms = f.ms || [], run = await cut(p, f.run || "run", all8, (d, i) => `f-${k}-${d}-${i}`, o, 0, J), atk = f.atk && await cut(p, f.atk, all8, (d, i) => `a-${k}-${d}-${i}`, o, 1, J, (f.pick || {}).atk), die = (await anim(p)).a.die && await cut(p, "die", all8, (d, i) => `d-${k}-${d}-${i}`, o, 2, J, (f.pick || {}).die);
   J.info = ["foes", k, { name: f.name, dirs: 8, run: run.n, runMs: Math.max(500, ms[0] || run.ms), ...(die ? { die: die.n, dieMs: ms[1] || die.ms } : {}), ...(atk ? { atk: atk.n, atkMs: ms[2] || atk.ms } : {}), px: f.px }];
 });
 for (const [id, h] of Object.entries(HEROES)) for (const g of ["m", "f"]) sheet(`h-${id}-${g}`, async J => {
