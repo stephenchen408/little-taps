@@ -102,6 +102,16 @@ report = []
 PHONEMES = {"hi:little": "hˈaɪ lˈuːkə!"}  # Luka = "LOO-kuh", not "LUH-kuh"
 
 
+# The engine reads "lives" and "live" like "nine lives" (lˈaɪvz). In the app's lines they are the verb ("The fish lives
+# in the ocean", "Where does it live?"), which rhymes with "gives". Skip it where "lives" is the noun (2 lives, your lives).
+def fixed_phonemes(text):
+    if not re.search(r"\blives?\b", text, re.I) or re.search(r"\b(\d+|one|two|three|nine|extra|more|your|my|our|their|lost|lose|save|saved)\s+lives\b|\blives (left|lost)\b", text, re.I):
+        return None
+    ph = kokoro.tokenizer.phonemize(text, "en-us")
+    fixed = re.sub(r"lˈaɪv(z?)", r"lˈɪv\1", ph)
+    return fixed if fixed != ph else None
+
+
 def clip_for(key, text):
     if key in PHONEMES:
         f = cache / f"ph_{hashlib.sha1(f'{VOICE}|{SPEED}|{PHONEMES[key]}'.encode()).hexdigest()[:16]}.npy"
@@ -110,6 +120,13 @@ def clip_for(key, text):
         np.save(f, a)
         return a
     if len(text.split()) > 2:
+        fix = fixed_phonemes(text)
+        if fix:
+            f = cache / f"ph_{hashlib.sha1(f'{VOICE}|{SPEED}|{fix}'.encode()).hexdigest()[:16]}.npy"
+            if f.exists(): return np.load(f)
+            a = finish(kokoro.create(fix, voice=VOICE, speed=SPEED, lang="en-us", is_phonemes=True)[0])
+            np.save(f, a)
+            return a
         # Sentences: said as written.
         h = hashlib.sha1(f"v2|{VOICE}|{SPEED}|{text}".encode()).hexdigest()[:16]
         f = cache / f"{h}.npy"
