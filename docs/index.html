@@ -690,6 +690,22 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .cmds, .runrow { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .cbtn, .rbtn { width: calc(var(--btn) * 1.1); height: calc(var(--btn) * 1.1); border: 4px solid var(--ink); border-radius: 18px; background: var(--paper); box-shadow: 0 4px 0 var(--ink); font-size: calc(var(--btn) * .5); padding: 0; line-height: 1; }
 .rbtn.go { background: var(--leaf); }
+/* Luka's Robot: arrows in a cross (up on top), no turning arrow on the robot, one tap = one step at first */
+.robo.kid .bot .dir { display: none; }
+.robo.kid .cmds { display: grid; grid-template-columns: repeat(3, auto); grid-template-areas: ". u ." "l . r" ". d ."; gap: 6px; justify-content: center; }
+.robo.kid .cbtn { width: calc(var(--btn) * 1.2); height: calc(var(--btn) * 1.2); font-size: calc(var(--btn) * .62); }
+.robo.kid .cbtn.dU { grid-area: u; } .robo.kid .cbtn.dR { grid-area: r; } .robo.kid .cbtn.dD { grid-area: d; } .robo.kid .cbtn.dL { grid-area: l; }
+.robo.step .prog, .robo.step .runrow { display: none; }
+.robo.locked .cbtn:not(.hint), .robo.locked .rbtn { opacity: .45; }
+.cbtn.on { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.cbtn.hint { background: var(--sun); animation: cglow 1s ease-in-out infinite; }
+@keyframes cglow { 0%, 100% { box-shadow: 0 4px 0 var(--ink), 0 0 0 0 rgba(255,212,59,.95); } 60% { box-shadow: 0 4px 0 var(--ink), 0 0 0 14px rgba(255,212,59,0); } }
+.pblk.bad { border-color: var(--tomato); box-shadow: 0 0 0 4px var(--tomato); }
+.rcell { position: relative; }
+.rcell.rdot::after { content: ""; position: absolute; inset: 0; margin: auto; width: 30%; height: 30%; border-radius: 50%; background: #FFD43B; border: 3px solid var(--ink); animation: rdot 1.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .18s); }
+@keyframes rdot { 0%, 100% { transform: scale(.75); } 50% { transform: scale(1.15); } }
+.hand.rhand { transition: transform .45s ease; }
+.hand.rhand.press { animation: handtap .4s ease-in-out 1; }
 .cbtn:active, .rbtn:active, .key:active, .bigbtn:active, .ansbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 
 /* ---------- Balance ---------- */
@@ -1484,6 +1500,8 @@ window.LT = (() => {
     "Program the robot to reach the star!","Tap the arrows to plan the path, then press play.","Now the robot can turn. Forward moves the way it is facing.",
     "Bump! There's a rock in the way.","Oops! The robot went off the board.","The robot didn't reach the star. Try again!","Collect all the gems, then reach the star!",
     "Perfect! Three stars!","Can you use fewer blocks?","forward","turn left","turn right","up","down","left","right",
+    "Get the robot to the star!","Watch me!","Tap an arrow. The robot goes that way!","The robot goes","That way goes away from the star.","Follow the dots to the star!",
+    "Tap the arrow that points","This arrow went the wrong way.","Here the robot needed to go","Add more arrows to reach the star!","Now plan the whole path, then press play!","I tap the arrows, then press play.",
     // Balance
     "Keep the scale balanced!","Tap an apple next to the box. The same comes off the other side.","Now the box is alone!","How many apples is the box worth?",
     "Split the apples into equal groups, one for each box.","How many apples is each box worth?","The box is worth","Each box is worth","Keep the box! Take apples from the box side.",
@@ -2275,7 +2293,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "45 (Dec 19, Luka: no Animals game, no guessing in Numbers and Letters; \"lives\" said right)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "46 (Dec 19, Luka's Robot: up, down, left and right arrows, a demo, help after a miss)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -3093,7 +3111,7 @@ const COACH = {
   shapes: { g: "drag", line: "Put each shape in its hole!", from: ".piece:not(.done)", to: ".holes" },
   pairs: { g: "tap", line: "Tap two cards to find a match.", from: ".card" },
   paint: { g: "drag", line: "Draw with your finger!", from: [.3, .3], to: [.7, .55] },
-  robot: { g: "tap", line: "Tap the arrows to plan the path, then press play.", from: ".cbtn" },
+  robot: { g: "tap", line: "Tap the arrows to plan the path, then press play.", from: ".cbtn", big: true }, // Luka's Robot has its own demo
   balance: { g: "tap", line: "Tap an apple next to the box. The same comes off the other side.", from: '[data-side="L"] .un' },
   times: { g: "tap", line: "Type the answer, then press check.", from: ".pad" },
   words: { g: "tap", line: "Tap a letter in the word, then tap the new letter.", from: ".wt" },
@@ -3114,7 +3132,7 @@ const COACH = {
   runner: { g: "drag", line: "Drag to steer. Go through the best gates!", from: [.3, .75], to: [.7, .75], once: true },
 };
 function startCoach(id, gameEl) {
-  const c = COACH[id]; if (!c) return;
+  const c = COACH[id]; if (!c || (c.big && !PRO)) return;
   const hand = document.createElement("div");
   hand.className = "hand"; hand.textContent = "👆"; hand.hidden = true; gameEl.appendChild(hand);
   let idle = 0, shows = 0, done = false;
@@ -5747,13 +5765,20 @@ function robotBest(moves, absolute, d0) {
   return blocks;
 }
 function gameRobot(root, tools) {
-  tools.innerHTML = '<div class="chip"></div>';
+  // Luka (not PRO): arrows that point the way (up, down, left, right), never "turn left". At first each tap moves the robot one
+  // square; from level 4 he plans the whole path and presses play. A hand shows how; a miss gets dots to the star, and after a
+  // second miss the arrow to tap glows. (The parent, Dec 19: "turn left or right and going forward is too hard".)
+  const KID = !PRO;
+  tools.innerHTML = '<div class="chip"></div>' + (KID ? '<button class="tool big" data-show aria-label="Show me how">👆</button>' : "");
   root.innerHTML = `<div class="field robo"><div class="rwrap"><div class="rboard"></div><div class="bot"><span class="face">🤖</span><span class="dir">▲</span></div></div>
     <div class="rside"><div class="prog" aria-label="Your program"></div><div class="cmds"></div>
     <div class="runrow"><button class="rbtn" data-act="undo" aria-label="Remove last step">⌫</button><button class="rbtn" data-act="clear" aria-label="Clear program">🗑️</button><button class="rbtn go" data-act="run" aria-label="Run program">▶️</button></div></div></div>`;
   const field = root.firstChild, wrapEl = $(".rwrap", field), board = $(".rboard", field), botEl = $(".bot", field), progEl = $(".prog", field), cmdsEl = $(".cmds", field);
+  const hand = document.createElement("div"); hand.className = "hand rhand"; hand.textContent = "👆"; hand.hidden = true; root.appendChild(hand);
   let level = levelOf("robot"), L = null, prog = [], running = false, pos = null, gems = new Set(), cs = 40;
-  const MAXB = 10;
+  let dist = null, step1 = false, misses = 0, here = 0, busy = false, helped = false, demoed = false, idleT = 0;
+  if (KID && store.get("robotEasy") !== 1) { store.set("robotEasy", 1); level = 1; setLevel("robot", 1); } // the old levels used turns: start over
+  const MAXB = 10, gone = () => !field.isConnected;
   function gen() {
     const N = level <= 2 ? 5 : level <= 6 ? 6 : 7, absolute = level <= 3, want = Math.min(N * N - 6, 3 + level * 2);
     for (let tries = 0; tries < 400; tries++) {
@@ -5779,10 +5804,47 @@ function gameRobot(root, tools) {
     }
     return null;
   }
+  // Luka's boards: a straight line first, then an L, then a few bends and rocks. The path only ever goes one way across and one
+  // way up or down, so it is always a shortest way to the star.
+  function genKid() {
+    const N = level <= 2 ? 4 : level <= 5 ? 5 : 6;
+    const segs = level === 1 ? 1 : level === 2 ? 2 : level === 3 ? ri(2, 3) : level === 4 ? ri(1, 2) : level === 5 ? 2 : level === 6 ? ri(2, 3) : ri(3, 4);
+    const [lo, hi] = level === 1 ? [2, 3] : level === 2 ? [3, 4] : level === 3 ? [4, 5] : level <= 5 ? [2, 5] : [3, 7];
+    for (let tries = 0; tries < 800; tries++) {
+      const h = pick([1, 3]), v = pick([0, 2]), first = Math.random() < .5 ? h : v, other = first === h ? v : h;
+      const dirs = range(0, segs - 1).map(i => i % 2 ? other : first), lens = dirs.map(() => ri(1, segs === 1 ? 3 : 2)), total = lens.reduce((a, b) => a + b, 0);
+      if (total < lo || total > hi) continue;
+      let x = ri(0, N - 1), y = ri(0, N - 1); const sx = x, sy = y, path = new Set([x + "," + y]), moves = [];
+      let ok = true;
+      dirs.forEach((d, i) => { for (let s = 0; s < lens[i]; s++) { x += DX[d]; y += DY[d]; if (x < 0 || y < 0 || x >= N || y >= N) ok = false; path.add(x + "," + y); moves.push(d); } });
+      if (!ok) continue;
+      const rocks = new Set(), free = [];
+      for (let yy = 0; yy < N; yy++) for (let xx = 0; xx < N; xx++) if (!path.has(xx + "," + yy)) free.push(xx + "," + yy);
+      if (level >= 3) shuffle(free).slice(0, level >= 6 ? ri(3, 5) : ri(1, 3)).forEach(k => rocks.add(k));
+      return { N, absolute: true, start: { x: sx, y: sy, d: moves[0] }, star: [x, y], rocks, gems: new Set(), best: robotBest(moves, true, 0) };
+    }
+    return null;
+  }
+  // How many steps each square is from the star (around the rocks).
+  function distances() {
+    const N = L.N, d = Array.from({ length: N }, () => Array(N).fill(Infinity)), q = [L.star]; d[L.star[1]][L.star[0]] = 0;
+    while (q.length) { const [x, y] = q.shift(); for (let k = 0; k < 4; k++) { const ax = x + DX[k], ay = y + DY[k]; if (ax < 0 || ay < 0 || ax >= N || ay >= N || L.rocks.has(ax + "," + ay) || d[ay][ax] <= d[y][x] + 1) continue; d[ay][ax] = d[y][x] + 1; q.push([ax, ay]); } }
+    return d;
+  }
+  const inside = (x, y) => x >= 0 && y >= 0 && x < L.N && y < L.N;
+  const goodDir = (p, prefer) => { const ok = k => { const ax = p.x + DX[k], ay = p.y + DY[k]; return inside(ax, ay) && dist[ay][ax] === dist[p.y][p.x] - 1; }; return prefer != null && ok(prefer) ? prefer : [0, 1, 2, 3].find(ok); };
+  const NAME = k => ABS_CMDS.find(a => a[3] === k)[2], CODE = k => ABS_CMDS.find(a => a[3] === k)[0];
+  const clearDots = () => board.querySelectorAll(".rdot").forEach(c => c.classList.remove("rdot"));
+  function showDots(p) { // a dotted trail from the robot to the star
+    clearDots(); let x = p.x, y = p.y, k = p.d;
+    for (let i = 0; i < 40 && dist[y][x] > 0; i++) { k = goodDir({ x, y }, k); if (k == null) break; x += DX[k]; y += DY[k]; if (dist[y][x] > 0) { const c = board.querySelector(`[data-k="${x},${y}"]`); if (c) { c.classList.add("rdot"); c.style.setProperty("--i", i); } } }
+  }
+  const glow = k => cmdsEl.querySelectorAll(".cbtn").forEach(b => b.classList.toggle("hint", k != null && b.dataset.c === CODE(k)));
+  function armIdle() { clearTimeout(idleT); if (!KID) return; idleT = later(() => { if (busy || running || gone()) return; showDots(pos); say("Follow the dots to the star!"); }, 15000); }
   function layout() {
     const W = field.clientWidth - 24, H = field.clientHeight - 24, land = W > H * 1.1;
     field.classList.toggle("land", land);
-    const bs = Math.floor(land ? Math.min(H, W * .55) : Math.min(W, H * .56));
+    const bs = Math.floor(land ? Math.min(H, W * .55) : Math.min(W, H * (KID ? .5 : .56)));
     cs = (bs - 6) / L.N;
     wrapEl.style.width = wrapEl.style.height = bs + "px";
     field.style.setProperty("--cs", cs + "px");
@@ -5809,7 +5871,7 @@ function gameRobot(root, tools) {
       const cmd = (L.absolute ? ABS_CMDS : REL_CMDS).find(c => c[0] === b.c), el = document.createElement("button");
       el.className = "pblk"; el.innerHTML = `${cmd[1]}${b.n > 1 ? `<b>×${b.n}</b>` : ""}`;
       el.setAttribute("aria-label", `${cmd[2]} ${b.n} times, tap to remove`);
-      el.addEventListener("click", () => { if (running) return; prog.splice(i, 1); sfx.tap(); drawProg(); });
+      el.addEventListener("click", () => { if (running || busy) return; prog.splice(i, 1); sfx.tap(); drawProg(); });
       progEl.appendChild(el);
     });
   }
@@ -5817,15 +5879,16 @@ function gameRobot(root, tools) {
     cmdsEl.innerHTML = "";
     (L.absolute ? ABS_CMDS : REL_CMDS).forEach(([c, icon, name]) => {
       const b = document.createElement("button");
-      b.className = "cbtn"; b.textContent = icon; b.setAttribute("aria-label", name);
+      b.className = "cbtn d" + c; b.dataset.c = c; b.textContent = icon; b.setAttribute("aria-label", name);
       b.addEventListener("click", () => {
-        if (running) return;
+        if (running || busy) return;
+        if (step1) return tapKid(c);
         const last = prog[prog.length - 1];
         // Tapping the same arrow again makes a repeat block (×2, ×3...) instead of a new block.
         if (last && last.c === c && last.n < 9) last.n++;
         else if (prog.length < MAXB) prog.push({ c, n: 1 });
         else { sfx.boop(); return; }
-        sfx.tap(); say(name); drawProg();
+        sfx.tap(); say(name); drawProg(); armIdle();
       });
       cmdsEl.appendChild(b);
     });
@@ -5834,31 +5897,109 @@ function gameRobot(root, tools) {
     running = false; pos = { ...L.start }; gems = new Set(L.gems);
     drawBoard(); placeBot(false); botEl.classList.remove("wiggle");
   }
-  function newLevel() {
-    L = gen();
-    if (!L) { level = Math.max(1, level - 1); L = gen(); }
-    levelChip(tools, level, ` · best ${L.best} blocks`);
+  function newLevel(noDemo) {
+    L = KID ? genKid() : gen();
+    if (!L) { level = Math.max(1, level - 1); L = KID ? genKid() : gen(); }
+    step1 = KID && level <= 3; misses = 0; here = 0; busy = false; helped = false; hand.hidden = true;
+    field.classList.toggle("kid", KID); field.classList.toggle("step", step1); field.classList.remove("locked");
+    levelChip(tools, level, KID ? "" : ` · best ${L.best} blocks`);
+    if (KID) dist = distances();
     prog = []; reset(); layout(); drawCmds(); drawProg();
+    if (KID) {
+      if (!demoed && level <= 5 && noDemo !== true) { demoed = true; busy = true; later(() => demo(true), 700); return; }
+      say(step1 ? "Get the robot to the star!" : "Now plan the whole path, then press play!"); armIdle(); return;
+    }
     if (level === 4 && !L.absolute) say("Now the robot can turn. Forward moves the way it is facing.");
     else say(level <= 1 ? "Tap the arrows to plan the path, then press play." : "Program the robot to reach the star!");
   }
+  // Luka, one square per tap: a right step moves the robot; a wrong one shows what happened, then how to get there.
+  async function tapKid(c) {
+    const k = ABS_CMDS.find(a => a[0] === c)[3], nx = pos.x + DX[k], ny = pos.y + DY[k], off = !inside(nx, ny), rock = !off && L.rocks.has(nx + "," + ny);
+    clearTimeout(idleT);
+    if (!off && !rock && dist[ny][nx] === dist[pos.y][pos.x] - 1) {
+      here = 0; clearDots(); glow(null); pos = { x: nx, y: ny, d: k }; placeBot(); sfx.note(Math.max(1, 8 - dist[ny][nx])); say(NAME(k));
+      if (!dist[ny][nx]) { running = true; later(win, 500); } else armIdle();
+      return;
+    }
+    misses++; here++; busy = true; field.classList.add("locked");
+    if (off || rock) { replay(botEl, "wiggle"); sfx.boop(); }
+    else { const back = { ...pos }; pos = { x: nx, y: ny, d: k }; placeBot(); sfx.boop(); await sleepMs(550); if (gone()) return; pos = back; placeBot(); }
+    await helpKid(k, off, rock, { ...pos });
+  }
+  // Luka's plan went wrong at step si: the robot stops there and that block turns red.
+  async function kidFail(si, k, off, rock, short) {
+    misses++; here++; busy = true; running = false; field.classList.add("locked");
+    if (si != null) { let n = 0; const bi = prog.findIndex(b => (n += b.n) > si), el = progEl.children[bi]; if (el) el.classList.add("bad"); }
+    if (short) sfx.boop();
+    else if (off || rock) { replay(botEl, "wiggle"); sfx.boop(); }
+    else { const back = { ...pos }; pos = { x: pos.x + DX[k], y: pos.y + DY[k], d: k }; placeBot(); sfx.boop(); await sleepMs(550); if (gone()) return; pos = back; placeBot(); }
+    await helpKid(k, off, rock, { ...pos }, short);
+  }
+  async function helpKid(k, off, rock, from, short) { // what went wrong, then dots to the star; after a second miss, the arrow to tap glows
+    const what = short ? ["Add more arrows to reach the star!"] : off ? ["Oops! The robot went off the board."] : rock ? ["Bump! There's a rock in the way."]
+      : step1 ? ["That's", NAME(k), P(.25), "That way goes away from the star."] : ["This arrow went the wrong way."];
+    await sleepMs(speak(...what) + 250); if (gone()) return;
+    showDots(from); await sleepMs(speak("Follow the dots to the star!") + 300); if (gone()) return;
+    if (here >= 2) { const g = goodDir(from, from.d); glow(g); await sleepMs(speak(step1 ? "Tap the arrow that points" : "Here the robot needed to go", NAME(g)) + 200); if (gone()) return; }
+    busy = false; field.classList.remove("locked"); armIdle();
+  }
+  // The hand shows how: one tap at a time (the robot goes that way), or a whole plan and then play.
+  async function demo(auto) {
+    busy = true; clearTimeout(idleT); glow(null); clearDots();
+    const btn = k => cmdsEl.querySelector(`[data-c="${CODE(k)}"]`);
+    const tapEl = async el => {
+      const g = root.getBoundingClientRect(), r = el.getBoundingClientRect();
+      hand.style.setProperty("--x0", r.left - g.left + r.width / 2 - 24 + "px"); hand.style.setProperty("--y0", r.top - g.top + r.height / 2 - 8 + "px");
+      if (hand.hidden) { hand.style.transition = "none"; hand.hidden = false; void hand.offsetWidth; hand.style.transition = ""; await sleepMs(250); } else await sleepMs(550);
+      replay(hand, "press"); el.classList.add("on"); await sleepMs(300); el.classList.remove("on");
+    };
+    const walk = p => { const out = []; while (dist[p.y][p.x] > 0) { const k = goodDir(p, p.d); out.push(k); p = { x: p.x + DX[k], y: p.y + DY[k], d: k }; } return out; };
+    if (step1) {
+      const start = { ...pos }, n = auto && level === 1 ? Math.min(2, dist[pos.y][pos.x] - 1) || 1 : 1;
+      await sleepMs(speak("Watch me!", P(.2), "Tap an arrow. The robot goes that way!") + 200); if (gone()) return;
+      for (let i = 0; i < n; i++) {
+        const k = goodDir(pos, pos.d); await tapEl(btn(k)); if (gone()) return;
+        pos = { x: pos.x + DX[k], y: pos.y + DY[k], d: k }; placeBot(); sfx.note(3 + i);
+        await sleepMs(speak("The robot goes", NAME(k)) + 250); if (gone()) return;
+      }
+      hand.hidden = true;
+      if (!auto) { helped = true; if (!dist[pos.y][pos.x]) { running = true; return later(win, 400); } busy = false; armIdle(); return; }
+      await sleepMs(300); pos = start; placeBot(); await sleepMs(500); if (gone()) return;
+      await sleepMs(speak("Your turn!", P(.2), "Get the robot to the star!") * .8); if (gone()) return;
+      busy = false; armIdle(); return;
+    }
+    const path = walk({ ...L.start }); pos = { ...L.start }; placeBot(false); prog = []; drawProg();
+    await sleepMs(speak("Watch me!", P(.2), "I tap the arrows, then press play.") + 200); if (gone()) return;
+    for (const k of path) {
+      await tapEl(btn(k)); if (gone()) return;
+      const last = prog[prog.length - 1]; if (last && last.c === CODE(k)) last.n++; else prog.push({ c: CODE(k), n: 1 }); drawProg(); say(NAME(k)); await sleepMs(350); if (gone()) return;
+    }
+    await tapEl($("[data-act=run]", field)); hand.hidden = true; if (gone()) return;
+    for (const k of path) { pos = { x: pos.x + DX[k], y: pos.y + DY[k], d: k }; placeBot(); sfx.note(Math.min(10, 3 + path.indexOf(k))); await sleepMs(400); if (gone()) return; }
+    sfx.yay(); await sleepMs(speak("Your turn!") + 300); if (gone()) return;
+    if (auto) { busy = false; return newLevel(true); }
+    helped = true; prog = []; reset(); drawProg(); busy = false; say("Now plan the whole path, then press play!"); armIdle();
+  }
   function run() {
-    if (running || !prog.length) { if (!prog.length) say("Tap the arrows to plan the path, then press play."); return; }
-    running = true; reset(); running = true;
+    if (running || busy || !prog.length) { if (!prog.length && !running && !busy) say("Tap the arrows to plan the path, then press play."); return; }
+    running = true; reset(); running = true; clearDots(); glow(null); clearTimeout(idleT);
     const steps = prog.flatMap(b => Array(b.n).fill(b.c));
     let i = 0;
     const fail = (line) => { sfx.boop(); replay(botEl, "wiggle"); say(line); later(reset, 1700); };
     const step = () => {
+      if (gone()) return;
       if (i >= steps.length) {
         const atStar = pos.x === L.star[0] && pos.y === L.star[1];
         if (atStar && !gems.size) return win();
+        if (KID) return kidFail(null, null, false, false, true);
         return fail(atStar ? "Collect all the gems, then reach the star!" : "The robot didn't reach the star. Try again!");
       }
       const c = steps[i++];
       if (c === "TL" || c === "TR") { pos.d = (pos.d + (c === "TL" ? 3 : 1)) % 4; placeBot(); sfx.flip(); return later(step, 380); }
       const d = L.absolute ? ABS_CMDS.find(a => a[0] === c)[3] : pos.d;
-      pos.d = d;
       const nx = pos.x + DX[d], ny = pos.y + DY[d];
+      if (KID) { const off = !inside(nx, ny), rock = !off && L.rocks.has(nx + "," + ny); if (off || rock || dist[ny][nx] !== dist[pos.y][pos.x] - 1) return kidFail(i - 1, d, off, rock); }
+      pos.d = d;
       if (nx < 0 || ny < 0 || nx >= L.N || ny >= L.N) { placeBot(); return fail("Oops! The robot went off the board."); }
       if (L.rocks.has(nx + "," + ny)) { placeBot(); return fail("Bump! There's a rock in the way."); }
       pos.x = nx; pos.y = ny; placeBot(); sfx.note(Math.min(10, i));
@@ -5869,6 +6010,14 @@ function gameRobot(root, tools) {
     later(step, 250);
   }
   function win() {
+    clearTimeout(idleT); glow(null); clearDots(); busy = true;
+    if (KID) { // Luka: stars for no misses; two good wins (at most one miss each) move him up a level
+      const stars = misses === 0 && !helped ? 3 : misses <= 1 ? 2 : 1, st = store.get("robotKid", null), n = st && st.lv === level ? st.n : 0, good = misses <= 1;
+      sfx.yay(); celebrate(); floatUp(field, field.clientWidth / 2, field.clientHeight / 2, "⭐".repeat(stars));
+      say(stars === 3 ? "Perfect! Three stars!" : "You did it!");
+      if (good && n + 1 >= 2) { level++; setLevel("robot", level); store.set("robotKid", { lv: level, n: 0 }); } else store.set("robotKid", { lv: level, n: good ? n + 1 : n });
+      later(() => reward(null, newLevel), 2600); return;
+    }
     const used = prog.length, stars = used <= L.best ? 3 : used <= L.best + 2 ? 2 : 1;
     sfx.yay(); celebrate(); floatUp(field, field.clientWidth / 2, field.clientHeight / 2, "⭐".repeat(stars));
     say(stars === 3 ? "Perfect! Three stars!" : ["You did it!", "Can you use fewer blocks?"]);
@@ -5876,10 +6025,13 @@ function gameRobot(root, tools) {
     later(() => reward(null, newLevel), 2600);
   }
   $("[data-act=run]", field).addEventListener("click", run);
-  $("[data-act=undo]", field).addEventListener("click", () => { if (running || !prog.length) return; const last = prog[prog.length - 1]; if (--last.n <= 0) prog.pop(); sfx.tap(); drawProg(); });
-  $("[data-act=clear]", field).addEventListener("click", () => { if (running) return; prog = []; sfx.swish(); drawProg(); });
+  $("[data-act=undo]", field).addEventListener("click", () => { if (running || busy || !prog.length) return; const last = prog[prog.length - 1]; if (--last.n <= 0) prog.pop(); sfx.tap(); drawProg(); });
+  $("[data-act=clear]", field).addEventListener("click", () => { if (running || busy) return; prog = []; sfx.swish(); drawProg(); });
+  const show = $("[data-show]", tools); if (show) show.addEventListener("click", () => { if (!running && !busy) demo(false); });
   newLevel();
   onWin("resize", layout);
+  if (window.__debug) window.__debug.robot = () => ({ level, step1, misses, here, busy, running, pos: { ...pos }, star: L.star, N: L.N, rocks: [...L.rocks], dist: dist && dist[pos.y][pos.x], right: dist ? goodDir(pos, pos.d) : null, prog: prog.map(b => b.c + b.n),
+    path: dist ? (p => { const out = []; while (dist[p.y][p.x] > 0) { const k = goodDir(p, p.d); out.push(CODE(k)); p = { x: p.x + DX[k], y: p.y + DY[k], d: k }; } return out; })({ ...L.start }) : null });
 }
 
 /* ---------- Balance: keep the scale level to find what is in the box (early algebra) ---------- */
@@ -10336,7 +10488,7 @@ function summary(p) {
 // Notes from Claude to the parents. Updated in the code each time we work on the app together.
 const CLAUDE_NOTES = {
   all: [["Dec 12", "Opened from the home screen, the app no longer slides under the clock, and the plain strip at the bottom is gone. On phones, the top buttons and game names no longer get cut off. If everything looks small, Safari's page zoom for this site is below 100%: open iPad or iPhone Settings, Apps, Safari, Page Zoom, set it to 100%, then close and reopen the app."], ["Dec 6", "Wrong answers now teach instead of telling. The first miss gets a hint and another try: if it looks like a slip (off by one, a carrying or borrowing slip, swapped digits, the wrong sign, stopping after the first step), the hint points at exactly that; otherwise it's a tip about the concept. The wrong choice is crossed out. A second miss shows how to solve it, worked through (column adding with carrying, subtracting with borrowing, multiplying by tens and ones, dividing by multiplying back), plus the idea to remember. Only the first try counts in the record. Brain breaks also catch guessing: answering faster than the question could be read shows a 'Slow down!' warning, and every guess after that adds a question. Levels now follow each kid's real accuracy: Enzo moves up after 2 right in a row, Keira and Luka after 3; anyone moves up when 9 of their last 10 at a level were right, and down after 2 misses in a row or when fewer than half of the last 6 were right. Learn-game levels need few misses to move up (Keira 2, Enzo and Luka 3) and drop a level after a lot."], ["Nov 26", "Welcome to the parent dashboard. How we'll work together: the app records every answer and adapts on its own (harder after two right in a row, easier after misses, and it favors weak topics). I write notes and recommendations here. You pick choices below and leave me messages. When we work on the app, tap “Copy report for Claude” on each device the kids use and paste it into our chat. I'll review their answers, score their proficiency and update the curriculum."]],
-  little: [["Dec 19", "The Animals game is gone from Luka's Play menu, so he no longer gets any animal questions. His Numbers and Letters games now work like his brain breaks: a wrong answer grays out the choices, he watches the number or letter being written (with blocks to count, or a picture that starts with the letter), then tries the same question again, and the one he missed comes back next. The voice also says \"lives\" right now (rhymes with \"gives\")."], ["Dec 17", "Luka's brain breaks (and his questions in Towers and Duel) are only letters and numbers now: no more animal sounds. When he picks a wrong answer, the answers gray out and he watches the letter or number being written, stroke by stroke. A letter comes with a picture that starts with it (Moon starts with M!), a number with blocks he counts along with (ten, eleven, twelve). Then the same question comes back with the answers mixed up. The letter or number he missed comes back as the next question, with the one he mixed it up with among the choices, and again in later breaks until he gets it right twice. There is also a new question, Find the letter M."], ["Dec 17", "A brain break can't be skipped any more. Going home and opening another game, or any tile, even the sticker book, brings the same break back first, right where he left it, and the game starts after it. This works for all three kids. The letter F is now said as F: the voice used to spell it out as E, F, F."], ["Dec 12", "Dragons are only on your side in Towers now. The flying boss is a Wasp Queen (a Bat Queen in the painted art), and the small flyers that looked like blue dragons are giant wasps. They are exactly as strong as before."], ["Dec 12", "Luka picks his hero at the start of Towers now, and can be a soldier or a dragon. His towers show a big gold number and an Upgrade button, and can grow three more levels with crowns. He meets a few new monsters. If the castle keeps falling, it quietly gets easier."], ["Dec 12", "Trace has a new last step. After tracing a letter or number, Luka writes it by himself on blank lines, in any stroke order, and the app works out whether it looks right. It is forgiving (wobbly, slanted or stretched is fine). If it doesn't look like the letter, he sees the letter underneath and tries once more, and after the second try he always moves on. Once he has written a letter by himself, the step-by-step demo is skipped for it; the eyes button brings it back. How his writing goes shows up under Writing in the report. His sticker book also has 33 new 3D stickers (dinosaurs, a wolf, a volcano, a motorcycle and more)."], ["Dec 12", "Luka wanted Towers to be harder. He now plays on an open field like his brother and sister: crowds of monsters run at the castle from a magic gate, and his towers are walls that steer them. He has five towers, his own hero (tap the ground to move him), ten waves, a Minotaur King and a dragon. The castle can fall now, but then he just tries that wave again with extra gold. Sounds and words are still read aloud."], ["Dec 11", "Luka asked for Towers, so he has his own version in the Arcade tab: a ready-made road to the castle, three towers to put on the grass, tap a tower to make it stronger, and a meteor button. Six short waves, and his castle can't fall. Before each wave there's one of his questions (numbers 11 to 20, letters or animals), read aloud, for bonus gold; it's logged as 'tower defense'."], ["Dec 6", "Luka: you asked for numbers above 10 and no spelling yet. His number questions (brain breaks, the Numbers game and boss battles) now stay at 11 to 20: find the number, what's missing, bigger or smaller, tens and ones. After each sticker he gets Letter time instead of spelling: big and little letter, words that start with its sound, and a beginning-sound picture. Every letter keeps coming around, and missed ones come back sooner."], ["Nov 26", "Luka: brain breaks are numbers to 10, letters and animal sounds, all read aloud, with at most 2 extra questions after misses. I'm watching number recognition 1–10, letter names and beginning sounds. When those are steady (80%+), next is counting objects and numbers to 20."]],
+  little: [["Dec 19", "Robot is easier for Luka: the arrows point where the robot goes (up, down, left, right), with no turning. He starts over at level 1, where each tap moves the robot one square, starting with a straight line to the star. From level 4 he plans the whole path and presses play. A hand shows him how each time he opens Robot (up to level 5), and the 👆 button shows him again. When he goes the wrong way, the robot shows what happened, dots show the way to the star, and after a second miss the right arrow glows and the voice names it. Two good games (at most one miss) move him up a level."], ["Dec 19", "The Animals game is gone from Luka's Play menu, so he no longer gets any animal questions. His Numbers and Letters games now work like his brain breaks: a wrong answer grays out the choices, he watches the number or letter being written (with blocks to count, or a picture that starts with the letter), then tries the same question again, and the one he missed comes back next. The voice also says \"lives\" right now (rhymes with \"gives\")."], ["Dec 17", "Luka's brain breaks (and his questions in Towers and Duel) are only letters and numbers now: no more animal sounds. When he picks a wrong answer, the answers gray out and he watches the letter or number being written, stroke by stroke. A letter comes with a picture that starts with it (Moon starts with M!), a number with blocks he counts along with (ten, eleven, twelve). Then the same question comes back with the answers mixed up. The letter or number he missed comes back as the next question, with the one he mixed it up with among the choices, and again in later breaks until he gets it right twice. There is also a new question, Find the letter M."], ["Dec 17", "A brain break can't be skipped any more. Going home and opening another game, or any tile, even the sticker book, brings the same break back first, right where he left it, and the game starts after it. This works for all three kids. The letter F is now said as F: the voice used to spell it out as E, F, F."], ["Dec 12", "Dragons are only on your side in Towers now. The flying boss is a Wasp Queen (a Bat Queen in the painted art), and the small flyers that looked like blue dragons are giant wasps. They are exactly as strong as before."], ["Dec 12", "Luka picks his hero at the start of Towers now, and can be a soldier or a dragon. His towers show a big gold number and an Upgrade button, and can grow three more levels with crowns. He meets a few new monsters. If the castle keeps falling, it quietly gets easier."], ["Dec 12", "Trace has a new last step. After tracing a letter or number, Luka writes it by himself on blank lines, in any stroke order, and the app works out whether it looks right. It is forgiving (wobbly, slanted or stretched is fine). If it doesn't look like the letter, he sees the letter underneath and tries once more, and after the second try he always moves on. Once he has written a letter by himself, the step-by-step demo is skipped for it; the eyes button brings it back. How his writing goes shows up under Writing in the report. His sticker book also has 33 new 3D stickers (dinosaurs, a wolf, a volcano, a motorcycle and more)."], ["Dec 12", "Luka wanted Towers to be harder. He now plays on an open field like his brother and sister: crowds of monsters run at the castle from a magic gate, and his towers are walls that steer them. He has five towers, his own hero (tap the ground to move him), ten waves, a Minotaur King and a dragon. The castle can fall now, but then he just tries that wave again with extra gold. Sounds and words are still read aloud."], ["Dec 11", "Luka asked for Towers, so he has his own version in the Arcade tab: a ready-made road to the castle, three towers to put on the grass, tap a tower to make it stronger, and a meteor button. Six short waves, and his castle can't fall. Before each wave there's one of his questions (numbers 11 to 20, letters or animals), read aloud, for bonus gold; it's logged as 'tower defense'."], ["Dec 6", "Luka: you asked for numbers above 10 and no spelling yet. His number questions (brain breaks, the Numbers game and boss battles) now stay at 11 to 20: find the number, what's missing, bigger or smaller, tens and ones. After each sticker he gets Letter time instead of spelling: big and little letter, words that start with its sound, and a beginning-sound picture. Every letter keeps coming around, and missed ones come back sooner."], ["Nov 26", "Luka: brain breaks are numbers to 10, letters and animal sounds, all read aloud, with at most 2 extra questions after misses. I'm watching number recognition 1–10, letter names and beginning sounds. When those are steady (80%+), next is counting objects and numbers to 20."]],
   big: [["Dec 18", "Towers now has Enzo's own hero design, which he planned with Claude: heroes have a life bar, monsters that get close hit them, a hero whose life runs out comes back at the castle after 20 seconds, a second hero joins after wave 5, and you tap a hero, then tap where it should go. Heroes heal between waves for now. It is a playtest: ask Enzo what felt too hard, too easy or too slow, and he can tune it with Claude. It is only in Enzo's game for now, because in test games it made Keira's Towers much harder."], ["Dec 12", "Dragons are only on your side in Towers now. The flying boss is a Wasp Queen (a Bat Queen in the painted art), and the small flyers that looked like blue dragons are giant wasps. They are exactly as strong as before."], ["Dec 12", "When a math problem has to be explained to Enzo, he now gets one just like it right away with the steps laid out, then one on his own, then a check the next day. It works in every game, including the bonus questions in Towers. Until now the same kind almost never came back after a miss (2 times out of 57). Explanations show one step at a time, so he can't skip ahead. He has scratch paper on every math problem now, with undo and a Show me button, and when he keeps missing the same kind, the app writes out an example by hand and then opens the pad for his turn. His repeat misses so far: sharing as a fraction (he flips 4/7 to 7/4), adding fractions with different bottoms (he adds the bottoms too), two-digit multiplying (often off by exactly 10), money problems (he stops after the first step) and primes. The Practicing list below shows where he is on each one."], ["Dec 12", "Towers is a real strategy game now. Monsters come out of the mist all along the field and can't be hurt at the gate, so camping at the entrance no longer works: he needs walls (5 gold each) to make a long maze, and the sign counts the steps. Every monster blocks some towers and is weak to others. Enzo isn't told which: he sees blocked and super! in the fight and a report after the wave, and he gets a tip only after the same monster has beaten him three times. New: gold, interest and an Upgrade button above the towers, Master levels, a screen to pick a hero (now also a soldier and a dragon), six new monsters, three new towers (Ballista, Poison, Gold Mine), hidden combos to find, and an endless mode after wave 20. It gets a little easier after a loss and harder after a win."], ["Dec 12", "33 new 3D stickers to win. Seven of them are also gear for boss battles: a T-rex, mammoth, wolf or eagle as a buddy, a boomerang and a boxing glove as weapons, and a royal crown. The sticker book now scrolls, with bigger stickers and his own at the top."], ["Dec 12", "Towers is rebuilt to play like the Warcraft maps you remember. There is no drawn road any more: swarms pour out of a gate and find their own way across an open field, so his towers are walls and the skill is leaving one gap and stacking power there. He has a hero (the class he picked for boss battles) that he sends around the field; it levels up and he picks the upgrades. Four bosses: a Minotaur King, a giant beetle with armor, a dragon that flies over walls, and a Skeleton King who calls up more monsters. The book button explains every tower, specialty and monster and how to use or beat it, and a card pops up the first time he meets something new. The palette button switches between 3D and painted art. In test games, a player who builds funnels wins with about half the hearts left, and one who scatters towers usually loses between wave 15 and 20."], ["Dec 12", "New stickers: Enzo and Keira just see the word and hear it once. No more letter-by-letter out loud."], ["Dec 11", "Towers is more strategic now (you asked, remembering the old Warcraft tower defense maps). Damage types: knights' armor and ghosts mean he has to mix in Lightning and Magic, not just arrows and cannons. A scouting report shows the next wave and what beats it. Saved gold earns 10% interest each wave (capped at 40), so spend-or-save is a real choice and a little percent practice. A War Drum tower powers up its neighbors, so where towers go matters. At ★3 each tower picks one of two specialties (Sniper or Volley, Mortar or Fire, and so on). He can also pick what each tower aims at, and there's a meteor spell on a cooldown. New monsters: fast wolves, healing shamans, ghosts and a dragon boss, over 20 waves. Night falls in the middle waves and the towers light up."], ["Dec 6", "New: Towers, a tower defense game for Enzo and Keira (Arcade tab). Towers are also walls, so they build a maze and the monsters walk the long way. Five towers with special powers and upgrades, flyers that ignore the maze, armored knights and a troll boss. Before each wave there's one question at their level for bonus gold (logged as 'tower defense')."], ["Dec 6", "Enzo said bosses were too easy, so bosses are now real battles. He builds a hero and equips gear he has won (weapons hit harder, a shield blocks, helmets add hearts, a buddy hits on combos, a potion heals). Wrong answers and slow ones (30 seconds) let the boss hit back, and the boss can win. Boss questions use his current level, not the world's starting level."], ["Nov 26", "Enzo: starts at NYS 3rd-grade content and moves up to 4th and 5th grade as he gets questions right. I'm watching multi-digit multiplication, fractions, word problems and reading inference. Goal: a steady 80%+ at 4th-grade level, then 5th-grade fractions and decimals."]],
   keira: [["Dec 12", "Dragons are only on your side in Towers now. The flying boss is a Wasp Queen (a Bat Queen in the painted art), and the small flyers that looked like blue dragons are giant wasps. They are exactly as strong as before."], ["Dec 12", "Towers has walls for building mazes, a gold bar with interest, upgrades, new heroes (a soldier and a dragon too), new monsters and three new towers. Keira's monsters are easier than Enzo's, and unlike him she is told what beats each one. Her scratch paper has a Show me button that writes out an example like her problem."], ["Dec 12", "Her scratch paper pen is much smoother now, more like real ink. There is an undo button that also brings back a page cleared by accident. With an Apple Pencil, pressing harder makes a thicker line and a hand resting on the screen is ignored. She also has 33 new 3D stickers to win, and some of them are gear for boss battles."], ["Dec 12", "Towers is all new (see the note for Enzo). Keira's monsters are about a quarter weaker than his, and her hero starts as a girl; she can change the hero in the first wave by tapping the hero's picture."], ["Dec 12", "Keira asked not to hear every letter said out loud when she wins a sticker. Now she and Enzo just see the word and hear its name once, then spell it on their own; letters aren't spoken as they tap them either. Luka's Letter time is unchanged."], ["Dec 11", "Keira asked to change her pen color on the scratch paper: it now has 10 colors and a thick or thin pen, and it remembers her last choice."], ["Dec 6", "Keira: multi-step math now comes with a Work it out panel. The problem is split into labeled steps (for example, Step 1: 6 books at $8 each, then Step 2: add the bookmark). She types each step's answer on a number pad, and it carries into the next step, so she still does every calculation but doesn't have to hold it all in her head. Big division is done by taking out a big chunk first (the partial-quotients method schools use), and 2-digit multiplying by tens and ones. A step missed twice shows its answer so she doesn't get stuck; those answers show in the report as 'worked it out in steps' and count as needing help. Every math question also has a ✏️ Scratch paper button: a full-screen grid sheet to write on."], ["Dec 6", "Keira: boss battles now have a fight timer; hers is 50 seconds per question (Enzo's is 30), since the harder problems take her longer. Reading questions get extra time."], ["Nov 26", "Keira: starts at NYS 5th-grade level with extra word problems (your request). Word problems cover the 5th-grade test types: multi-step money, fractions with unlike denominators, fraction of a number, volume, unit conversions, remainders. I'll look at which types she misses and adjust. Reading: main idea, theme, inference and figurative language."]],
 };
