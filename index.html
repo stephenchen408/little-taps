@@ -193,7 +193,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .tdpop button { padding: 7px 10px; border: 3px solid var(--ink); border-radius: 999px; font-weight: 800; font-size: calc(1 * var(--u)); background: linear-gradient(#fff6c2, #ffd84d); box-shadow: 0 3px 0 var(--ink); }
 .tdpop .tdsell { background: #fff; } .tdpop button:disabled { opacity: .45; }
 .tdq { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: rgba(23,58,94,.45); }
-.tdq .tdcard { flex: 0 1 calc(600px * var(--z)); min-height: 0; height: auto; max-width: calc(560px * var(--z)); width: 100%; }
+.tdq .tdcard { flex: 0 1 calc(600px * var(--z)); min-height: 0; height: auto; max-width: calc(560px * var(--z)); width: 100%; } .tdread .tdq .tdcard { flex-basis: 100%; max-width: calc(760px * var(--z)); }
 .tdchip { white-space: nowrap; font-size: clamp(.78rem, 3.1vw, 1.05rem); }
 .tdspeed.on { background: var(--sun); }
 .tdmeteor { position: relative; overflow: hidden; } .tdmeteor.on { background: #ffb347; animation: glow 1s ease-in-out infinite; }
@@ -889,12 +889,27 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .rectq .rw { left: 50%; top: 100%; transform: translate(-50%, 4px); }
 .rectq .rh { left: 100%; top: 50%; transform: translate(8px, -50%); }
 
-.passage { max-height: 100%; overflow: auto; padding: 10px 14px; background: rgba(255,255,255,.9); border: 3px solid var(--ink); border-radius: 16px; text-align: left; touch-action: pan-y; }
-.passage b { display: block; font-size: 1.1rem; margin-bottom: 4px; }
-.passage p { margin: 0; font-weight: 600; line-height: 1.4; font-size: clamp(.95rem, 3.8vw, 1.2rem); }
+/* Reading passages (the parent, Dec 20: bigger text, and it has to scroll). Sizes grow with Safari page zoom (--z); the passage takes the room and the answers stay as small as they need to be. */
+.pwrap { position: relative; width: 100%; max-height: 100%; min-height: 0; display: flex; flex-direction: column; }
+.passage { flex: 0 1 auto; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 10px 16px; background: rgba(255,255,255,.94); border: 3px solid var(--ink); border-radius: 16px; text-align: left; touch-action: pan-y; }
+.passage b { display: block; font-size: clamp(calc(1.05rem * var(--z)), 4.4vw, calc(1.3rem * var(--z))); margin-bottom: 6px; }
+.passage p { margin: 0; font-weight: 600; line-height: 1.5; font-size: clamp(calc(1.08rem * var(--z)), 4.7vw, calc(1.45rem * var(--z))); }
+.pwrap.more .passage p { padding-bottom: calc(2.2rem * var(--z)); }
+.pmore { position: absolute; left: 3px; right: 3px; bottom: 3px; padding: calc(22px * var(--z)) 8px calc(7px * var(--z)); border: 0; border-radius: 0 0 13px 13px; background: linear-gradient(rgba(255,255,255,0), #fff 55%); color: #b0432a; font-weight: 800; font-size: clamp(calc(.85rem * var(--z)), 3.7vw, calc(1.05rem * var(--z))); transition: opacity .25s; }
+.pwrap:not(.more) .pmore { opacity: 0; pointer-events: none; }
+.pmore i { display: inline-block; font-style: normal; animation: pnudge 1.1s ease-in-out infinite; }
+@keyframes pnudge { 50% { transform: translateY(3px); } }
+.reading .pbody { align-items: flex-start; }
 .reading .prompt { flex: 1 1 60%; } .reading .choices { flex: 1 1 40%; gap: 8px; }
-.reading .choice { box-shadow: 0 4px 0 var(--ink); border-radius: 16px; }
-.choice.long span { font-size: clamp(.9rem, 3.5vw, 1.2rem); white-space: normal; line-height: 1.2; color: var(--ink); -webkit-text-stroke: 0; padding: 4px 10px; text-align: center; }
+.reading:not(.land) > .prompt, .reading .gbody:not(.land) > .prompt { flex: 1 1 auto; }
+.reading:not(.land) > .choices, .reading .gbody:not(.land) > .choices { flex: 0 0 auto; grid-auto-rows: auto; }
+.reading .choice { min-height: calc(48px * var(--z)); box-shadow: 0 4px 0 var(--ink); border-radius: 16px; container-type: normal; } /* the answer grows to fit two lines */
+.reading .choice span { font-size: clamp(calc(.98rem * var(--z)), 4.1vw, calc(1.25rem * var(--z))); white-space: normal; line-height: 1.25; color: var(--ink); -webkit-text-stroke: 0; padding: calc(8px * var(--z)) 12px; text-align: center; }
+.gbody.rscroll { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
+.gbody.rscroll > .prompt, .gbody.rscroll > .choices, .rscroll .pbody { flex: none; container-type: normal; } .rscroll .pwrap { max-height: none; } .rscroll .passage { overflow: visible; } .rscroll .qtext { order: 2; }
+.gate:has(> .gcard > .gbody.reading) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); } .gate .gcard:has(> .gbody.reading) { width: min(100%, calc(720px * var(--z))); height: min(100%, calc(900px * var(--z))); }
+.reading .qtext { font-size: clamp(calc(1.1rem * var(--z)), 4.8vw, calc(1.6rem * var(--z))); }
+.choice.long span { font-size: clamp(calc(.98rem * var(--z)), 4.1vw, calc(1.25rem * var(--z))); white-space: normal; line-height: 1.25; color: var(--ink); -webkit-text-stroke: 0; padding: calc(8px * var(--z)) 12px; text-align: center; }
 .choice.word span { white-space: normal; }
 
 /* ---------- Curriculum worlds, bosses, level bar in games ---------- */
@@ -2389,7 +2404,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "50 (Dec 19, Towers: questions pay more, Enzo's Barracks; science passages; Claude's practice plans)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "51 (Dec 20, bigger reading passages that scroll)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -3319,8 +3334,8 @@ function openGate(onDone, opts = {}) {
   const setLvl = v => { if (boss) return drawPips(); const up = v > lvl; lvl = Math.max(floorOf(track), v); store.set("skill." + track, lvl); drawPips(); replay(lvEl, "hop"); if (up) tone(880, { d: .12, v: .1, type: "triangle", to: 1320 }); };
   function layout() {
     const k = wrap.children.length, land = body.clientWidth > body.clientHeight * 1.1;
-    body.classList.toggle("land", land);
-    wrap.style.gridTemplateColumns = `repeat(${k === 2 ? 2 : land ? (k === 4 ? 2 : k) : (k === 3 ? 1 : 2)}, 1fr)`;
+    body.classList.toggle("land", land); const long = round && round.kind === "long";
+    wrap.style.gridTemplateColumns = `repeat(${long ? 1 : k === 2 ? 2 : land ? (k === 4 ? 2 : k) : (k === 3 ? 1 : 2)}, 1fr)`; readFit(body, long, land);
     if (round && round.relayout) round.relayout(promptEl);
   }
   // Guessing: a wrong answer faster than the question could be read. The first one gets a warning; each one after that adds a question.
@@ -3522,7 +3537,18 @@ function showPrompt(promptEl, round) {
   const text = PRO && !/class="wp"/.test(round.prompt) ? askText(round.ask) : "";
   promptEl.classList.toggle("withq", !!text); const tag = round._redo ? `<div class="redotag">${REDO_TAG[round._redo]}</div>` : "";
   promptEl.innerHTML = text ? `<div class="qtext">${text.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</div><div class="pbody">${round.prompt}</div>` : round.prompt; if (tag) promptEl.insertAdjacentHTML("afterbegin", tag);
+  promptEl.querySelectorAll(".passage").forEach(passageCue); const gb = promptEl.closest(".gbody"); if (gb) gb.scrollTop = 0;
 }
+// A passage that doesn't fit scrolls; a "read more" button at the bottom says so (iPads hide scroll bars) and scrolls it for you.
+function passageCue(p) {
+  const w = document.createElement("div"), b = document.createElement("button"); w.className = "pwrap"; p.replaceWith(w); w.append(p, b);
+  b.className = "pmore"; b.type = "button"; b.innerHTML = "<i>⬇</i> Scroll down to read more";
+  const check = () => { if (p.isConnected) w.classList.toggle("more", p.scrollHeight - p.clientHeight - p.scrollTop > 8); else ro.disconnect(); }, ro = new ResizeObserver(check);
+  ro.observe(p); p.addEventListener("scroll", check, { passive: true }); requestAnimationFrame(check); if (document.fonts) document.fonts.ready.then(check);
+  b.addEventListener("click", e => { e.stopPropagation(); p.scrollBy({ top: p.clientHeight * .7, behavior: "smooth" }); });
+}
+// A passage on a phone-sized card: the whole card scrolls like a page (passage, then the question right above the answers) instead of a tiny box.
+function readFit(body, long, land) { const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1; body.classList.toggle("rscroll", !!long && !land && body.clientHeight / z < 640); }
 // ---------- Work it out: multi-step problems one step at a time, plus scratch paper ----------
 // For Enzo it comes right after an explanation, on a similar problem (see "Learning from misses"). For players listed here (the parent asked on Dec 6 for Keira, who finds multi-step mental math frustrating), a problem that has steps
 // shows a "Work it out" panel in place of the answer buttons. She types the result of each step on a number pad; each result carries
@@ -9142,7 +9168,8 @@ function gameTowers(root, tools) {
     });
     if (round.relayout) round.relayout(promptEl);
     const k = wrap.children.length, bl = body.clientWidth > body.clientHeight * 1.1, long = round.kind === "long"; body.classList.toggle("land", bl); body.classList.toggle("reading", long);
-    wrap.style.gridTemplateColumns = `repeat(${long && !bl ? 1 : k === 2 ? 2 : bl ? (k === 4 ? 2 : k) : (k === 3 ? 1 : 2)}, 1fr)`; // a passage: on a phone, the answers go in one column under it
+    wrap.style.gridTemplateColumns = `repeat(${long ? 1 : k === 2 ? 2 : bl ? (k === 4 ? 2 : k) : (k === 3 ? 1 : 2)}, 1fr)`; // a passage: the answers go in one column (beside it on a wide screen, under it on a phone)
+    readFit(body, long, bl);
     stepify(round, wrap, promptEl, track);
     later(() => wrap.querySelectorAll(".choice").forEach(x => x.classList.remove("wait")), LITTLE ? 700 : Math.min(2500, Math.max(1000, askText(round.ask).length * 30)));
     let solved = false;
@@ -11320,8 +11347,8 @@ function openBattle(unit, onDone) {
   function layout() {
     ov.classList.toggle("land", ov.clientWidth > ov.clientHeight * 1.15);
     const k = wrap.children.length, land = body.clientWidth > body.clientHeight * 1.1;
-    body.classList.toggle("land", land);
-    wrap.style.gridTemplateColumns = `repeat(${k === 2 ? 2 : land ? (k === 4 ? 2 : k) : (k === 3 ? 1 : 2)}, 1fr)`;
+    body.classList.toggle("land", land); const long = round && round.kind === "long";
+    wrap.style.gridTemplateColumns = `repeat(${long ? 1 : k === 2 ? 2 : land ? (k === 4 ? 2 : k) : (k === 3 ? 1 : 2)}, 1fr)`; readFit(body, long, land);
     if (round && round.relayout) round.relayout(promptEl);
   }
   window.addEventListener("resize", layout);
