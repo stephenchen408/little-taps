@@ -3,13 +3,15 @@
 // Each file has a fingerprint: on an update, files that didn't change are copied from the old cache, so only new ones are downloaded.
 const CACHE = "little-taps-__VERSION__";
 const FILES = __FILES__; // { path: fingerprint }
+const LAZY = __LAZY__; // big files saved only when first used (see fetch below); an update keeps the ones already saved if they did not change
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE), old = await Promise.all((await caches.keys()).filter(k => k.startsWith("little-taps-") && k !== CACHE).map(async k => { const c = await caches.open(k), m = await c.match("__files"); return m ? [c, await m.json()] : null; }));
     const todo = []; for (const [f, h] of Object.entries(FILES)) { let hit = null; for (const o of old) if (!hit && o && o[1][f] === h && f !== "./") hit = await o[0].match(f); if (hit) await cache.put(f, hit); else todo.push(f); }
     for (let i = 0; i < todo.length; i += 6) await Promise.all(todo.slice(i, i + 6).map(async f => { const r = await fetch(f, { cache: "no-cache" }); if (!r.ok) throw new Error(f); await cache.put(f, r); }));
-    await cache.put("__files", new Response(JSON.stringify(FILES))); await self.skipWaiting();
+    for (const [f, h] of Object.entries(LAZY)) for (const o of old) if (o && o[1][f] === h) { const hit = await o[0].match(f); if (hit) { await cache.put(f, hit); break; } }
+    await cache.put("__files", new Response(JSON.stringify({ ...FILES, ...LAZY }))); await self.skipWaiting();
   })());
 });
 

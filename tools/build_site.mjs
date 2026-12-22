@@ -47,15 +47,17 @@ copy(path.join("site", "manifest.webmanifest"), "manifest.webmanifest");
 // Pictures and sounds made ahead of time (art/painted, art/real, sfx).
 const extra = []; const walk = d => { if (!fs.existsSync(path.join(root, d))) return; fs.mkdirSync(path.join(out, d), { recursive: true }); for (const f of fs.readdirSync(path.join(root, d), { withFileTypes: true })) { const p = d + "/" + f.name; if (f.isDirectory()) walk(p); else { copy(p, p); extra.push(p); } } };
 walk("art"); walk("sfx");
+// Big files only the Punch game needs (body tracker, songs): saved the first time they are used, not at install.
+const pre = extra.length; walk("camera"); walk("music"); const later = extra.splice(pre), LAZY = later.filter(f => f !== "music/index.json"); if (later.length > LAZY.length) extra.push("music/index.json");
 
 const files = ["./", "manifest.webmanifest",
   ...fs.readdirSync(path.join(out, "icons")).map(f => "icons/" + f),
   ...fs.readdirSync(path.join(out, "voice")).map(f => "voice/" + f), ...extra];
-const version = crypto.createHash("sha1").update(head + body + files.map(f => {
+const version = crypto.createHash("sha1").update(head + body + [...files, ...LAZY].map(f => {
   const p = path.join(out, f === "./" ? "index.html" : f); return fs.statSync(p).size + f;
 }).join()).digest("hex").slice(0, 10);
-const prints = Object.fromEntries(files.map(f => [f, f === "./" ? version : crypto.createHash("sha1").update(fs.readFileSync(path.join(out, f))).digest("hex").slice(0, 8)]));
-const sw = fs.readFileSync(path.join(root, "site", "sw.js"), "utf8").replace(/__VERSION__/g, version).replace(/__FILES__/g, JSON.stringify(prints));
+const prints = list => Object.fromEntries(list.map(f => [f, f === "./" ? version : crypto.createHash("sha1").update(fs.readFileSync(path.join(out, f))).digest("hex").slice(0, 8)]));
+const sw = fs.readFileSync(path.join(root, "site", "sw.js"), "utf8").replace(/__VERSION__/g, version).replace(/__FILES__/g, JSON.stringify(prints(files))).replace(/__LAZY__/g, JSON.stringify(prints(LAZY)));
 fs.writeFileSync(path.join(out, "sw.js"), sw);
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
-console.log(`built docs/ (version ${version}, ${files.length} cached files)`);
+console.log(`built docs/ (version ${version}, ${files.length} cached files, ${LAZY.length} saved on first use)`);

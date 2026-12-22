@@ -1,0 +1,100 @@
+{
+ "marker": 0.2,
+ "songs": [
+  {
+   "id": "sky-jump",
+   "name": "Sky Jump",
+   "em": "🚀",
+   "file": "sky-jump.mp3",
+   "bpm": 124,
+   "beat0": 0.5,
+   "bars": 32
+  },
+  {
+   "id": "stadium-stomp",
+   "name": "Stadium Stomp",
+   "em": "🏟️",
+   "file": "stadium-stomp.mp3",
+   "bpm": 100,
+   "beat0": 0.5,
+   "bars": 32
+  },
+  {
+   "id": "fresh-kicks",
+   "name": "Fresh Kicks",
+   "em": "👟",
+   "file": "fresh-kicks.mp3",
+   "bpm": 96,
+   "beat0": 0.5,
+   "bars": 32
+  },
+  {
+   "id": "robo-funk",
+   "name": "Robo Funk",
+   "em": "🤖",
+   "file": "robo-funk.mp3",
+   "bpm": 112,
+   "beat0": 0.5,
+   "bars": 32
+  },
+  {
+   "id": "island-bounce",
+   "name": "Island Bounce",
+   "em": "🏝️",
+   "file": "island-bounce.mp3",
+   "bpm": 104,
+   "beat0": 0.5,
+   "bars": 32
+  },
+  {
+   "id": "groove",
+   "name": "The Groove",
+   "em": "🕺",
+   "file": "groove.mp3",
+   "bpm": 110,
+   "beat0": 0.5,
+   "bars": 32,
+   "credit": "“Can't Resist the Groove” by Umplix, CC0 1.0"
+  },
+  {
+   "id": "party",
+   "name": "Party Time",
+   "em": "🎉",
+   "file": "party.mp3",
+   "bpm": 117,
+   "beat0": 0.5,
+   "bars": 28,
+   "credit": "“Who Likes to Party” by Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  {
+   "id": "carnival",
+   "name": "Carnival",
+   "em": "🥁",
+   "file": "carnival.mp3",
+   "bpm": 130,
+   "beat0": 0.5,
+   "bars": 40,
+   "credit": "“Lagoa v2” by Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  {
+   "id": "destiny",
+   "name": "Rock Hero",
+   "em": "🎸",
+   "file": "destiny.mp3",
+   "bpm": 127,
+   "beat0": 0.5,
+   "bars": 32,
+   "credit": "“Unchained Destiny” by nene, CC0 1.0"
+  },
+  {
+   "id": "utopia",
+   "name": "Laser Lights",
+   "em": "✨",
+   "file": "utopia.mp3",
+   "bpm": 127,
+   "beat0": 0.5,
+   "bars": 32,
+   "credit": "“Lost Utopia” by Tricks & Traps, CC0 1.0"
+  }
+ ]
+}
