@@ -559,7 +559,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .one { width: 7.6cqmin; height: 7.6cqmin; border: 2px solid var(--ink); border-radius: 3px; background: var(--sun); }
 .eq { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 .grp { display: flex; flex-wrap: wrap; justify-content: center; max-width: calc(var(--ps) * 3.4); font-size: var(--ps); line-height: 1.1; border: 3px dashed rgba(23,58,94,.3); border-radius: 16px; padding: 4px; }
-.grp i { font-style: normal; position: relative; }
+.grp i { font-style: normal; position: relative; } .grp.cnt { max-width: calc(var(--ps) * 7.4); gap: 2px 6px; border: 0; }
 .grp i.gone { opacity: .4; }
 .grp i.gone::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; color: #E0402F; font-weight: 800; font-size: .9em; }
 .op { font-size: calc(var(--ps) * 1.1); font-weight: 800; }
@@ -798,6 +798,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .eyedot { animation: eyedot 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; } @keyframes eyedot { to { transform: scale(1.45); } }
 .pkhow { flex-wrap: wrap; justify-content: center; } .pkeye { flex-basis: 100%; padding: 0 0 calc(4px * var(--z)); }
 .pkgo { padding: calc(10px * var(--z)) calc(34px * var(--z)); border: 4px solid var(--ink); border-radius: calc(18px * var(--z)); background: linear-gradient(#7BE08A, #3FB65A); color: #fff; font-size: 1.5em; font-weight: 800; -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; box-shadow: 0 5px 0 var(--ink); } .pkgo:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.pkend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(8px * var(--z)) calc(18px * var(--z)); position: sticky; bottom: 0; z-index: 1; width: 100%; padding: calc(4px * var(--z)) 0; } .pkcard.intro, .pkend { background: #FFFDF6; } .pkend .pktunes { width: auto; }
 .pklink { border: 0; background: none; padding: calc(10px * var(--z)); font-weight: 700; font-size: .95em; text-decoration: underline; color: var(--ink); }
 .pkprog { width: 80%; height: calc(18px * var(--z)); border: 3px solid var(--ink); border-radius: 99px; background: #fff; overflow: hidden; } .pkprog i { display: block; height: 100%; width: 0; background: var(--sun); transition: width .2s; }
 .pkbar { position: absolute; z-index: 4; left: 50%; bottom: calc(10px * var(--z) + var(--sab) + var(--gap)); transform: translateX(-50%); width: max-content; max-width: 96%; display: flex; align-items: center; gap: calc(12px * var(--z)); padding: calc(9px * var(--z)) calc(14px * var(--z)); background: rgba(255,253,246,.96); border: 4px solid var(--ink); border-radius: calc(20px * var(--z)); box-shadow: 0 4px 0 var(--ink); font-size: calc(1rem * var(--z)); } .pkbar b { display: block; font-size: 1.2em; line-height: 1.15; } .pkbar small { font-weight: 600; font-size: .9em; }
@@ -1404,7 +1405,7 @@ window.LT = (() => {
   const PUNCH_PHRASES = ["Punch","High!","Middle!","Low!","Round 1!","Round 2!","Round 3!","Your arms need a rest. Come back later!","Punch! Get your gloves on!","Punch! Ask a grown-up to help you set up.","Is the box on the bag?","Tap the punching bag!",
     "Stand by the bag so I can see you!","You're ready!","Punch the high box!","Punch the middle box!","Punch the low box!","Shake out your arms!","Mega punch! Get ready!","Punch!","Knockout!","Great round! Take a rest.","Breathe in","and breathe out.",
     "Power-up question!","Punch the answer!","Fire fists! Double points!","Lightning fists! Every third punch calls down lightning!","Giant gloves! The boxes are bigger!","Star shield! A miss can't break your streak!","Gold rush! More gold stars!",
-    "Workout done! Great job!","You earned a new belt!","Now let your arms rest.","Step back into the picture!","Where is the camera? Tap the right picture."];
+    "Workout done! Great job!","You earned a new belt!","Now let your arms rest.","Step back into the picture!","Where is the camera? Tap the right picture.","How many do you see?","Punch the high ring!","Punch the low ring!","Punch with your left hand!","Now punch with your right hand!","Now a hook. Swing your left fist around, like a big hug!","Now a hook with your right hand!","Great round! Punch the bag when you're ready.","Punch the bag to keep going!","Giant gloves! The rings are bigger!","Round 4!","Round 5!","Round 6!","Round 7!","Round 8!","Round 9!"];
   const TOWER_PHRASES = ["Towers", "Build towers to make a maze!", "Here they come!", "Wave complete!", "Bonus gold!", "Oh no! The castle fell.", "You can't block the path!",
     "Not enough gold.", "Upgraded!", "You got a second hero!", "Tap the ground. Your heroes run there!", "Boss wave!", "You defended the kingdom!", "Arrow", "Cannon", "Ice", "Lightning", "Magic", "Pick a tower, then tap the grass to build it.",
     "War Drum", "Meteor!", "Tap a tower to make it stronger!", "Sniper", "Volley", "Mortar", "Fire", "Blizzard", "Deep Freeze", "Storm", "Thunder", "Arcane", "Seeker", "Tap the ground to move your hero!", "Pick your hero!", "Knight", "Ninja", "Viking", "Wizard", "Soldier", "Dragon", "Tap a tower to upgrade it!", "Master tower!", "You earned interest!", "You found something!", "Wall", "Turn your phone the other way!", "Let's try that wave again!", "Your hero leveled up!"];
@@ -2440,7 +2441,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "53 (Dec 23, Punch: choose where the camera is)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "54 (Dec 23, Punch: gloves slide to the bag on the beat)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -2988,7 +2989,7 @@ function conceptOf(r, track) {
   if (k0 === "Find the word") return "Sight words";
   if (k0.startsWith("What number is this?")) return "Tens and ones";
   if (k0 === "Which number is smaller?" || k0 === "Which number is bigger?") return "Bigger and smaller";
-  if (has("Which letter is missing?")) return "Alphabet order";
+  if (has("Which letter is missing?") || (has("What comes next?") && /^[A-Z]$/.test(k0))) return "Alphabet order"; if (k0 === "How many do you see?") return "Counting"; if (k0 === "What comes next?") return "Counting order";
   if (k0.startsWith("Look at the pattern")) return "Patterns";
   if (has("How many altogether?")) return "Adding";
   if (has("How many are left?")) return "Taking away";
@@ -3069,9 +3070,9 @@ const UNITS = {
     { name: "Numbers 1 to 10", skills: "Find and name the numbers 1 to 10", tracks: { numbers: 1 }, boss: ["numbers"], lv: 1, pass: 3, topics: ["Number recognition", "Counting order"] },
     { name: "Letters A to Z", skills: "Letter names, big and little letters", tracks: { letters: 1 }, boss: ["letters"], lv: 1, pass: 3, topics: ["Big and little letters", "Alphabet order"] },
     { name: "Numbers to 20", skills: "Numbers 11 to 20, what comes next", tracks: { numbers: 2 }, boss: ["numbers"], lv: 2, pass: 3, topics: ["Number recognition", "Counting order", "Bigger and smaller"] },
-    { name: "Beginning sounds", skills: "What letter does a word start with?", tracks: { letters: 2 }, boss: ["letters"], lv: 2, pass: 3, topics: ["Beginning sounds"] },
-    { name: "Counting fun", skills: "Numbers to 50, bigger and smaller, skip counting", tracks: { numbers: 3 }, boss: ["numbers"], lv: 3, pass: 3, topics: ["Bigger and smaller", "Skip counting", "Tens and ones", "Counting order"] },
-    { name: "Super reader", skills: "Rhymes, sight words and letters", tracks: { letters: 3 }, boss: ["letters"], lv: 3, pass: 3, topics: ["Rhymes", "Sight words", "Beginning sounds"] },
+    { name: "Big and little letters", skills: "Every letter, big and little", tracks: { letters: 2 }, boss: ["letters"], lv: 2, pass: 3, topics: ["Letter names", "Big and little letters"] },
+    { name: "Counting fun", skills: "Count things, find numbers, what comes next", tracks: { numbers: 2 }, boss: ["numbers"], lv: 2, pass: 3, topics: ["Number recognition", "Counting", "Counting order"] },
+    { name: "Letter champion", skills: "All the letters, and what comes next", tracks: { letters: 3 }, boss: ["letters"], lv: 3, pass: 3, topics: ["Letter names", "Big and little letters", "Alphabet order"] },
   ],
 };
 // A topic belongs to a unit if it matches a unit topic exactly or as a sub-topic ("Reading" covers "Reading: theme").
@@ -4115,17 +4116,33 @@ const nearNumbers = (n, k, lo, hi) => {
 };
 const seqHTML = items => { const len = Math.max(...items.map(x => String(x).length)); return `<div class="seq" style="--len:${len}">${items.map(x => x === "?" ? '<b class="q">?</b>' : `<b>${x}</b>`).join("")}</div>`; };
 function fillBlank(el, val) { const q = $(".q", el); if (q) { q.textContent = val; q.classList.remove("q"); replay(q, "hop"); } }
+// Luka's numbers move up with him, not with the level: everything he knows, plus the next three he is learning (his own answers say which).
+// A number counts as known when he got it right 3 of the last 4 times (1 to 10: unless he keeps missing it).
+function lukaNumbers() {
+  const last = {}; store.get("log", []).forEach(e => { if (e.k === "numbers" && (e.c === "Number recognition" || e.c === "Counting")) (last[e.a] = last[e.a] || []).push(e.ok ? 1 : 0); });
+  const known = n => { const v = (last[n] || []).slice(-4), r = v.reduce((a, b) => a + b, 0); return n <= 10 ? !(v.length >= 2 && r / v.length < .6) : v.length >= 3 && r >= 3; };
+  const learn = []; let n = 1; for (; n <= 100 && learn.length < 3; n++) if (!known(n)) learn.push(n); return { learn, top: Math.max(10, n - 1), known: range(1, Math.max(10, n - 1)).filter(x => !learn.includes(x)) };
+}
+// Answer choices: the number, the one he mixed it up with, one look-alike, and the rest numbers he knows.
+function lukaChoices(n, k, S, not) {
+  const set = new Set([n]), ok = x => x >= 1 && x <= Math.max(S.top, n) && x !== n; if (not != null && ok(Number(not))) set.add(Number(not)); const like = shuffle([n - 1, n + 1, n > 10 ? n % 10 : n + 10, Number(String(n).split("").reverse().join(""))]).find(x => ok(x) && !set.has(x)); if (like && set.size < k) set.add(like);
+  for (const c of shuffle(S.known)) { if (set.size >= k) break; if (c !== n) set.add(c); } while (set.size < k) set.add(ri(1, 20)); return shuffle([...set]);
+}
 // teach: what Luka's lesson shows after a miss (see lukaLesson). want: the same number again, for a later question (see lukaMiss).
+// Luka: find a number, count things, what comes next. Tens, bigger and smaller, and skip counting wait until he knows 1 to 20.
 function numberRound(level, want) {
-  if (want && want.n != null) { // the same number again, with the one he mixed it up with among the choices
-    const n = want.n, k = level <= 1 ? 3 : 4, set = new Set([n]); if (want.not != null && Number(want.not) !== n) set.add(Number(want.not));
-    for (const c of nearNumbers(n, k + 2, 1, 100)) { if (set.size >= k) break; set.add(c); }
-    return { prompt: EAR, ask: ["Find the number", n], answer: n, choices: shuffle([...set]), right: [n], wrong: c => ["That's", c, "Find", n], teach: { k: "num", n }, want: { n } };
+  const S = lukaNumbers(), find = (n, not) => ({ prompt: EAR, ask: ["Find the number", n], answer: n, choices: lukaChoices(n, 3, S, not), right: [n], wrong: c => ["That's", c, "Find", n], teach: { k: "num", n }, want: { n } });
+  if (want && want.n != null) return find(want.n, want.not);
+  const max = Math.min(100, S.top), k = 4, type = pick(S.top > 23 ? ["find", "find", "find", "count", "seq", "tens", "bigger", "skip"] : ["find", "find", "find", "find", "count", "count", "next"]);
+  if (type === "count") {
+    const n = ri(level <= 1 ? 1 : 3, 10), em = pick(MATH_ITEMS); return { prompt: `<div class="eq"><span class="grp cnt">${`<i>${em}</i>`.repeat(n)}</span></div>`, relayout: el => sizeEq(el, n), ask: ["How many do you see?"], answer: n, choices: lukaChoices(n, 3, S), right: [n], wrong: c => ["That's", c, "Count them all together."], teach: { k: "num", n }, want: { n } };
   }
-  const max = level <= 1 ? 10 : level === 2 ? 20 : level === 3 ? 50 : 100, k = level <= 1 ? 3 : 4;
-  const type = pick(level <= 1 ? ["find", "seq", "find"] : level === 2 ? ["find", "find", "seq", "seq", "bigger", "tens"] : level <= 3 ? ["find", "seq", "tens", "bigger", "skip"] : ["find", "seq", "tens", "tens", "bigger", "skip", "skip"]);
+  if (type === "next") {
+    const a = ri(1, Math.max(4, Math.min(S.top, S.learn[0] || 10) - 3)), seq = [a, a + 1, a + 2, a + 3], ans = a + 3;
+    return { prompt: seqHTML([a, a + 1, a + 2, "?"]), ask: [a, a + 1, a + 2, "What comes next?"], answer: ans, choices: lukaChoices(ans, 3, S, a), right: seq, wrong: c => ["That's", c, "What comes after", a + 2], onRight: el => fillBlank(el, ans), teach: { k: "run", items: seq, p: 3 }, want: { n: ans } };
+  }
   if (type === "tens") {
-    const n = ri(11, Math.min(99, max)), t = Math.floor(n / 10), o = n % 10;
+    const n = ri(11, max), t = Math.floor(n / 10), o = n % 10;
     return {
       prompt: `<div class="b10">${'<i class="ten"></i>'.repeat(t)}${o ? `<span class="ones">${'<i class="one"></i>'.repeat(o)}</span>` : ""}</div>`,
       ask: ["What number is this? Count the tens, then the ones."], answer: n,
@@ -4135,7 +4152,7 @@ function numberRound(level, want) {
     };
   }
   if (type === "bigger") {
-    const a = ri(level === 2 ? 11 : 10, max), b = Math.max(level === 2 ? 10 : 1, Math.min(max, a + pick(level === 2 ? [-1, 1, -2, 2, ri(-6, 6) || 3] : [-10, -1, 1, 10, ri(-25, 25) || 3])));
+    const a = ri(2, max), b = Math.max(1, Math.min(max, a + pick([-10, -5, 5, 10, ri(-12, 12) || 3])));
     if (a === b) return numberRound(level);
     const small = Math.random() < .3, ans = small ? Math.min(a, b) : Math.max(a, b), other = ans === a ? b : a;
     return {
@@ -4145,7 +4162,7 @@ function numberRound(level, want) {
     };
   }
   if (type === "skip") {
-    const step = pick(level <= 3 ? [10, 10, 5, 2] : [10, 5, 2]);
+    const step = pick([10, 10, 5]);
     const start = step * ri(1, step === 10 ? 6 : step === 5 ? 12 : 30), seq = [0, 1, 2, 3].map(i => start + i * step), ans = seq[3];
     const words = { 10: "Count by tens.", 5: "Count by fives.", 2: "Count by twos." }[step];
     return {
@@ -4155,7 +4172,7 @@ function numberRound(level, want) {
     };
   }
   if (type === "seq") {
-    const a = level === 2 ? ri(9, 17) : Math.min(97, Math.random() < .5 ? Math.max(1, ri(1, Math.floor(max / 10)) * 10 - ri(1, 3)) : ri(1, max - 3));
+    const a = ri(1, max - 3);
     const seq = [a, a + 1, a + 2, a + 3], p = ri(1, 3), ans = seq[p], shown = seq.map((x, i) => i === p ? "?" : x);
     return {
       prompt: seqHTML(shown), ask: [...shown.map(x => x === "?" ? "hmm" : x), "Which number is missing?"], answer: ans,
@@ -4163,14 +4180,12 @@ function numberRound(level, want) {
       teach: { k: "run", items: seq, p }, want: { n: ans },
     };
   }
-  const n = ri(level <= 1 ? 1 : 11, max);
-  return { prompt: EAR, ask: ["Find the number", n], answer: n, choices: nearNumbers(n, k, 1, 100), right: [n], wrong: c => ["That's", c, "Find", n], teach: { k: "num", n }, want: { n } };
+  return find(S.learn.length && Math.random() < .6 ? pick(S.learn) : pick(S.known));
 }
 
-/* ---------- Letters ---------- */
+/* ---------- Letters (Luka): their names, big and little, and later what comes next. No rhymes, words or spelling (the parent, Dec 23). ---------- */
 function letterRound(level, want) {
-  const k = level <= 1 ? 3 : 4;
-  const type = want && want.L ? "find" : pick(level <= 1 ? ["find", "starts", "case"] : ["find", "starts", "case", "missing", "rhyme", "sight"]);
+  const k = level <= 1 ? 3 : 4, type = want && want.L ? "find" : pick(level <= 2 ? ["find", "case"] : ["find", "find", "find", "find", "case", "case", "case", "next"]);
   if (type === "find") { // hear a letter's name, find it (little letters from level 2), with look-alikes among the choices
     const L = want && want.L ? want.L.toUpperCase() : pick(LETTERS)[0], lower = want && want.L ? !!want.lower : level > 1 && Math.random() < .4, sh = x => lower ? x.toLowerCase() : x;
     const set = new Set([L]); if (want && want.not && String(want.not).toUpperCase() !== L) set.add(String(want.not).toUpperCase());
@@ -4180,42 +4195,22 @@ function letterRound(level, want) {
     return { prompt: EAR, ask: lower ? ["Find", name(L)] : ["Find the letter", L], answer: sh(L), choices: shuffle([...set]).map(sh), label: name, right: [name(L)],
       wrong: c => ["That's", name(c), "Find", name(L)], teach: { k: "let", L, lower }, want: { L, lower } };
   }
-  if (type === "rhyme") {
-    const gi = ri(0, RHYMES.length - 1), grp = shuffle(RHYMES[gi]), [w, em] = grp[0], match = grp[1];
-    const others = shuffle(RHYMES.filter((_, i) => i !== gi)).slice(0, k - 1).map(g => pick(g));
-    const opts = shuffle([match, ...others]), byEm = Object.fromEntries(opts.map(o => [o[1], o[0]]));
+  if (type === "next") {
+    const i = ri(0, 22), seq = [0, 1, 2, 3].map(j => LETTERS[i + j][0]), p = 3, ans = seq[p], shown = seq.map((x, j) => j === p ? "?" : x);
     return {
-      prompt: `<div class="bigemoji">${em}</div>`, kind: "emo", ask: ["rhymeq:" + w], answer: match[1], choices: opts.map(o => o[1]), label: c => byEm[c],
-      right: [w, "and", match[0], "rhyme!"], wrong: c => [byEm[c], "doesn't rhyme with", w],
-    };
-  }
-  if (type === "sight") {
-    const w = pick(SIGHT);
-    return { prompt: EAR, kind: "word", ask: ["Find the word", w], answer: w, choices: someOf(w, SIGHT.filter(x => x !== w), k), right: [w, "You read it!"], wrong: c => ["That word says", c, "Find", w] };
-  }
-  if (type === "missing") {
-    const i = ri(0, 22), seq = [0, 1, 2, 3].map(j => LETTERS[i + j][0]), p = ri(0, 3), ans = seq[p], shown = seq.map((x, j) => j === p ? "?" : x);
-    return {
-      prompt: seqHTML(shown), ask: [...shown.map(x => x === "?" ? "hmm" : x), "Which letter is missing?"], answer: ans,
-      choices: someOf(ans, LETTERS.map(l => l[0]).filter(l => !seq.includes(l)), k), right: seq, wrong: c => ["That's", c, "Try again!"],
+      prompt: seqHTML(shown), ask: [...seq.slice(0, 3), "What comes next?"], answer: ans,
+      choices: someOf(ans, LETTERS.map(l => l[0]).filter(l => !seq.includes(l)), 3), right: seq, wrong: c => ["That's", c, "Try again!"],
       onRight: el => fillBlank(el, ans), teach: { k: "run", items: seq, p }, want: { L: ans },
     };
   }
-  const [L, , em] = type === "starts" ? pick(LETTERS.filter(x => x[0] !== "X")) : pick(LETTERS);
-  if (type === "case") {
-    const toBig = Math.random() < .5, conv = x => toBig ? x : x.toLowerCase();
-    return {
-      prompt: `<div class="bigglyph">${toBig ? L.toLowerCase() : L}</div>`, answer: conv(L),
-      choices: someOf(L, LETTERS.map(l => l[0]).filter(x => x !== L), k).map(conv),
-      ask: ["case:" + (toBig ? L.toLowerCase() : L)], right: ["big " + L, "and", "little " + L],
-      wrong: c => ["That's", (toBig ? "big " : "little ") + c.toUpperCase(), "Find", (toBig ? "big " : "little ") + L],
-      onRight: el => { $(".bigglyph", el).textContent = L + L.toLowerCase(); }, teach: { k: "let", L, both: true }, want: { L, lower: !toBig },
-    };
-  }
+  const [L] = pick(LETTERS);
+  const toBig = Math.random() < .5, conv = x => toBig ? x : x.toLowerCase();
   return {
-    prompt: `<div class="bigemoji">${em}</div>`, ask: ["starts:" + L], answer: L,
-    choices: someOf(L, LETTERS.map(l => l[0]).filter(x => x !== L), k), right: ["startsWith:" + L], wrong: c => ["That's", c, "starts:" + L],
-    teach: { k: "let", L }, want: { L },
+    prompt: `<div class="bigglyph">${toBig ? L.toLowerCase() : L}</div>`, answer: conv(L),
+    choices: someOf(L, LETTERS.map(l => l[0]).filter(x => x !== L), k).map(conv),
+    ask: ["case:" + (toBig ? L.toLowerCase() : L)], right: ["big " + L, "and", "little " + L],
+    wrong: c => ["That's", (toBig ? "big " : "little ") + c.toUpperCase(), "Find", (toBig ? "big " : "little ") + L],
+    onRight: el => { $(".bigglyph", el).textContent = L + L.toLowerCase(); }, teach: { k: "let", L, both: true }, want: { L, lower: !toBig },
   };
 }
 
@@ -4575,7 +4570,7 @@ function lukaRemember(round, picked) {
 function lukaReviewed(round, ok) { const w = round._review; if (!w) return; const R = store.get("lukaReview", {}), k = lukaKey(w), o = R[k]; if (!o) return; if (ok) { o.ok++; if (o.ok >= 2) delete R[k]; } else o.ok = 0; store.set("lukaReview", R); }
 // The next question for Luka's break on this topic: the one he just missed, sometimes one he missed before, or null for a normal pick.
 function lukaWant(track, again, used) {
-  let w = again; if (!w) { const R = Object.values(store.get("lukaReview", {})).filter(o => o.track === track && !used.has(lukaKey(o.w))); if (R.length && Math.random() < .45) w = pick(R).w; }
+  let w = again; if (!w) { const R = Object.values(store.get("lukaReview", {})).filter(o => o.track === track && !used.has(lukaKey(o.w)) && (o.w.n == null || o.w.n <= lukaNumbers().top)); if (R.length && Math.random() < .45) w = pick(R).w; }
   if (w) used.add(lukaKey(w)); return w || null;
 }
 // Luka missed: the answers gray out, he gets the lesson, then the same question again with the answers mixed up.
@@ -10757,17 +10752,25 @@ function gameCastle(root, tools) {
 /* ======================================================================
    PUNCH: a workout with a real punching bag (the parent's idea, Dec 22). The camera sees the player and the bag from the side.
    A body tracker that runs on the device (camera/, made by tools/vendor_pose.mjs) follows both fists. Nothing is recorded or sent anywhere.
-   Three boxes sit on the bag where this player can reach: High, Middle, Low. A monster throws energy balls into them; punching the box sends
-   the ball back. With music on, the balls land on the beat. Kept short on purpose: 3 short rounds, a real rest between them (breathing, then a
-   question answered with a punch, for a power-up), easier combos when he gets tired, and a "let your arms rest" note after two workouts in an hour.
+   Two rings sit on the bag where this player can reach. Gloves slide along two lanes toward them and arrive on the beat (the parent, Dec 23: like a
+   dance game, about timing and left/right combos; jabs and hooks; no voice calling the punches). Blue L = left hand, red R = right, curled arrow = hook.
+   Punch as the glove fits the ring and it lights up. Rounds are 1 to 3 minutes, back to back: nothing makes them wait. Between rounds one question,
+   answered with a punch, wins a power-up. Tired arms get eight easy beats now and then.
    ====================================================================== */
 // Turns the body tracker's points into punches. Works in picture heights (x is multiplied by the picture's shape), so it doesn't matter how big the picture is.
 // A punch = a fist that moves fast toward the bag and gets there. It has to come back a little before the same hand can punch again, so a hand resting on the bag never scores.
 // feed(points, seconds, shape, bag) returns the new punches (far = the deepest point a punch reaches, filled in as it goes); bag = { x, y, w, h } in 0..1 of the picture.
 function punchSense() {
-  const mk = () => ({ on: false, x: 0, y: 0, px: 0, py: 0, t: 0, v: 0, peak: [], armed: true, deep: -9, vis: 0, ext: 0, trail: [] });
-  const S = { hands: [mk(), mk()], arm: 0, shY: 0, shX: 0, side: 0, seen: 0, body: false, front: false, slack: 0 };
+  const mk = () => ({ on: false, x: 0, y: 0, px: 0, py: 0, t: 0, v: 0, peak: [], armed: true, deep: -9, vis: 0, ext: 0, trail: [], path: [] });
+  const S = { hands: [mk(), mk()], arm: 0, shY: 0, shX: 0, side: 0, seen: 0, body: false, front: false, slack: 0, mix: 0 };
   const arms = [], tors = []; const med = a => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
+  const len3 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+  // How much a punch was a swing: about 0 for a straight one (a jab: the arm ends up stretched toward the bag), about .8 for a hook (the arm stays bent, or the fist comes around in a wide circle).
+  S.swing = p => {
+    const at = p.path.filter(e => e[0] >= p.t - .07 && e[0] <= p.t + .16), from = p.path.filter(e => e[0] >= p.t - .45 && e[0] <= p.t); if (!at.length || !from.length) return 0; const n = e => Math.hypot(e[1], e[2], e[3]) || 1, ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, (a[1] * b[1] + a[2] * b[2] + a[3] * b[3]) / n(a) / n(b)))) * 57.3;
+    const out = Math.max(...at.map(e => S.front ? n(e) : -e[1] * S.side)), end = at.reduce((a, e) => (S.front ? n(e) : -e[1] * S.side) >= out ? e : a, at[0]), around = Math.max(...from.map(e => ang(e, end)));
+    return Math.max(0, (.86 - out) / .3) + Math.max(0, (around - 65) / 60);
+  };
   S.reset = () => { S.hands = [mk(), mk()]; };
   S.feed = (L, t, asp, bag) => {
     const out = []; S.body = !!L; if (!L) { if (t - S.seen > .5) S.hands.forEach(h => { h.on = false; h.trail = []; }); return out; }
@@ -10781,40 +10784,57 @@ function punchSense() {
     let f = [0, 1].map(i => ({ x: wr[i].x + (wr[i].x - el[i].x) * .35, y: wr[i].y + (wr[i].y - el[i].y) * .35, v: wr[i].v, s: i }));
     // Seen from the side, the tracker sometimes swaps left and right: keep each hand's path unbroken.
     const H = S.hands; if (H[0].on && H[1].on && gap < .3) { const keep = d(f[0], H[0]) + d(f[1], H[1]), swap = d(f[0], H[1]) + d(f[1], H[0]); if (swap < keep * .6) f = [f[1], f[0]]; }
+    if (gap > .8) S.mix = f[0].s; S.mix += (f[0].s - S.mix) * Math.min(1, gap * 1.6); // which real hand path 0 has been lately: 0 = left, 1 = right. One wrong picture can't change it.
     const bx0 = bag.x * asp, bx1 = (bag.x + bag.w) * asp, mid = (bx0 + bx1) / 2;
     const at = S.shX > mid ? 1 : -1; if (!S.side || (S.shX - mid) * S.side < -(bx1 - bx0) * .4) S.side = at; // which side of the bag the player stands on
     const edge = S.side > 0 ? bx1 : bx0; S.front = S.shX > bx0 + (bx1 - bx0) * .2 && S.shX < bx1 - (bx1 - bx0) * .2;
     f.forEach((q, i) => {
       const h = H[i], dt = Math.max(.008, t - h.t);
-      if (!h.on || dt > .35) { Object.assign(h, { on: true, x: q.x, y: q.y, t, v: 0, peak: [], deep: -9, armed: true, vis: q.v, trail: [] }); return; }
+      if (!h.on || dt > .35) { Object.assign(h, { on: true, x: q.x, y: q.y, t, v: 0, peak: [], deep: -9, armed: true, vis: q.v, trail: [], path: [] }); return; }
       const vx = (q.x - h.x) / dt, vy = (q.y - h.y) / dt, sp = Math.hypot(vx, vy) / S.arm, to = S.front ? sp : Math.max(0, -vx * S.side) / S.arm; // arm lengths per second (toward the bag)
       h.px = h.x; h.py = h.y; h.x = q.x; h.y = q.y; h.t = t; h.vis = q.v; h.v = sp; h.peak.push([t, Math.min(to, 14), sp]); while (h.peak.length && t - h.peak[0][0] > .3) h.peak.shift();
+      // The same arm in 3D (only the direction from the shoulder to the fist, in arm lengths), kept for half a second: that is what tells a straight punch from a hook.
+      const w = L.world, sI = 11 + q.s, r = w ? [w[sI + 4].x - w[sI].x, w[sI + 4].y - w[sI].y, w[sI + 4].z - w[sI].z] : [(wr[q.s].x - sh[q.s].x) / S.arm, (wr[q.s].y - sh[q.s].y) / S.arm, 0], al = w ? Math.max(.05, len3(w[sI], w[sI + 2]) + len3(w[sI + 2], w[sI + 4])) : 1; h.path.push([t, r[0] / al, r[1] / al, r[2] / al]); while (h.path.length && t - h.path[0][0] > .8) h.path.shift();
       h.trail.push([q.x / asp, q.y, t]); while (h.trail.length > 12 || (h.trail.length && t - h.trail[0][2] > .35)) h.trail.shift();
       const top = Math.max(0, ...h.peak.map(e => e[1])), inY = q.y > bag.y - S.arm * .2 && q.y < bag.y + bag.h + S.arm * .2;
       const reach = S.front ? Math.hypot(q.x - sh[q.s].x, q.y - sh[q.s].y) / S.arm : (edge - q.x) * S.side / S.arm; // how far past the bag's edge (or how far the arm is stretched, seen from the front or back)
       if (!h.armed) { if (reach > h.deep) { h.deep = reach; if (h.cur) h.cur.far = q.x / asp; } if (reach < h.deep - .28 || (t - h.hitT > .6 && reach < h.deep - .18)) { h.armed = true; h.peak = []; } } // pulling back must not count as the next punch
       const there = S.front ? reach > .55 && to < top * .6 && q.x > bx0 - S.arm * .1 && q.x < bx1 + S.arm * .1 : reach > -.12 - S.slack;
-      if (h.armed && there && inY && top > (S.front ? 2.4 : 1.6) && q.v > .25) { h.armed = false; h.deep = reach; h.hitT = t; const sp = Math.max(top, ...h.peak.map(e => e[2])); h.peak = []; h.cur = { hand: i, x: q.x / asp, y: q.y, t, v: sp, h, far: q.x / asp }; out.push(h.cur); }
+      if (h.armed && there && inY && top > (S.front ? 2.4 : 1.6) && q.v > .15) { h.armed = false; h.deep = reach; h.hitT = t; const sp = Math.max(top, ...h.peak.map(e => e[2])); h.peak = []; h.cur = { path: h.path, hand: S.mix > .5 ? 1 - i : i, x: q.x / asp, y: q.y, t, v: sp, h, far: q.x / asp }; out.push(h.cur); }
     });
     return out;
   };
   return S;
 }
-const PUNCH_LANES = [{ n: "High", c: "#4DB8FF", f: 1175 }, { n: "Middle", c: "#FFD43B", f: 784 }, { n: "Low", c: "#FF6B57", f: 523 }];
+// Answer boxes for the question between rounds.
+const PUNCH_LANES = [{ n: "High", c: "#4DB8FF" }, { n: "Middle", c: "#FFD43B" }, { n: "Low", c: "#FF6B57" }];
+const PUNCH_HANDS = [{ n: "LEFT", l: "L", c: "#2F86FF" }, { n: "RIGHT", l: "R", c: "#FF4545" }], PUNCH_ANY = { n: "", l: "", c: "#FF9F1C" };
 const PUNCH_POWERS = [
   { id: "fire", em: "🔥", name: "Fire fists", sub: "Double points", c: "#FF7A1A", line: "Fire fists! Double points!" },
   { id: "zap", em: "⚡", name: "Lightning fists", sub: "Every third punch calls down lightning", c: "#8FE9FF", line: "Lightning fists! Every third punch calls down lightning!" },
-  { id: "giant", em: "🥊", name: "Giant gloves", sub: "Bigger boxes, easier to hit", c: "#7DFF8A", line: "Giant gloves! The boxes are bigger!" },
+  { id: "giant", em: "🥊", name: "Giant gloves", sub: "Bigger rings, easier to hit", c: "#7DFF8A", line: "Giant gloves! The rings are bigger!" },
   { id: "shield", em: "🛡️", name: "Star shield", sub: "A miss can't break your streak", c: "#C79BFF", line: "Star shield! A miss can't break your streak!" },
   { id: "gold", em: "🌟", name: "Gold rush", sub: "More gold stars", c: "#FFD43B", line: "Gold rush! More gold stars!" },
 ];
 const PUNCH_FOES = [[["ghost", "Ghost"], ["bat", "Bat"], ["pumpkin", "Pumpkin"], ["snake", "Snake"]], [["croc", "Croc"], ["wolf", "Wolf"], ["gorilla", "Gorilla"], ["mammoth", "Mammoth"]], [["ogre", "Ogre"], ["trex", "T-Rex"], ["alien", "Alien"], ["volcano", "Volcano"]]];
-// Combos by length, 0 = high, 1 = middle, 2 = low. The long ones have names.
-const PUNCH_COMBOS = {
-  1: [[[0]], [[1]], [[2]]], 2: [[[0, 1]], [[1, 2]], [[0, 2]], [[1, 1]], [[2, 0]], [[1, 0]], [[2, 1]]],
-  3: [[[0, 1, 2], "Slide"], [[2, 1, 0], "Rocket"], [[1, 1, 1], "Triple"], [[0, 2, 0], "Bounce"], [[2, 2, 0], "Jump"], [[1, 0, 1], "Peak"], [[1, 2, 1], "Dip"]],
-  4: [[[0, 2, 0, 2], "Zigzag"], [[1, 1, 2, 0], "Trick shot"], [[0, 1, 2, 1], "Yo-yo"], [[2, 2, 1, 0], "Volcano"], [[1, 0, 1, 2], "Wave"], [[0, 0, 2, 2], "Double double"]],
-};
+// Combos, easy to hard. Each letter is one beat: L or R = a straight punch with that hand, l or r = a hook (the fist swings around), . = wait a beat.
+const PUNCH_COMBOS = [
+  [["LR", "One-two"], ["LL", "Double jab"], ["RL", "Two-one"], ["LRL", "Left right left"], ["LLR", "Double jab, right"]],
+  [["LRL", "Left right left"], ["LLR", "Double jab, right"], ["RLR", "Right left right"], ["LRl", "One-two-hook"], ["LR.L", "Wait for it"], ["RRL", "Double right"]],
+  [["LLLR", "Triple jab, right"], ["LRLR", "Fast four"], ["LRl", "One-two-hook"], ["LlR", "Jab-hook-right"], ["L.LR", "Sneaky jab"], ["RlR", "Sandwich"], ["LRr", "One-two, big right"]],
+  [["LRlR", "One-two-hook-right"], ["LLRl", "Double jab, right, hook"], ["LR.LR", "Echo"], ["LLLRl", "Triple jab, right, hook"], ["lRl", "Hook sandwich"], ["RLRL", "Fast four"], ["Lrl", "Double hook"]],
+  [["LRLRl", "Lightning five"], ["LLR.lr", "Jab, jab, right... hooks"], ["LRlRl", "Hook storm"], ["LRLRLR", "Super six"], ["LlRlR", "The champ"], ["RLr.LR", "Double trouble"]],
+];
+// Luka: one easy punch at a time, either hand (X). Two beats or more between them.
+const PUNCH_EASY = [["X...X..."], ["X...X...", "X...X.X.", "X.X....."], ["X...X.X.", "X.X.X...", "X.X.X.X.", "X...X..."]];
+// The boxing glove picture (Fluent Emoji 3D, already in the sticker book), recolored for each hand and turned to face the bag.
+const GLOVE = { im: null, c: {} };
+function gloveArt(col) {
+  if (GLOVE.c[col]) return GLOVE.c[col]; if (!GLOVE.im) { GLOVE.im = new Image(); GLOVE.im.src = "art/stickers/glove.webp"; } const im = GLOVE.im; if (!im.complete || !im.naturalWidth) return null;
+  const k = document.createElement("canvas"); k.width = k.height = 224; const x = k.getContext("2d"); x.drawImage(im, 0, 0, 224, 224); const D = x.getImageData(0, 0, 224, 224), d = D.data, C = [1, 3, 5].map(i => parseInt(col.slice(i, i + 2), 16));
+  for (let i = 0; i < d.length; i += 4) { const hi = Math.max(d[i], d[i + 1], d[i + 2]), lo = Math.min(d[i], d[i + 1], d[i + 2]); if (hi - lo > hi * .3) { const v = Math.min(1.05, hi / 235), w = Math.max(0, lo / hi - .22) * .7; for (let j = 0; j < 3; j++) d[i + j] = Math.min(255, (C[j] * (1 - w) + 255 * w) * v); } }
+  x.putImageData(D, 0, 0); return GLOVE.c[col] = k;
+}
 const PUNCH_BELTS = [[0, "White", "#F4F4F4"], [2, "Yellow", "#FFD43B"], [5, "Orange", "#FF9A3C"], [9, "Green", "#5CCB5F"], [14, "Blue", "#4DA8FF"], [20, "Purple", "#A77BF3"], [27, "Red", "#FF5A4D"], [35, "Brown", "#8A5A35"], [45, "Black", "#2B2B33"]];
 const beltOf = days => { let i = 0; while (i < PUNCH_BELTS.length - 1 && days >= PUNCH_BELTS[i + 1][0]) i++; const next = PUNCH_BELTS[i + 1]; return { i, name: PUNCH_BELTS[i][1], c: PUNCH_BELTS[i][2], next: next && { name: next[1], left: next[0] - days } }; };
 const beltSvg = c => `<svg viewBox="0 0 120 44" class="pkbelt" aria-hidden="true"><g stroke="#173A5E" stroke-width="3" stroke-linejoin="round"><path d="M4 10h112v14H4z" fill="${c}"/><path d="M52 20 38 41l10 1 12-18zM68 20l14 21-10 1-12-18z" fill="${c}"/><rect x="50" y="7" width="20" height="20" rx="5" fill="${c}"/></g></svg>`;
@@ -10877,9 +10897,11 @@ function gamePunch(root, tools) {
   const field = root.firstChild, vid = $("video", field), cv = $("canvas", field), g = cv.getContext("2d"), card = $(".pkcard", field), bar = $(".pkbar", field), askEl = $(".pkask", field), chip = $(".chip", tools), fixBtn = $("[data-fix]", tools), J = makeJuice(), dbg = window.__debug || null;
   const music = tunePlayer(), sense = punchSense(), small = document.createElement("canvas"), sg = small.getContext("2d", { willReadFrequently: false });
   let W = 1, H = 1, V = { s: 1, ox: 0, oy: 0, vw: 4, vh: 3 }, facing = store.get("_punchCam", "user"), stream = null, gone = false, state = "intro", stT = 0, tune = null, tuneId = store.get("punchTune", null);
-  let bag = { x: .1, y: .05, w: .35, h: .9 }, laneN = [.3, .45, .6], lanes = [], foe = null, foeX = 0, foeY = 0, foeS = 100, shots = [], cracks = [], hurtT = 0;
-  let round = 0, score = 0, streak = 0, bestStreak = 0, hits = 0, asked = 0, punches = 0, power = null, ph = null, free = false, fbeat = 0, fNext = 0, roundT = 0, combosN = 0, recent = [], speeds = [], breathers = 0, off = [], live = [], zapN = 0, offCam = 0, holdNote = false, roundHits = 0, roundAsked = 0, dispScore = 0, mega = null, Q = null, reach = null, restT = 0, kidHint = 0;
-  const LV = PRO ? { gap: 1, lens: [[2, 2, 3], [2, 3, 3], [3, 3, 4]], secs: [40, 44, 46], win: [.13, .26, .46], tol: .12, rounds: 3 } : { gap: 2, lens: [[1, 1, 1], [1, 1, 2], [1, 2, 2]], secs: [32, 34, 36], win: [.24, .5, 1.1], tol: .24, rounds: 3 };
+  let bag = { x: .1, y: .05, w: .35, h: .9 }, zoneN = [.3, .55], laneN = [], lanes = [], foe = null, foeX = 0, foeY = 0, foeS = 100, shots = [], cracks = [], hurtT = 0;
+  let round = 0, redo = 0, score = 0, streak = 0, bestStreak = 0, hits = 0, asked = 0, punches = 0, kos = 0, power = null, free = false, fbeat = 0, fNext = 0, roundT = 0, combosN = 0, recent = [], speeds = [], off = [], live = [], zapN = 0, offCam = 0, away = false, dispScore = 0, mega = null, Q = null, reach = null, restT = 0, kidHint = 0, mins = store.get("punchMins", PRO ? 2 : 1);
+  let notes = [], rests = [], lit = [], swirls = [], lastRest = 0, lastSeq = "", seen = [], flip = false, hookOk = [], lag0 = store.get("_punchLag", 0); const swing = { j: .1, h: .75, ...(store.get("punchSwing", null) || {}) }; // swing: what this player's straight punches and hooks usually measure
+  // win: how close to the beat counts as perfect, great, good (seconds). Luka: either hand, straight punches only, lots of time.
+  const LV = PRO ? { hands: true, hooks: true, win: [.12, .2, .32], rounds: 3 } : { hands: false, hooks: false, win: [.24, .45, .75], rounds: 3 };
   const mirror = () => facing === "user", put = html => { if (!/pkhow/.test(html)) card.classList.remove("intro"); card.innerHTML = html; card.hidden = !html; }, setBar = html => { bar.innerHTML = html; bar.hidden = !html; }, go = s => { state = s; stT = 0; };
   const talk = (...p) => { say(...p); if (music.on) music.duck(Math.min(4, partTimes(p).slice(-1)[0])); };
 
@@ -10894,20 +10916,25 @@ function gamePunch(root, tools) {
   const X = n => { const x = V.ox + n * V.vw * V.s; return mirror() ? W - x : x; }, Y = n => V.oy + n * V.vh * V.s, NX = x => ((mirror() ? W - x : x) - V.ox) / (V.vw * V.s), NY = y => (y - V.oy) / (V.vh * V.s), asp = () => V.vw / V.vh, camKey = () => facing + (V.vw > V.vh ? "L" : "P") + (facing === "user" && eyeNow() || "");
   // Everything is sized from the screen, a bit large, because it is seen from across the room.
   let zk = 1; const zoom = () => zk;
+  // Playing: two rings on the bag (high and low), each with a lane the gloves slide along, from the player's side to the bag. A question: three answer boxes.
+  const three = () => state === "ask"; let R = 50, dirX = -1, ppb = 100, lead = 6;
   function setLanes() {
-    const u = V.vh * V.s, z = zoom(), arm = Math.max(.12, sense.arm || .3), side = sense.side || 1, en = side > 0 ? bag.x + bag.w : bag.x, ex = X(en), inn = X(bag.x + bag.w / 2) < ex ? -1 : 1, bw = bag.w * V.vw * V.s;
-    const big = power && power.id === "giant" ? 1.18 : 1, w = Math.max(130 * z, Math.min(bw * .7, arm * u * .85)) * (1 + (big - 1) * .8), ys = laneN.map(Y), gap = Math.max(40, Math.min(ys[1] - ys[0], ys[2] - ys[1])), h = Math.min(gap * .9 * big, w * 1.15);
-    lanes = ys.map((y, i) => ({ i, y, x: ex + inn * w * .5, w, h, c: PUNCH_LANES[i].c, glow: lanes[i] ? lanes[i].glow : 0, pop: lanes[i] ? lanes[i].pop : 0, call: lanes[i] ? lanes[i].call : 0 }));
-    foeS = Math.min(H * .34, Math.max(110 * z, bw * .6), W * .3); const L = Math.max(W * .26, Math.min(bw * .75, W * .42)); foeX = Math.max(foeS * .55, Math.min(W - foeS * .55, ex + inn * (w * .6 + L))); foeY = ys[1]; if (Math.abs(foeX - (ex + inn * w * .5)) < (w + foeS) * .5) { foeS = Math.min(foeS, Math.max(80 * z, (ys[0] - h / 2 - barB - 80 * z) * .8)); foeY = ys[0] - h / 2 - foeS * .62; } // narrow picture: the monster floats above the boxes
+    const u = V.vh * V.s, z = zoom(), arm = Math.max(.12, sense.arm || .3), side = sense.side || 1, en = side > 0 ? bag.x + bag.w : bag.x, ex = X(en), inn = X(bag.x + bag.w / 2) < ex ? -1 : 1, bw = bag.w * V.vw * V.s, big = power && power.id === "giant" ? 1.2 : 1;
+    laneN = three() ? spread([zoneN[0], (zoneN[0] + zoneN[1]) / 2, zoneN[1]], .42, 88) : spread(zoneN, .5, 165); const ys = laneN.map(Y), gap = Math.max(40, ys[1] - ys[0]), was = lanes, keep = (i, k) => was[i] && was.length === ys.length ? was[i][k] : 0;
+    if (three()) { const w = Math.max(130 * z, Math.min(bw * .7, arm * u * .85)) * (1 + (big - 1) * .8), h = Math.min(gap * .9, w * 1.15); lanes = ys.map((y, i) => ({ i, y, x: ex + inn * w * .5, w, h, c: PUNCH_LANES[i].c, glow: keep(i, "glow"), pop: keep(i, "pop"), call: keep(i, "call") })); return; }
+    R = Math.max(34 * z, Math.min(gap * .4, 78 * z, W * .1)) * big; const tx = Math.max(R * 1.1, Math.min(W - R * 1.1, ex + inn * R * .9)); lanes = ys.map((y, i) => ({ i, y, x: tx, w: R * 2, h: R * 2, c: "#FFFFFF", glow: keep(i, "glow"), pop: keep(i, "pop"), call: 0, hot: "#FFFFFF" }));
+    dirX = -inn; const room = d => d < 0 ? tx : W - tx; if (room(dirX) < W * .34 && room(-dirX) > room(dirX)) dirX = -dirX; const len = room(dirX); ppb = Math.max(R * 2.05, len / 8); lead = len / ppb + .6; // how far apart two beats are, and how many beats ahead he can see
+    // The monster stands behind the bag if there's room, or in the biggest free gap above, between or below the lanes.
+    const far = room(-dirX) - R * 1.2; if (far > 120 * z) { foeS = Math.min(H * .34, far * .8, W * .26); foeX = tx - dirX * (R * 1.2 + far / 2); foeY = (ys[0] + ys[1]) / 2; } else { const G = freeGap(); foeS = Math.max(70 * z, Math.min(G.h * .62, W * .24)); foeX = W - tx < tx ? W * .24 : W * .76; foeY = G.y + G.h * .1; }
   }
-  // First guess at the three heights from the body: face, chest, belly. The warm-up then moves them to where the punches really land.
-  function guessLanes() {
-    const a = Math.max(.12, sense.arm || .3), o = store.get("punchReach", null) || [-.45, .02, .48]; let y = o.map(v => sense.shY + v * a);
-    const lo = Math.max(bag.y + .02, NY(barB)) + a * .22, hi = Math.min(bag.y + bag.h, NY(H - 12)) - a * .15; laneN = y; spread(lo, hi);
-  }
-  function spread(lo = Math.max(bag.y, NY(barB)) + Math.max(.12, sense.arm) * .22, hi = Math.min(bag.y + bag.h, NY(H - 10)) - Math.max(.12, sense.arm) * .22) {
-    const a = Math.max(.12, sense.arm || .3), min = Math.min(Math.max(a * .42, 88 * zoom() / (V.vh * V.s)), (hi - lo) / 2.05); let [p, q, r] = laneN; p = Math.min(p, q - min); r = Math.max(r, q + min);
-    if (r > hi) { const d = r - hi; r -= d; q = Math.min(q, r - min); p = Math.min(p, q - min); } if (p < lo) { p = lo; q = Math.max(q, p + min); r = Math.max(r, q + min); } laneN = [p, q, r];
+  // The biggest free strip of the screen: above, between or below the two lanes. Big words go there, so they never cover the gloves.
+  function freeGap() { const z = zoom(), l = lanes, a = barB + (W < 620 * z ? 70 : 12) * z; if (l.length !== 2) return { y: barB + 60 * z, h: 100 * z }; return [[a, l[0].y - R * 1.7], [l[0].y + R * 1.6, l[1].y - R * 1.7], [l[1].y + R * 1.7, H - (kidHint > 0 && state === "play" ? 70 : 8) * z]].map(([p, q]) => ({ y: (p + q) / 2, h: q - p })).sort((p, q) => q.h - p.h)[0]; }
+  // First guess at the two heights from the body: face and belly. The warm-up then moves them to where the punches really land.
+  function guessLanes() { const a = Math.max(.12, sense.arm || .3); zoneN = spread((store.get("punchZones", null) || [-.28, .5]).map(v => sense.shY + v * a), .6, 180); }
+  // Keeps the heights in order, far enough apart, on the bag and under the top bar.
+  function spread(ys, arms, px) {
+    const z = zoom(), a = Math.max(.12, sense.arm || .3), u = V.vh * V.s, n = ys.length - 1, lo = Math.max(bag.y + a * .15, NY(barB + (n > 1 ? 50 : W < 620 * z ? 130 : 84) * z)), hi = Math.max(lo + .1, Math.min(bag.y + bag.h - a * .15, NY(H - (n > 1 ? 48 : 70) * z))), min = Math.min(Math.max(a * arms, px * z / u), (hi - lo) / n), o = [...ys];
+    o[n] = Math.min(o[n], hi); for (let i = n - 1; i >= 0; i--) o[i] = Math.min(o[i], o[i + 1] - min); o[0] = Math.max(o[0], lo); for (let i = 1; i <= n; i++) o[i] = Math.max(o[i], o[i - 1] + min); return o;
   }
 
   // Where the front camera sits. It differs: the end of a short side on iPhones and many iPads, the middle of a long side on others, and no browser can tell us. So each device asks once.
@@ -10931,7 +10958,7 @@ function gamePunch(root, tools) {
     if (!POSE.lm || !stream || vid.readyState < 2 || vid.currentTime === lastVT || now < nextAt) return undefined; lastVT = vid.currentTime;
     const w = 448, h = Math.round(448 * V.vh / V.vw); if (small.width !== w || small.height !== h) { small.width = w; small.height = h; } sg.drawImage(vid, 0, 0, w, h);
     const t0 = performance.now(); let L = null; lastTs = Math.max(lastTs + 1, Math.round(now));
-    try { const r = POSE.lm.detectForVideo(small, lastTs); L = r.landmarks && r.landmarks[0] || null; if (L && !(L[15].x === L[15].x)) L = null; tries++; } catch (e) { swapPose(); return undefined; }
+    try { const r = POSE.lm.detectForVideo(small, lastTs); L = r.landmarks && r.landmarks[0] || null; if (L) L.world = r.worldLandmarks && r.worldLandmarks[0] || null; if (L && !(L[15].x === L[15].x)) L = null; tries++; } catch (e) { swapPose(); return undefined; }
     const ms = performance.now() - t0; cost += (ms - cost) * .1; POSE.ms = cost; nextAt = cost > 30 ? now + cost * 1.4 : 0; // a slow device looks at every other picture, so the game stays smooth
     if (tries === 12) { store.set("_poseTry", false); if (cost > 60) swapPose(); }
     return L;
@@ -10942,7 +10969,7 @@ function gamePunch(root, tools) {
   // The setup picture and steps, drawn for where this device's camera is right now.
   function drawHow() {
     const el = $(".pkhow", card); if (!el) return; const e = eyeNow(), [x, y] = { left: [195, 73], right: [243, 73], bottom: [219, 89] }[e] || [219, 57], side = e === "left" || e === "right";
-    el.innerHTML = `<svg viewBox="0 0 260 110" aria-hidden="true"><path d="M0 98h260" stroke="#B9A98C" stroke-width="4"/><g stroke="#173A5E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="8" width="40" height="84" rx="12" fill="#3B66C4"/><g fill="none" stroke-width="3"><rect x="50" y="20" width="16" height="15" rx="3" stroke="#4DB8FF"/><rect x="50" y="42" width="16" height="15" rx="3" stroke="#FFD43B"/><rect x="50" y="64" width="16" height="15" rx="3" stroke="#FF6B57"/></g><circle cx="118" cy="32" r="13" fill="#FFE0BD"/><path d="M108 47h20l4 30h-28z" fill="#5CCB9F"/><path d="M110 53 84 50M126 54l-20 8" stroke-width="7" stroke="#FFE0BD"/><circle cx="78" cy="50" r="8" fill="#FF5A4D"/><circle cx="102" cy="62" r="8" fill="#FF5A4D"/><path d="M110 78v18M126 78v18"/><rect x="190" y="52" width="58" height="42" rx="6" fill="#fff"/></g><path d="M${x} ${y} 142 18M${x} ${y} 142 96" stroke="#FF9A3C" stroke-width="3" stroke-dasharray="5 6" fill="none"/><circle cx="${x}" cy="${y}" r="4.6" fill="#FF6B57" stroke="#173A5E" stroke-width="2"/></svg>
+    el.innerHTML = `<svg viewBox="0 0 260 110" aria-hidden="true"><path d="M0 98h260" stroke="#B9A98C" stroke-width="4"/><g stroke="#173A5E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="8" width="40" height="84" rx="12" fill="#3B66C4"/><g fill="none" stroke="#FFFFFF" stroke-width="3"><circle cx="56" cy="30" r="9"/><circle cx="56" cy="62" r="9"/></g><circle cx="118" cy="32" r="13" fill="#FFE0BD"/><path d="M108 47h20l4 30h-28z" fill="#5CCB9F"/><path d="M110 53 84 50M126 54l-20 8" stroke-width="7" stroke="#FFE0BD"/><circle cx="78" cy="50" r="8" fill="#FF5A4D"/><circle cx="102" cy="62" r="8" fill="#FF5A4D"/><path d="M110 78v18M126 78v18"/><rect x="190" y="52" width="58" height="42" rx="6" fill="#fff"/></g><path d="M${x} ${y} 142 18M${x} ${y} 142 96" stroke="#FF9A3C" stroke-width="3" stroke-dasharray="5 6" fill="none"/><circle cx="${x}" cy="${y}" r="4.6" fill="#FF6B57" stroke="#173A5E" stroke-width="2"/></svg>
       <ol><li><b>Stand the ${dev} on its side</b>, 6 to 8 feet away, looking at the bag and the player from the side.</li><li>${e === "bottom" ? `<b>⚠️ The camera is at the bottom now.</b> Turn the ${dev} the other way up.` : side ? `The camera is at the <b>${e} end</b>. Point that end between the bag and the player, and don't cover it with the stand.` : `Point the camera${e ? " (middle of the <b>top edge</b>)" : ""} between the bag and the player.`}</li><li>Both the bag and the player (head to waist) should be in the picture. Gloves on!</li></ol><button class="pklink pkeye" data-eye>📷 ${e ? `Camera: ${EYE_WORDS[e]}` : "Where is the camera?"} · ${e ? "change" : "choose"}</button>`;
     $("[data-eye]", el).addEventListener("click", askEye);
   }
@@ -10958,15 +10985,14 @@ function gamePunch(root, tools) {
     $("[data-skip]", card).addEventListener("click", () => { eyeSkip = true; intro(); });
   }
   function intro() {
-    go("intro"); fixBtn.hidden = true; setBar(""); music.stop(); const days = store.get("punchDays", 0), B = beltOf(days), hour = store.get("punchTimes", []).filter(t => Date.now() - t < 36e5), tired = hour.length >= 2 ? Math.ceil((36e5 - (Date.now() - hour[hour.length - 2])) / 6e4) : 0;
+    go("intro"); fixBtn.hidden = true; setBar(""); music.stop(); const days = store.get("punchDays", 0), B = beltOf(days);
     chip.textContent = `⭐ best ${fmtN(store.get("punchBest", 0))}`;
-    if (tired) { put(`<b>💪 Great work today!</b><p>Muscles get stronger while they rest. Come back in about ${tired} minutes.</p>${beltSvg(B.c)}<button class="pklink" data-ok>Grown-ups: play anyway</button>`); say("Your arms need a rest. Come back later!"); $("[data-ok]", card).addEventListener("click", () => { store.set("punchTimes", []); intro(); }); return; }
     if (!eye && !eyeSkip) return askEye();
     card.classList.add("intro"); put(`<div class="pktop"><b>🥊 Punch</b><span class="pkb">${beltSvg(B.c)}<small>${B.name} belt${B.next ? ` · ${B.next.left} more workout day${B.next.left > 1 ? "s" : ""} to ${B.next.name.toLowerCase()}` : ""}</small></span></div>
       <div class="pkhow"></div>
       <div class="pkside"><div class="pktunes"><small>🎵 Punch to the beat?</small><div class="pkt"></div></div>
-      <button class="pkgo" data-go>📷 Start</button></div><p class="fine">The camera picture stays on this device. Nothing is recorded or sent. If the picture keeps moving by itself, turn off Center Stage in Control Center.</p>`);
-    $("[data-go]", card).addEventListener("click", start); drawHow(); tuneList();
+      <div class="pkend"><div class="pktunes"><small>⏱ Round length</small><div class="pkt pkm">${[1, 2, 3].map(m => `<button data-m="${m}">${m} min</button>`).join("")}</div></div><button class="pkgo" data-go>📷 Start</button></div></div><p class="fine">The camera picture stays on this device. Nothing is recorded or sent. If the picture keeps moving by itself, turn off Center Stage in Control Center.</p>`);
+    $("[data-go]", card).addEventListener("click", start); drawHow(); tuneList(); const ms = card.querySelectorAll("[data-m]"), showM = () => ms.forEach(b => b.classList.toggle("on", Number(b.dataset.m) === mins)); showM(); ms.forEach(b => b.addEventListener("click", () => { mins = Number(b.dataset.m); store.set("punchMins", mins); showM(); sfx.tap(); }));
     say(PRO ? "Punch! Get your gloves on!" : "Punch! Ask a grown-up to help you set up.");
   }
   async function tuneList() {
@@ -11016,6 +11042,7 @@ function gamePunch(root, tools) {
   cv.addEventListener("pointerdown", e => {
     e.preventDefault(); const [x, y] = spot(e);
     if (state === "find") { const C = corners(), k = C.map(([a, b]) => Math.hypot(a - x, b - y)), i = k.indexOf(Math.min(...k)); drag = k[i] < 46 * zoom() ? { i, x, y } : { i: -1, x, y, b: { ...bag }, moved: false }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} return; }
+    if (state === "rest" && stT > .9) return startAsk();
     if (state === "ask" && Q) { const l = lanes.find(l => Math.abs(l.x - x) < l.w * .6 && Math.abs(l.y - y) < l.h * .6); if (l) answer(l.i); }
   });
   cv.addEventListener("pointermove", e => {
@@ -11025,106 +11052,133 @@ function gamePunch(root, tools) {
   });
   const drop = () => { if (drag && drag.i < 0 && !drag.moved && state === "find") { if (autoBag(NX(drag.x), NY(drag.y))) { sfx.snap(); J.ring(drag.x, drag.y, "#FFFFFF", 90); } else { const w = Math.max(.16, Math.min(.4, bag.w)), h = Math.max(.6, bag.h); bag = { x: Math.max(0, Math.min(1 - w, NX(drag.x) - w / 2)), y: Math.max(0, Math.min(1 - h, NY(drag.y) - h / 2)), w, h }; sfx.tap(); } } drag = null; };
   cv.addEventListener("pointerup", drop); cv.addEventListener("pointercancel", () => { drag = null; });
-  fixBtn.addEventListener("click", () => { if (state === "loading" || state === "intro") return; ph = null; Q = null; askEl.hidden = true; findBag(true); });
+  fixBtn.addEventListener("click", () => { if (state === "loading" || state === "intro") return; redo = ["play", "mega", "rest", "ask", "power"].includes(state) ? round : 0; Q = null; mega = null; askEl.hidden = true; findBag(true); });
 
-  function warmUp() { setBar(""); go("warm"); reach = { i: -1, order: [1, 0, 2], got: [], ready: false }; sense.slack = .4; talk("Stand by the bag so I can see you!"); }
+  // ---------- Warm-up: finds how high and low this player reaches, and (big kids, first time) what their hooks look like ----------
+  // Luka: one punch in each ring. Big kids: left and right, then a hook with each hand the first time.
+  function warmUp() {
+    setBar(""); go("warm"); lanes = []; const S = [{ z: 0, hand: LV.hands ? 0 : -1 }, { z: 1, hand: LV.hands ? 1 : -1 }]; if (LV.hooks && !store.get("punchSwing", null)) S.push({ z: 0, hand: 0, hook: true }, { z: 0, hand: 1, hook: true });
+    reach = { i: -1, steps: S, got: [], jab: [], hook: [], at: 0, t0: 0 }; sense.slack = .4; talk("Stand by the bag so I can see you!");
+  }
+  function warmSay() { const s = reach.steps[reach.i]; talk(s.hook ? (s.hand ? "Now a hook with your right hand!" : "Now a hook. Swing your left fist around, like a big hug!") : s.hand < 0 ? (s.z ? "Punch the low ring!" : "Punch the high ring!") : s.hand ? "Now punch with your right hand!" : "Punch with your left hand!"); }
   function warmNext() {
-    reach.i++; if (reach.i >= 3) { // the boxes move to where the punches landed, and the bag's edge to where the fists stopped
-      sense.slack = 0; const a = Math.max(.12, sense.arm), xs = reach.got.map(p => p.far).sort((p, q) => p - q); if (xs.length >= 2 && !sense.front) { const e = xs[Math.floor(xs.length / 2)], m = .06 * a / asp(); if (sense.side > 0) bag.w = Math.max(.08, e + m - bag.x); else { const r = bag.x + bag.w; bag.x = Math.min(r - .08, e - m); bag.w = r - bag.x; } saveBag(); }
-      store.set("punchReach", laneN.map(y => Math.round((y - sense.shY) / a * 100) / 100)); setLanes(); talk("You're ready!"); J.confetti(W / 2, H * .5, 40); go("set"); later(() => { if (state === "set") startRound(0); }, 1500); return; }
-    const l = reach.order[reach.i]; reach.at = stT; if (lanes[l]) lanes[l].call = 1; talk(["Punch the high box!", "Punch the middle box!", "Punch the low box!"][l]);
+    reach.i++; if (reach.i >= reach.steps.length) { // the rings move to where the punches landed, and the bag's edge to where the fists stopped
+      sense.slack = 0; const a = Math.max(.12, sense.arm), xs = reach.got.map(p => p.far).sort((p, q) => p - q), avg = q => q.reduce((m, v) => m + v, 0) / q.length; if (xs.length >= 2 && !sense.front) { const e = xs[Math.floor(xs.length / 2)], m = .06 * a / asp(); if (sense.side > 0) bag.w = Math.max(.08, e + m - bag.x); else { const r = bag.x + bag.w; bag.x = Math.min(r - .08, e - m); bag.w = r - bag.x; } saveBag(); }
+      store.set("punchZones", zoneN.map(y => Math.round((y - sense.shY) / a * 100) / 100)); if (reach.jab.length) swing.j = Math.min(.8, avg(reach.jab)); if (reach.hook.length) { swing.h = Math.max(swing.j + .3, avg(reach.hook)); store.set("punchSwing", swing); }
+      setLanes(); talk("You're ready!"); J.confetti(W / 2, H * .5, 40); go("set"); later(() => { if (state === "set") { const r = redo; redo = 0; startRound(r); } }, 900); return; }
+    reach.at = reach.t0 = stT; reach.tries = 0; warmSay();
   }
   function warmPunch(p) {
-    if (!reach || reach.i < 0 || reach.i > 2 || stT - reach.at < .5) return; const l = reach.order[reach.i], a = Math.max(.12, sense.arm); reach.got.push(p);
-    laneN[l] += Math.max(-a * .3, Math.min(a * .3, (p.y - laneN[l]) * .7)); spread(); setLanes(); boom(l, p, 1); J.text(lanes[l].x, lanes[l].y - lanes[l].h * .6, "Nice!", "#FFFFFF", 38 * zoom()); later(() => { if (state === "warm") warmNext(); }, 650); reach.at = 1e9;
+    if (!reach || reach.i < 0 || reach.i >= reach.steps.length || stT - reach.at < .5) return; const s = reach.steps[reach.i], l = s.z, a = Math.max(.12, sense.arm); reach.at = 1e9;
+    later(() => {
+      if (state !== "warm") return; const sw = sense.swing(p); if (s.hand >= 0) sawHand(s.hand === handOf(p));
+      if (s.hook && sw < swing.j + .3 && reach.tries++ < 2) { boomSoft(p); J.text(W / 2, freeGap().y, "Swing wider, like a big hug!", "#FFD43B", 40 * zoom()); reach.at = stT; return; } // that one was straight: show it again
+      reach.got.push(p); reach[s.hook ? "hook" : "jab"].push(sw); if (!s.hook) { zoneN[l] += Math.max(-a * .3, Math.min(a * .3, (p.h.y - zoneN[l]) * .7)); zoneN = spread(zoneN, .5, 165); if (reach.jab.length) swing.j = Math.min(.8, Math.max(...reach.jab)); }
+      setLanes(); boom(l, p, 1); light({ z: l, hand: s.hand, hook: s.hook }, 0); J.text(lanes[l].x, lanes[l].y - R * 1.35, s.hook ? "HOOK!" : "Nice!", "#FFFFFF", 40 * zoom()); later(() => { if (state === "warm") warmNext(); }, 600);
+    }, 170);
   }
 
-  // ---------- Rounds ----------
-  const beat = () => free ? fbeat : music.beat(), bpm = () => free ? 100 : music.bpm, secs = b => b * 60 / bpm();
+  // ---------- Rounds: a chart of punches is written a few beats ahead, and slides toward the bag on the beat ----------
+  const beat = () => free ? fbeat : music.beat(), bpm = () => free ? 100 : music.bpm, secs = b => b * 60 / bpm(), roundSecs = () => dbg && dbg.punchFast ? 14 : mins * 60, med = a => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)] || 0; };
   function startRound(n) {
-    if (n === 0) { score = streak = bestStreak = hits = asked = punches = 0; dispScore = 0; power = null; speeds = []; off = []; recent = []; }
-    round = n; roundT = 0; roundHits = roundAsked = 0; combosN = 0; breathers = 0; ph = null; live = []; shots = []; zapN = 0; const f = pick(PUNCH_FOES[Math.min(2, n)]), im = new Image(); im.src = `art/stickers/${f[0]}.webp`; foe = { name: f[1], im, hp: 1, show: 1, in: 0, out: 0, em: "👾" }; setLanes();
-    if (free) fbeat = 0; else { music.vol(.5); music.tone(.75); music.play(tune, n * 16, .4); }
-    fNext = Math.ceil(beat() / 4) * 4 + (free ? 1 : 4); go("count"); talk(`Round ${n + 1}!`);
-    if (n === 0 && !free) kidHint = 3;
+    if (n === 0) { score = streak = bestStreak = hits = asked = punches = kos = 0; dispScore = 0; power = null; speeds = []; recent = []; }
+    round = n; roundT = 0; combosN = 0; live = []; shots = []; zapN = 0; notes = []; rests = []; lit = []; lastRest = 0; lastSeq = ""; go("play"); newFoe(); setLanes();
+    if (free) fbeat = Math.floor(fbeat); else { music.vol(.5); music.tone(.8); if (!music.on) music.play(tune, 0, .3); }
+    fNext = Math.ceil((beat() + Math.max(4, lead)) / 4) * 4; if (n < 9) talk(`Round ${n + 1}!`); if (n === 0) kidHint = 9;
   }
-  const lens = () => { const L = LV.lens[round], acc = recent.length >= 6 ? recent.reduce((a, b) => a + b, 0) / recent.length : .8; let k = pick(L); if (acc < .5) k--; else if (acc > .92 && combosN > 3) k++; return Math.max(1, Math.min(PRO ? 4 : free ? 3 : 2, k)); };
-  const med = a => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)] || 0; };
-  function nextPhrase() {
-    const b = fNext; if (roundT > (dbg && dbg.punchFast ? 9 : LV.secs[round])) { ph = null; return startMega(); }
-    // Getting tired: weaker punches or lots of misses. Take it easy for a moment.
-    const slow = speeds.length > 14 && med(speeds.slice(-6)) < med(speeds.slice(0, 8)) * .55, low = recent.length >= 7 && recent.reduce((a, x) => a + x, 0) / recent.length < .35;
-    const late = free && combosN > 2 && ph && ph.t0 != null && roundT - ph.t0 > 5 + 3 * ph.n; // no music: the boxes wait, so tired arms show up as long waits
-    if ((slow || low || late) && breathers < 2 && combosN > 2) { breathers++; recent = []; speeds = speeds.slice(-4); ph = { rest: true, notes: [], calls: [], end: b + 8 }; fNext = b + 8; talk("Shake out your arms!"); return; }
-    combosN++; let k = lens(), single = PRO && round > 0 && combosN % 3 === 0; const [seq, name] = single ? [range(1, 3).map(() => ri(0, 2)), ""] : pick(PUNCH_COMBOS[k]), n = seq.length, notes = [], calls = [];
-    const gap = single ? 2 : LV.gap * (!PRO && !free && bpm() > 126 ? 2 : 1), from = single ? 2 : PRO || n > 1 ? 4 : 2 * (!PRO && bpm() > 126 ? 2 : 1);
-    seq.forEach((l, i) => { notes.push({ l, b: b + from + i * gap, i, n, lead: single ? 3 : PRO ? 4 : 3 }); calls.push({ l, b: single ? b + from + i * gap - 1 : b + i }); });
-    if (combosN % (power && power.id === "gold" ? 1 : 3) === 0) notes[n - 1].gold = true;
-    const len = Math.ceil((from + (n - 1) * gap + 1) / 4) * 4; ph = { notes, calls, name, end: b + len, n }; fNext = b + len; ph.t0 = roundT;
-    if (free) ph.end = Infinity;
-  }
-  function callLane(l) { lanes[l].call = 1; talk(PUNCH_LANES[l].n + "!"); tone(PUNCH_LANES[l].f, { d: .1, v: .05, type: "triangle" }); }
-  const mult = () => Math.min(4, 1 + Math.floor(streak / 5) * .5);
-  function hitNote(n, p, dt) {
-    n.hit = true; hits++; roundHits++; asked++; roundAsked++; streak++; bestStreak = Math.max(bestStreak, streak); recent.push(1); if (recent.length > 8) recent.shift();
-    const a = Math.abs(dt), q = free ? (p.v > med(speeds) * 1.15 ? 0 : 1) : a <= LV.win[0] ? 0 : a <= LV.win[1] ? 1 : 2, base = [100, 70, 50][q], pts = Math.round(base * mult() * (n.gold ? 3 : 1) * (power && power.id === "fire" ? 2 : 1) / 5) * 5, l = lanes[n.l], z = zoom();
-    score += pts; boom(n.l, p, n.gold ? 2 : q === 0 ? 1.4 : 1); J.text(l.x, l.y - l.h * .55, n.gold ? "GOLD!" : free ? ["POWER!", "Nice!", ""][q] : ["PERFECT!", "Great!", "Good!"][q], n.gold ? "#FFD43B" : ["#FFF27A", "#8CFFB0", "#FFFFFF"][q], (q === 0 || n.gold ? 46 : 36) * z); J.text(l.x, l.y + l.h * .2, "+" + pts, "#FFFFFF", 26 * z);
-    shots.push({ x: l.x, y: l.y, t: 0, c: n.gold ? "#FFD43B" : l.c, dmg: n.gold ? 2 : 1 }); music.tone(Math.min(1, .75 + streak * .025));
-    if (power && power.id === "zap" && ++zapN % 3 === 0) later(() => zap(), 160);
-    if (n.i === n.n - 1 && ph && ph.notes.every(x => x.hit) && n.n > 1) later(() => combo(ph && ph.name, n.n), 180);
-    if (streak && streak % 10 === 0) { later(() => J.text(W / 2, titleY() + 14 * z, `${streak} in a row!`, "#FF9AE0", 54 * z), J.texts.some(x => x.age < .8 && x.size > 50 * z) ? 700 : 0); J.confetti(W / 2, H * .35, 36); sfx.sparkle(); }
-  }
-  const titleY = () => barB + (W < 620 * zoom() ? 104 : 74) * zoom(); // big words go here: under the score, above the boxes
-  function combo(name, k) { const pts = k * 50 * (power && power.id === "fire" ? 2 : 1), z = zoom(); score += pts; J.texts = J.texts.filter(x => x.size < 50 * z); J.text(W / 2, titleY(), name ? `${name}!` : "Combo!", "#FFFFFF", 58 * z); J.text(W / 2, titleY() + 48 * z, `combo +${pts}`, "#FFD43B", 30 * z); J.flash("#FFFFFF", .12); sfx.magic(); if (k > 2 && (free || Math.random() < .3)) later(() => talk(pick(["Combo!", "Amazing!", "Awesome!"])), 60); }
-  function zap() { const p = 60; score += p * 2; foeHit(2); cracks.push({ bolt: true, x: foeX, y: foeY, t: 0, s: ri(1, 999) }); J.flash("#CFF4FF", .3); J.shake(.4); sfx.zap(); J.text(foeX, foeY - foeS * .6, `⚡ +${p * 2}`, "#CFF4FF", 34 * zoom()); }
-  function missNote(n) { n.miss = true; asked++; roundAsked++; recent.push(0); if (recent.length > 8) recent.shift(); if (PRO && !(power && power.id === "shield")) streak = Math.floor(streak / 2); J.puff(lanes[n.l].x, lanes[n.l].y, "#FFFFFF", 6, 12); }
-  function foeHit(k) { if (!foe) return; foe.hp = Math.max(.12, foe.hp - k * .9 / (PRO ? 30 : 15)); hurtT = .35; J.burst(foeX, foeY, "#FFFFFF", 8 + k * 4, 260, 5); sfx.hit(.8); }
-  function boom(l, p, k) { // the punch itself: shock wave, sparks and glowing cracks on the bag
-    const L = lanes[l] || { x: X(p.x), y: Y(p.y), c: "#FFFFFF", w: 80 }, x = p ? X(p.x) : L.x, y = p ? Y(p.y) : L.y, c = power ? power.c : L.c; if (lanes[l]) lanes[l].pop = 1; J.ring(x, y, "#FFFFFF", L.w * .9 * k, .4, 9); J.ring(x, y, c, L.w * 1.3 * k, .55, 6); J.sparks(x, y, c, Math.round(14 * k), 520); J.burst(x, y, L.c, Math.round(8 * k), 300, 6); J.shake(.22 * k); cracks.push({ x, y, t: 0, c, r: L.w * .55 * k, s: ri(1, 999) }); if (cracks.length > 8) cracks.shift(); sfx.hit(.9); tone(95, { d: .2, v: .2, to: 45, a: .003 });
-  }
-  // Every punch the camera saw. A note in the right box (and near its beat) counts; the wrong height gets a friendly nudge.
-  function onPunch(p) {
-    if (state === "warm") return warmPunch(p); punches++; speeds.push(p.v); if (speeds.length > 60) speeds.splice(8, 1);
-    if (state === "mega") return megaPunch(p); if (state === "ask") return live.push({ p, till: .12, ask: true }); if (state === "play") live.push({ p, till: .16, b: beat() });
-  }
-  const laneAt = p => { const a = Math.max(.12, sense.arm); let k = 0; laneN.forEach((y, i) => { if (Math.abs(p.h.y - y) < Math.abs(p.h.y - laneN[k])) k = i; }); return { k, near: i => Math.abs(p.h.y - laneN[i]) < Math.abs(laneN[1] - laneN[i === 1 ? 0 : i]) * .5 + a * (LV.tol + (power && power.id === "giant" ? .12 : 0)) }; };
-  function judge(dt) {
-    live = live.filter(e => {
-      e.till -= dt; const at = laneAt(e.p);
-      if (e.ask) { if (e.till <= 0) { answer(at.k, e.p); return false; } return true; }
-      if (!ph) return false; const lag = .1 + (off.length >= 5 ? Math.max(-.12, Math.min(.22, med(off))) : 0); let best = null, bd = 9; // the camera sees a punch a moment late; the game learns by how much
-      if (free) { const n = ph.notes.find(n => !n.hit && !n.miss); if (n && ph.on && at.near(n.l)) { hitNote(n, e.p, 0); n.done = roundT; return false; } }
-      else { ph.notes.concat(ph.old || []).forEach(n => { if (n.hit || n.miss) return; const d = secs(e.b - n.b) - lag; if (d > -LV.win[2] * .8 && d < LV.win[2] && at.near(n.l) && Math.abs(d) < bd) { best = n; bd = Math.abs(d); best.d = d; } }); if (best) { off.push(best.d + lag - .1); if (off.length > 12) off.shift(); hitNote(best, e.p, best.d); return false; } }
-      if (e.till > 0) return true;
-      // Right time, wrong box: point to the right one.
-      const n = ph.notes.find(n => !n.hit && !n.miss && (free ? ph.on : Math.abs(secs(e.b - n.b)) < .7)); boomSoft(e.p); if (n && !at.near(n.l)) { const l = lanes[n.l]; J.text(l.x, l.y - l.h * .5, n.l < at.k ? "⬆ Higher!" : "⬇ Lower!", "#FFFFFF", 34 * zoom()); lanes[n.l].call = 1; } return false;
+  function newFoe() { const f = pick(PUNCH_FOES[Math.min(2, Math.floor(kos / 2))].filter(f => !foe || f[1] !== foe.name)), im = new Image(); im.src = `art/stickers/${f[0]}.webp`; foe = { name: f[1], im, hp: 1, show: 1, in: 0, out: 0 }; }
+  const accNow = () => recent.length >= 6 ? recent.reduce((a, b) => a + b, 0) / recent.length : .75;
+  function addPhrase() {
+    const b = fNext, prog = Math.min(1, roundT / roundSecs()), acc = accNow();
+    // Tired arms (weaker punches, or lots of misses): eight easy beats to shake them out. The music keeps going.
+    const slow = speeds.length > 20 && med(speeds.slice(-6)) < med(speeds.slice(0, 10)) * .5; if ((slow || (recent.length >= 7 && acc < .35)) && roundT - lastRest > 25) { lastRest = roundT; recent = []; speeds = speeds.slice(-4); rests.push({ b0: b, b1: b + 8 }); fNext = b + 8; return; }
+    combosN++; let bars = [];
+    if (!PRO) { const L = PUNCH_EASY[Math.max(0, Math.min(2, Math.floor(round * .7 + prog * 1.6 - (acc < .5 ? 1 : 0))))]; bars = [[pick(L)[0], ""]]; }
+    else {
+      const lv = Math.max(0, Math.min(4, Math.round(Math.min(3, round) * .9 + prog * 1.6 - .3 + (acc < .55 ? -1.2 : acc > .92 && combosN > 4 ? .5 : 0)))), one = () => { let c; do c = pick(PUNCH_COMBOS[lv]); while (c[0] === lastSeq); lastSeq = c[0]; return c; }, c = one(), n = c[0].length;
+      bars = n <= 2 ? [[c[0].padEnd(4, "."), c[1]], [c[0].padEnd(4, "."), c[1]]] : n === 3 && round + prog > .8 && Math.random() < .5 ? [[c[0] + ".", c[1]], ["LR..", "One-two"]] : [[c[0].padEnd(8, "."), c[1]]]; // short ones come twice, so the second time he knows it
+    }
+    let at = b; const z0 = Math.random() < .5 ? 0 : 1, mode = PRO ? (Math.random() < [.75, .5, .35][Math.min(2, round)] ? 0 : ri(1, 2)) : combosN > 2 && Math.random() < .4 ? 2 : 0;
+    bars.forEach(([seq, name], k) => {
+      const hitsIn = [...seq].map((ch, i) => [ch, i]).filter(x => x[0] !== "."), c = { name, n: hitsIn.length, left: hitsIn.length, clean: true };
+      hitsIn.forEach(([ch, i], j) => { const z = mode === 1 ? (j === hitsIn.length - 1 ? 1 - z0 : z0) : mode === 2 ? (j % 2 ? 1 - z0 : z0) : bars.length > 1 && k && round > 0 ? 1 - z0 : z0; notes.push({ b: at + i, z, hand: ch === "X" ? -1 : /l/i.test(ch) ? 0 : 1, hook: ch === "l" || ch === "r", c, i: j }); }); at += seq.length;
     });
+    if (combosN % (power && power.id === "gold" ? 1 : 3) === 0 && notes.length) notes[notes.length - 1].gold = true; fNext = Math.max(at, Math.ceil(at / 4) * 4);
   }
+  const mult = () => Math.min(4, 1 + Math.floor(streak / 8) * .5), lagNow = () => .1 + Math.max(-.12, Math.min(.24, off.length >= 5 ? med(off) : lag0)); // the camera sees a punch a moment late; the game learns by how much
+  // Left or right? The tracker can mix up the hands when one hides behind the body, so the game keeps score of how often it agrees, and stops judging hands when it can't tell.
+  const handOf = p => flip ? 1 - p.hand : p.hand, handsSure = () => LV.hands && (seen.length < 6 || seen.reduce((a, b) => a + b, 0) / seen.length > .55);
+  function sawHand(ok) { seen.push(ok ? 1 : 0); if (seen.length > 12) seen.shift(); if (seen.length >= 8 && seen.reduce((a, b) => a + b, 0) / seen.length < .2) { flip = !flip; seen = seen.map(v => 1 - v); } }
+  const isHook = s => s > swing.j + Math.max(.16, (swing.h - swing.j) * .45), hooksSure = () => LV.hooks && (hookOk.length < 5 || hookOk.some(v => v));
+  // A punch just landed: find the glove it was meant for (the closest in time; right hand and right height break ties).
+  function onPlay(p) {
+    const b = beat(), lag = lagNow(), hand = handOf(p); let best = null, bc = 9, bd = 0; notes.forEach(n => { if (n.hit || n.miss) return; const d = secs(b - n.b) - lag; if (Math.abs(d) > LV.win[2]) return; const c = Math.abs(d) + (LV.hands && n.hand !== hand ? .1 : 0) + (zoneOf(p) !== n.z ? .06 : 0); if (c < bc) { best = n; bc = c; bd = d; } });
+    if (!best) return boomSoft(p); off.push(bd + lag - .1); if (off.length > 14) off.shift(); if (LV.hands) sawHand(best.hand === hand); hitNote(best, p, bd);
+  }
+  const zoneOf = p => laneN.length < 2 ? 0 : Math.abs(p.h.y - laneN[0]) < Math.abs(p.h.y - laneN[1]) ? 0 : 1;
+  function hitNote(n, p, d) {
+    const l = lanes[n.z], z = zoom(), a = Math.abs(d), q = a <= LV.win[0] ? 0 : a <= LV.win[1] ? 1 : 2; n.hit = true; hits++; asked++;
+    if (n.hand >= 0 && n.hand !== handOf(p) && handsSure()) { n.c.clean = false; n.c.left--; recent.push(.6); score += 30; boomSoft(p); tip(l, `${PUNCH_HANDS[n.hand].n} hand!`, PUNCH_HANDS[n.hand].c); lit.push({ n, z: n.z, q: 3, t: 0, c: "#9FB0C8" }); return trim(); }
+    streak++; bestStreak = Math.max(bestStreak, streak); recent.push(1); trim(); const pts = Math.round([100, 70, 50][q] * mult() * (n.gold ? 3 : 1) * (power && power.id === "fire" ? 2 : 1) / 5) * 5; score += pts;
+    light(n, q); boom(n.z, p, n.gold ? 1.7 : q === 0 ? 1.25 : .9); J.texts = J.texts.filter(x => x.tag !== n.z); J.text(l.x, l.y - R * 1.35, n.gold ? "GOLD!" : ["PERFECT!", "Great!", "Good!"][q], n.gold ? "#FFD43B" : ["#FFF27A", "#8CFFB0", "#FFFFFF"][q], (q === 0 || n.gold ? 44 : 34) * z); const T = J.texts[J.texts.length - 1]; if (T) T.tag = n.z;
+    shots.push({ x: l.x, y: l.y, t: 0, c: n.gold ? "#FFD43B" : handC(n).c, dmg: n.gold ? 2 : 1 }); music.tone(Math.min(1, .8 + streak * .02)); if (power && power.id === "zap" && ++zapN % 3 === 0) later(() => zap(), 160);
+    if (streak % 10 === 0) { later(() => bigWord(`${streak} in a row!`, "#FF9AE0", 54), 350); J.confetti(W / 2, H * .35, 36); sfx.sparkle(); }
+    later(() => settle(n, p), 150); // the arm has to finish moving before a hook can be told from a straight punch
+  }
+  function settle(n, p) {
+    if (state !== "play") return; const l = lanes[n.z]; if (!l) return; const s = sense.swing(p), gap = Math.abs(laneN[1] - laneN[0]), wrongZ = Math.abs(p.h.y - laneN[n.z]) > gap * (LV.hands ? .66 : .8) + (power && power.id === "giant" ? gap * .2 : 0) && zoneOf(p) !== n.z; let ok = !wrongZ;
+    if (LV.hooks) {
+      const hk = isHook(s); if (n.hook) { hookOk.push(hk); if (hookOk.length > 6) hookOk.shift(); if (s > swing.j + .15) swing.h += (s - swing.h) * .06; } else swing.j += (Math.min(s, .8) - swing.j) * .05;
+      if (n.hook && hk) { score += 50; swirls.push({ x: l.x, y: l.y, t: 0, c: "#FFD43B" }); J.text(l.x - dirX * R * .2, l.y + R * 1.3, "HOOK! +50", "#FFD43B", 30 * zoom()); sfx.zap && sfx.whoosh ? sfx.whoosh() : 0; }
+      else if (ok && n.hook && hooksSure()) { ok = false; tip(l, "Hook: swing it around!", "#FFD43B"); } else if (ok && !n.hook && s > swing.h * .9 && isHook(s)) { ok = false; tip(l, "Straight punch!", "#FFFFFF"); }
+    }
+    if (wrongZ) tip(l, n.z ? "⬇ Lower!" : "⬆ Higher!", "#FFFFFF"); if (!ok) { n.c.clean = false; recent[recent.length - 1] = .7; } if (--n.c.left <= 0 && n.c.clean && n.c.n > 1) combo(n.c);
+  }
+  const trim = () => { while (recent.length > 10) recent.shift(); }, handC = n => n.hand < 0 ? PUNCH_ANY : PUNCH_HANDS[n.hand];
+  let tipT = 0, tips = []; function tip(l, s, c) { if (dbg) tips.push(s); const now = performance.now(); if (now - tipT < 1100) return; tipT = now; J.text(l.x, l.y + R * 1.35, s, c, 34 * zoom()); }
+  function bigWord(s, c, px, sub) { const G = freeGap(), z = zoom(), k = Math.min(1, W * .9 / (s.length * px * z * .55)); J.texts = J.texts.filter(x => x.tag !== "big"); J.text(W / 2, G.y - (sub ? 14 * z : 0), s, c, px * z * k); J.texts[J.texts.length - 1].tag = "big"; if (sub) { J.text(W / 2, G.y + 34 * z, sub, "#FFD43B", 28 * z); J.texts[J.texts.length - 1].tag = "big"; } }
+  function combo(c) { const pts = c.n * 50 * (power && power.id === "fire" ? 2 : 1); score += pts; bigWord(c.name ? `${c.name}!` : "Combo!", "#FFFFFF", 52, `combo +${pts}`); J.flash("#FFFFFF", .1); sfx.magic(); }
+  function zap() { const p = 60; score += p * 2; foeHit(2); cracks.push({ bolt: true, x: foeX, y: foeY, t: 0, s: ri(1, 999) }); J.flash("#CFF4FF", .3); J.shake(.4); sfx.zap(); J.text(foeX, foeY - foeS * .6, `⚡ +${p * 2}`, "#CFF4FF", 34 * zoom()); }
+  function missNote(n) { n.miss = true; asked++; n.c.clean = false; n.c.left--; recent.push(0); trim(); if (PRO && !(power && power.id === "shield")) streak = Math.floor(streak / 2); }
+  function foeHit(k) {
+    if (!foe || foe.out) return; foe.hp = Math.max(0, foe.hp - k / (PRO ? 26 : 12)); hurtT = .35; J.burst(foeX, foeY, "#FFFFFF", 8 + k * 4, 260, 5); sfx.hit(.6); if (foe.hp > .02) return;
+    if (state !== "play" || roundT > roundSecs() - 8) { foe.hp = .1; return; } // the last one is saved for the mega punch
+    foe.hp = 0; foe.out = .001; kos++; score += 250; J.confetti(foeX, foeY, 50, 520); J.ring(foeX, foeY, "#FFD43B", foeS * 1.2, .6, 10); sfx.yay(); bigWord("KNOCKOUT!", "#FFD43B", 58, "+250"); later(() => { if (state === "play") newFoe(); }, 1500);
+  }
+  // The glove that was punched in time lights up in its ring: gold for perfect, green for great, white for good.
+  function light(n, q) { const l = lanes[n.z]; if (!l) return; l.glow = 1; lit.push({ n, z: n.z, q, t: 0, c: n.gold ? "#FFD43B" : ["#FFE45C", "#6DFF9E", "#FFFFFF"][q] }); }
+  function boom(l, p, k) { // the punch itself: shock wave, sparks and glowing cracks on the bag
+    const L = lanes[l] || mid(), x = p ? X(p.h ? p.h.x / asp() : p.x) : L.x, y = p ? Y(p.h ? p.h.y : p.y) : L.y, c = power ? power.c : "#7CF5FF"; if (lanes[l]) lanes[l].pop = 1; J.ring(x, y, "#FFFFFF", L.w * .9 * k, .4, 9); J.ring(x, y, c, L.w * 1.3 * k, .55, 6); J.sparks(x, y, c, Math.round(14 * k), 520); J.shake(.2 * k); cracks.push({ x, y, t: 0, c, r: L.w * .55 * k, s: ri(1, 999) }); if (cracks.length > 6) cracks.shift(); sfx.hit(.9); tone(95, { d: .2, v: .2, to: 45, a: .003 });
+  }
+  const mid = () => { const a = lanes[0], b = lanes[lanes.length - 1]; return a ? { x: a.x, y: (a.y + b.y) / 2, w: a.w, h: a.h } : { x: W / 2, y: H / 2, w: 120, h: 120 }; };
+  // Every punch the camera saw.
+  function onPunch(p) {
+    if (state === "warm") return warmPunch(p); if (state === "rest") { if (stT > .9) startAsk(); return; } if (state === "done") { if (stT > 2.4) keepGoing(); return; }
+    punches++; speeds.push(p.v); if (speeds.length > 60) speeds.splice(10, 1); if (state === "mega") return megaPunch(p); if (state === "ask") return live.push({ p, till: .12 }); if (state === "play" && !away) onPlay(p);
+  }
+  function judge(dt) { live = live.filter(e => { e.till -= dt; if (e.till > 0) return true; let k = 0; laneN.forEach((y, i) => { if (Math.abs(e.p.h.y - y) < Math.abs(e.p.h.y - laneN[k])) k = i; }); answer(k, e.p); return false; }); }
   function boomSoft(p) { const x = X(p.h.x / asp()), y = Y(p.h.y); J.ring(x, y, "#FFFFFF", 60, .35, 5); J.puff(x, y, "#FFFFFF", 5, 9); sfx.thud(.5); score += 5; }
   function play(dt) {
-    roundT += dt; if (free) fbeat += dt * 100 / 60; if (offCam > 2) return; if (ph && !ph.rest) ph.notes.forEach(n => { if (!n.hit && !n.miss && !free && secs(beat() - n.b) > LV.win[2] + .3) missNote(n); });
-    if (!ph || beat() >= ph.end - (free ? 0 : 0) || (free && ph.over)) { const old = ph && !free ? ph.notes.filter(n => !n.hit && !n.miss) : []; if (free) fNext = fbeat + 1.2; nextPhrase(); if (ph) ph.old = old; if (!ph) return; }
-    (ph.old || []).forEach(n => { if (!n.hit && !n.miss && secs(beat() - n.b) > LV.win[2] + .3) missNote(n); });
-    ph.calls.forEach(c => { if (!c.done && beat() >= c.b - .06 * bpm() / 60) { c.done = true; callLane(c.l); } });
-    if (free && !ph.rest) { // no music: the boxes wait for him
-      if (!ph.on && ph.calls.every(c => c.done) && beat() > ph.calls[ph.calls.length - 1].b + .8) { ph.on = true; ph.at = roundT; }
-      if (ph.on) { const n = ph.notes.find(n => !n.hit && !n.miss); if (!n) { ph.fin = ph.fin || roundT; if (roundT - ph.fin > .7) ph.over = true; } else { const since = roundT - Math.max(ph.at, ...ph.notes.map(x => x.done || 0)); if (since > 4 && !n.nag) { n.nag = true; callLane(n.l); } if (since > 9) { ph.notes.forEach(x => { if (!x.hit && !x.miss) missNote(x); }); } } }
-    } else if (free && fbeat >= ph.endAt) ph.over = true; if (free && ph.rest && !ph.endAt) ph.endAt = fbeat + 7;
+    roundT += dt; const b = beat(), left = roundSecs() - roundT; while (fNext < b + lead + 4 && secs(fNext - b) < left) addPhrase();
+    const lag = lagNow(); notes.forEach(n => { if (!n.hit && !n.miss && secs(b - n.b) - lag > LV.win[2]) missNote(n); }); notes = notes.filter(n => b - n.b < 2);
+    rests.forEach(r => { if (!r.said && b > r.b0 - 1) { r.said = true; talk("Shake out your arms!"); } }); rests = rests.filter(r => b < r.b1);
+    if (left < 0 && !notes.some(n => !n.hit && !n.miss) && (!notes.length || b - notes[notes.length - 1].b > 1)) startMega();
   }
+  // After a pause (or stepping out of the picture) everything still to come moves back four beats, so nothing arrives without warning.
+  function later4() { [...notes.filter(n => !n.hit && !n.miss)].forEach(n => { n.b += 4; }); rests.forEach(r => { r.b0 += 4; r.b1 += 4; }); fNext += 4; }
 
   // ---------- Mega punch: one big finish for every round ----------
-  function startMega() { go("mega"); J.texts.length = 0; mega = { ready: false, done: false }; music.tone(.3); talk("Mega punch! Get ready!"); later(() => { if (state === "mega" && mega) { mega.ready = true; talk("Punch!"); sfx.boom(.5); } }, 2300); }
+  function startMega() { go("mega"); J.texts.length = 0; notes = []; mega = { ready: false, done: false }; music.tone(.35); if (!foe || foe.out) newFoe(); talk("Mega punch! Get ready!"); later(() => { if (state === "mega" && mega) { mega.ready = true; talk("Punch!"); sfx.boom(.5); } }, 1700); }
   function megaPunch(p) {
-    if (!mega || !mega.ready || mega.done) return; mega.done = true; const z = zoom(), top = Math.max(1, med(speeds)), pw = Math.max(60, Math.min(100, Math.round(62 + 30 * (p ? p.v / top - .6 : .3)))), pts = pw * 10 * (power && power.id === "fire" ? 2 : 1); score += pts; mega.pw = pw;
-    const l = lanes[1]; boom(1, p || { x: NX(l.x), y: NY(l.y) }, 2.4); J.hit && (J.stop = .12); J.flash("#FFFFFF", .55); J.shake(.9); sfx.boom(1); shots.push({ x: l.x, y: l.y, t: 0, c: "#FFFFFF", big: true }); J.text(W / 2, titleY(), `MEGA PUNCH!`, "#FFD43B", 64 * z); J.text(W / 2, titleY() + 54 * z, `Power ${pw}  +${fmtN(pts)}`, "#FFFFFF", 36 * z); music.tone(1);
+    if (!mega || !mega.ready || mega.done) return; mega.done = true; const top = Math.max(1, med(speeds)), pw = Math.max(60, Math.min(100, Math.round(62 + 30 * (p ? p.v / top - .6 : .3)))), pts = pw * 10 * (power && power.id === "fire" ? 2 : 1); score += pts; mega.pw = pw;
+    const l = mid(); boom(-1, p || { x: NX(l.x), y: NY(l.y) }, 2.4); J.stop = .12; J.flash("#FFFFFF", .55); J.shake(.9); sfx.boom(1); shots.push({ x: l.x, y: l.y, t: 0, c: "#FFFFFF", big: true }); bigWord("MEGA PUNCH!", "#FFD43B", 64, `Power ${pw}  +${fmtN(pts)}`); music.tone(1);
   }
-  function knockOut() { if (!foe || foe.out) return; foe.hp = 0; foe.out = .001; J.confetti(foeX, foeY, 80, 640); [0, 90, 200].forEach((d, i) => later(() => { J.ring(foeX, foeY, ["#FFD43B", "#FF8FC7", "#7CF5FF"][i], foeS * (1 + i * .4), .7, 10); J.sparks(foeX, foeY, "#FFFFFF", 16, 700); }, d)); sfx.yay(); later(() => talk("Knockout!"), 350); later(endRound, 2600); }
-  function endRound() {
-    if (state !== "mega") return; mega = null; const last = round >= LV.rounds - 1; if (last) return finish(); go("rest"); restT = 0; music.vol(.28); music.tone(.12); foe = null;
-    talk("Great round! Take a rest.", P(.6), "Breathe in", P(2.6), "and breathe out.", P(2.2), "Breathe in", P(2.6), "and breathe out.");
-  }
+  function knockOut() { if (!foe || foe.out) return; foe.hp = 0; foe.out = .001; kos++; J.confetti(foeX, foeY, 80, 640); [0, 90, 200].forEach((d, i) => later(() => { J.ring(foeX, foeY, ["#FFD43B", "#FF8FC7", "#7CF5FF"][i], foeS * (1 + i * .4), .7, 10); J.sparks(foeX, foeY, "#FFFFFF", 16, 700); }, d)); sfx.yay(); later(() => talk("Knockout!"), 250); later(endRound, 1700); }
+  // Between rounds nothing makes them wait: catch your breath as long as you like, and punch the bag to go on.
+  function endRound() { if (state !== "mega") return; mega = null; foe = null; music.vol(.3); music.tone(.15); if ((round + 1) % LV.rounds === 0) return finish(); go("rest"); restT = 0; talk("Great round! Punch the bag when you're ready."); }
+  function keepGoing() { if (state !== "done") return; put(""); startAsk(); }
 
-  // ---------- The question: rest, think, and punch the right answer for a power-up ----------
+  // ---------- The question between rounds: punch the right answer for a power-up ----------
   const easyToHold = r => { const ask = askText(r.ask || []), nums = (ask.match(/[\d,.]+/g) || []).map(unfmt).filter(n => n || n === 0); if (r.kind === "long" || ask.length > 90 || /class="wp"|rectq/.test(r.prompt) || r.choices.length < 2 || r.choices.some(c => String(c).length > 9)) return false; if (/times/.test(ask) && nums.filter(n => n > 12).length > 0 && nums.filter(n => n > 5).length > 1) return false; if (/divided/.test(ask) && nums[0] > 144) return false; return !(/plus|minus/.test(ask) && nums.filter(n => n >= 100).length > 1); };
   function makeQ() {
     const trackN = PRO ? pick(["math", "math", "numbers"]) : pick(["letters", "letters", "numbers"]), make = PRO ? { math: mathRoundPro, numbers: numberRoundPro }[trackN] : { letters: letterRound, numbers: numberRound }[trackN], lv = skillOf(trackN); let r = null;
@@ -11134,31 +11188,31 @@ function gamePunch(root, tools) {
     return { r, track: trackN, opts: opts.length === 3 ? opts : [opts[0], null, opts[1]], out: [], tries: 0, at: 0, open: false };
   }
   function startAsk() {
-    Q = makeQ(); go("ask"); setLanes(); askEl.hidden = false; $(".pkhint", askEl).hidden = true; showPrompt($(".prompt", askEl), Q.r); if (Q.r.relayout) Q.r.relayout($(".prompt", askEl)); live = []; placeAsk(); const parts = ["Power-up question!", P(.3), ...Q.r.ask, P(.3), "Punch the answer!"]; talk(...parts); // read aloud for everyone: the iPad is across the room
-    later(() => { if (Q) { Q.open = true; Q.at = stT; live = []; } }, partTimes(parts).slice(-1)[0] * 1000);
+    Q = makeQ(); go("ask"); setLanes(); askEl.hidden = false; $(".pkhint", askEl).hidden = true; showPrompt($(".prompt", askEl), Q.r); if (Q.r.relayout) Q.r.relayout($(".prompt", askEl)); live = []; placeAsk(); const parts = [...(round < 1 ? ["Power-up question!", P(.2)] : []), ...Q.r.ask, ...(round < 1 ? [P(.2), "Punch the answer!"] : [])]; talk(...parts); // read aloud for everyone: the screen is across the room
+    later(() => { if (Q) { Q.open = true; Q.at = stT; live = []; } }, PRO ? 1100 : Math.max(1100, partTimes(parts).slice(-1)[0] * 1000 - 600)); // big kids can answer as soon as they know; Luka hears it first
   }
   function answer(i, p) {
     if (!Q || !Q.open || Q.opts[i] == null || Q.out.includes(i)) return; const ch = Q.opts[i], r = Q.r, l = lanes[i], hint = $(".pkhint", askEl);
     if (ch !== r.answer) {
       Q.open = false; Q.tries++; Q.out.push(i); sfx.boop(); J.puff(l.x, l.y, "#FFFFFF", 10, 14); if (Q.tries === 1) { logAnswer("b", Q.track, r, false, ch); if (!PRO) { lukaRemember(r, ch); lukaReviewed(r, false); } }
-      hint.hidden = false; let wait = 3200;
-      if (PRO) { if (Q.tries === 1) { hint.innerHTML = `💡 ${esc(tutorHint(r, ch).text)}`; placeAsk(); talk("Not quite. Here's a hint."); wait = 3600; } else { const w = workedOf(r); hint.innerHTML = "📘 " + (w ? w.join("<br>") : esc(askText(whyOf(r)))); placeAsk(); talk("Let's look at how to solve it."); Q.show = true; wait = 4200; } }
+      hint.hidden = false; let wait = 2600;
+      if (PRO) { if (Q.tries === 1) { hint.innerHTML = `💡 ${esc(tutorHint(r, ch).text)}`; placeAsk(); talk("Not quite. Here's a hint."); wait = 2600; } else { const w = workedOf(r); hint.innerHTML = "📘 " + (w ? w.join("<br>") : esc(askText(whyOf(r)))); placeAsk(); talk("Let's look at how to solve it."); Q.show = true; wait = 3400; } }
       else { hint.hidden = true; const w = r.wrong(ch), s = [...w, P(.3), "Try again!"]; talk(...s); if (Q.tries > 1) Q.show = true; wait = partTimes(s).slice(-1)[0] * 1000; }
       later(() => { if (Q) { Q.open = true; live = []; if (Q.show) lanes[Q.opts.indexOf(r.answer)].call = 1; } }, wait); return;
     }
     Q.open = false; Q.right = i; if (!Q.tries) { logAnswer("b", Q.track, r, true, null); lukaReviewed(r, true); } if (r.onRight) r.onRight($(".prompt", askEl)); boom(i, p || { x: NX(l.x), y: NY(l.y) }, 1.6); J.confetti(l.x, l.y, 50); sfx.yay(); if (!Q.tries) score += 300;
     const had = power && power.id, pw = pick(PUNCH_POWERS.filter(x => x.id !== had)); talk(pick(["Yes!", "You got it!", "Awesome!"]), P(.2), pw.line);
-    later(() => { askEl.hidden = true; Q = null; power = pw; go("power"); sfx.levelup(); setLanes(); J.flash(pw.c, .35); for (let k = 0; k < 3; k++) later(() => J.ring(W / 2, H * .45, pw.c, 260 + k * 60, .7, 10), k * 140); later(() => { if (state === "power") startRound(round + 1); }, 2900); }, 1100);
+    later(() => { askEl.hidden = true; Q = null; power = pw; go("power"); sfx.levelup(); setLanes(); J.flash(pw.c, .35); for (let k = 0; k < 3; k++) later(() => J.ring(W / 2, H * .45, pw.c, 260 + k * 60, .7, 10), k * 140); later(() => { if (state === "power") startRound(round + 1); }, 1700); }, 800);
   }
 
   // ---------- The end ----------
   function finish() {
     go("done"); music.vol(.35); music.tone(.5); const acc = asked ? hits / asked : 1, stars = acc >= .8 ? 3 : acc >= .5 ? 2 : 1, was = store.get("punchBest", 0), day = dayKey(), first = store.get("punchDay", "") !== day, before = beltOf(store.get("punchDays", 0));
-    if (score > was) store.set("punchBest", score); store.set("punchTimes", [...store.get("punchTimes", []).filter(t => Date.now() - t < 36e5), Date.now()]); if (first) { store.set("punchDay", day); store.set("punchDays", store.get("punchDays", 0) + 1); } const B = beltOf(store.get("punchDays", 0)), up = B.i > before.i;
-    award(40 + stars * 10, 10 + stars * 5); chip.textContent = `⭐ best ${fmtN(Math.max(was, score))}`; foe = null; ph = null; celebrate();
-    put(`<b>🏆 Workout done!</b><div class="pkstars">${range(1, 3).map(i => `<i class="${i <= stars ? "on" : ""}" style="--i:${i}">★</i>`).join("")}</div><div class="pkscore">${fmtN(score)}</div><p>${score > was && was ? "🎉 New best score! · " : ""}🥊 ${punches} punches · 🔥 ${bestStreak} in a row</p>
-      <div class="pkbeltrow">${beltSvg(B.c)}<p><b>${up ? `New belt: ${B.name}!` : `${B.name} belt`}</b><small>${B.next ? `${B.next.left} more workout day${B.next.left > 1 ? "s" : ""} to ${B.next.name.toLowerCase()}. ${first ? "Come back tomorrow for the next one!" : "You already earned today's!"}` : "The top belt!"}</small></p></div><div class="pkrow"><button class="pkgo" data-home>🏠 Rest my arms</button><button class="pklink" data-again>Play again</button></div>`);
-    talk("Workout done! Great job!", P(.2), up ? "You earned a new belt!" : "Now let your arms rest."); $("[data-home]", card).addEventListener("click", () => { if (first) { music.stop(); reward("Fantastic!", goHome); } else goHome(); }); $("[data-again]", card).addEventListener("click", () => { put(""); intro(); }); later(() => { if (state === "done") music.stop(3); }, 12000);
+    if (score > was) store.set("punchBest", score); if (first) { store.set("punchDay", day); store.set("punchDays", store.get("punchDays", 0) + 1); } const B = beltOf(store.get("punchDays", 0)), up = B.i > before.i;
+    award(40 + stars * 10, 10 + stars * 5); chip.textContent = `⭐ best ${fmtN(Math.max(was, score))}`; foe = null; notes = []; if (off.length >= 5) store.set("_punchLag", Math.round(med(off) * 100) / 100); if (LV.hooks) store.set("punchSwing", { j: Math.round(swing.j * 100) / 100, h: Math.round(swing.h * 100) / 100 }); celebrate();
+    put(`<b>🏆 Workout done!</b><div class="pkstars">${range(1, 3).map(i => `<i class="${i <= stars ? "on" : ""}" style="--i:${i}">★</i>`).join("")}</div><div class="pkscore">${fmtN(score)}</div><p>${score > was && was ? "🎉 New best score! · " : ""}🥊 ${punches} punches · 🔥 ${bestStreak} in a row · 👾 ${kos} knocked out</p>
+      <div class="pkbeltrow">${beltSvg(B.c)}<p><b>${up ? `New belt: ${B.name}!` : `${B.name} belt`}</b><small>${B.next ? `${B.next.left} more workout day${B.next.left > 1 ? "s" : ""} to ${B.next.name.toLowerCase()}. ${first ? "Come back tomorrow for the next one!" : "You already earned today's!"}` : "The top belt!"}</small></p></div><div class="pkrow"><button class="pkgo" data-more>🥊 Keep going</button><button class="pklink" data-home>🏠 All done</button><button class="pklink" data-again>🎵 Change the song</button></div><p class="fine">Or just punch the bag to keep going!</p>`);
+    talk("Workout done! Great job!", P(.2), up ? "You earned a new belt!" : "Punch the bag to keep going!"); $("[data-more]", card).addEventListener("click", keepGoing); $("[data-home]", card).addEventListener("click", () => { if (first) { music.stop(); reward("Fantastic!", goHome); } else goHome(); }); $("[data-again]", card).addEventListener("click", () => { put(""); intro(); }); later(() => { if (state === "done") music.stop(3); }, 20000);
   }
 
   // ---------- Drawing ----------
@@ -11179,26 +11233,65 @@ function gamePunch(root, tools) {
   function drawFoe(t, dt) {
     if (!foe) return; foe.in = Math.min(1, foe.in + dt * 1.6); foe.show += (foe.hp - foe.show) * Math.min(1, dt * 6); hurtT = Math.max(0, hurtT - dt); let s = foeS * GFX.ease.outBack(foe.in), x = foeX + (hurtT > 0 ? Math.sin(t * 70) * 9 * hurtT * 3 : 0), y = foeY + Math.sin(t * 2.4) * foeS * .05, rot = Math.sin(t * 1.7) * .05;
     if (foe.out) { foe.out += dt; const k = foe.out; y -= Math.sin(Math.min(1, k) * 2.2) * H * .5 - Math.max(0, k - .4) * H * .3; x += (foeX < W / 2 ? -1 : 1) * k * W * .25; rot = k * 9; s *= Math.max(0, 1 - k * .5); if (k > 2) return; }
-    const beatK = free ? 0 : Math.pow(1 - (beat() % 1 + 1) % 1, 3) * .06; GFX.glow(g, x, y, s * .85, hurtT > 0 ? "#FFFFFF" : "#8A5BFF", .5); g.save(); g.translate(x, y); g.rotate(rot); g.scale(1 + beatK + hurtT * .3, 1 - beatK * .6 - hurtT * .3);
+    const beatK = pulse() * .06; GFX.glow(g, x, y, s * .85, hurtT > 0 ? "#FFFFFF" : "#8A5BFF", .5); g.save(); g.translate(x, y); g.rotate(rot); g.scale(1 + beatK + hurtT * .3, 1 - beatK * .6 - hurtT * .3);
     if (foe.im.complete && foe.im.naturalWidth) { g.imageSmoothingQuality = "high"; g.drawImage(foe.im, -s / 2, -s / 2, s, s); if (hurtT > .15) { g.globalCompositeOperation = "lighter"; g.globalAlpha = .6; g.drawImage(foe.im, -s / 2, -s / 2, s, s); } } g.restore();
     if (!foe.out) { const w = foeS * .9, h = 13 * zoom(), bx = foeX - w / 2, by = Math.max(barB + 26 * zoom(), foeY - foeS * .66 - h); GFX.rr(g, bx - 3, by - 3, w + 6, h + 6, h); g.fillStyle = "rgba(15,28,58,.85)"; g.fill(); if (foe.show > .02) { GFX.rr(g, bx, by, w * foe.show, h, h / 2); g.fillStyle = foe.show > .5 ? "#5CE08A" : foe.show > .25 ? "#FFD43B" : "#FF6B57"; g.fill(); } word(foe.name, foeX, by - 15 * zoom(), 20 * zoom()); }
   }
-  function ball(x, y, r, c, gold, t) { GFX.glow(g, x, y, r * 2.4, c, .9); const gr = g.createRadialGradient(x - r * .35, y - r * .35, r * .1, x, y, r); gr.addColorStop(0, "#FFFFFF"); gr.addColorStop(.35, GFX.shade(c, .35)); gr.addColorStop(1, GFX.shade(c, -.15)); g.fillStyle = gr; if (gold) GFX.star5(g, x, y, r * 1.35, t * 2); else { g.beginPath(); g.arc(x, y, r, 0, 7); } g.fill(); g.lineWidth = 3; g.strokeStyle = "rgba(15,28,58,.8)"; g.stroke(); }
-  function drawNotes(t) {
-    if (!ph || state !== "play") return; const b = beat(), z = zoom(), nx = ph.notes.find(n => !n.hit && !n.miss);
-    [...(ph.old || []), ...ph.notes].forEach(n => {
-      if (n.hit || n.miss) return; const l = lanes[n.l], r = Math.min(l.h, l.w) * .27; let k = free ? (ph.on ? 1 : 0) : 1 - (n.b - b) / n.lead; if (k < 0) return; if (free) { n.f = Math.min(1, (n.f || 0) + .06); k = n.f; }
-      const late = !free && k > 1, kk = Math.min(1, k), sx = foeX + (l.x > foeX ? 1 : -1) * foeS * .3, x = sx + (l.x - sx) * kk, y = foeY + (l.y - foeY) * Math.min(1, kk * 2.2), on = free ? (n === nx ? 1 : .3) : Math.max(0, 1 - Math.abs(n.b - b) * .9);
-      if (!free && kk < 1) { g.save(); g.globalAlpha = .28 * Math.min(1, kk * 4); g.strokeStyle = l.c; g.lineWidth = r * .7; g.lineCap = "round"; g.beginPath(); g.moveTo(x, y); g.lineTo(l.x, l.y); g.stroke(); g.restore(); }
-      if (!free && kk > .3) { const q = 1 + (1 - kk) * 1.6; g.globalAlpha = Math.min(1, (kk - .3) * 2.5); g.lineWidth = 5; g.strokeStyle = l.c; GFX.rr(g, l.x - l.w / 2 * q, l.y - l.h / 2 * q, l.w * q, l.h * q, 22 * q); g.stroke(); g.globalAlpha = 1; } // closes in on the box: punch when it fits
-      l.glow = Math.max(l.glow, on); g.globalAlpha = free && n !== nx ? .75 : 1; const same = free ? ph.notes.filter(m => m.l === n.l && !m.hit && !m.miss && m.i < n.i).length : 0; ball(x + same * r * 1.7, y, r * (late ? 1.15 + .1 * Math.sin(t * 20) : 1) * (free && n === nx ? 1.12 + .06 * Math.sin(t * 8) : 1), n.gold ? "#FFD43B" : l.c, n.gold, t); if (n.n > 1) word(n.i + 1, x + same * r * 1.7, y + 1, r * 1.15); g.globalAlpha = 1;
+  function ball(x, y, r, c, gold, t) { GFX.glow(g, x, y, r * 2.4, c, .9); const gr = g.createRadialGradient(x - r * .35, y - r * .35, r * .1, x, y, r); gr.addColorStop(0, "#FFFFFF"); gr.addColorStop(.35, GFX.shade(c, .35)); gr.addColorStop(1, GFX.shade(c, -.15)); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.lineWidth = 3; g.strokeStyle = "rgba(15,28,58,.8)"; g.stroke(); }
+  // ---------- The lanes, the rings on the bag and the sliding gloves ----------
+  const pulse = () => free && state !== "play" ? 0 : Math.pow(1 - ((beat() % 1) + 1) % 1, 3);
+  function drawLanes(t, moving) {
+    const z = zoom(), b = moving ? beat() : 0, p = moving ? pulse() : .5 + .5 * Math.sin(t * 5), far = dirX < 0 ? -30 : W + 30;
+    lanes.forEach(l => {
+      const x0 = Math.min(l.x, far), x1 = Math.max(l.x, far), h = R * 1.72, gr = g.createLinearGradient(l.x, 0, far, 0); gr.addColorStop(0, "rgba(9,17,42,.66)"); gr.addColorStop(1, "rgba(9,17,42,.38)"); g.fillStyle = gr; g.fillRect(x0, l.y - h / 2, x1 - x0, h);
+      if (l.glow > .02) { g.save(); g.globalCompositeOperation = "lighter"; const q = g.createLinearGradient(l.x, 0, l.x + dirX * R * 7, 0); q.addColorStop(0, GFX.rgba(l.hot, .55 * l.glow)); q.addColorStop(1, GFX.rgba(l.hot, 0)); g.fillStyle = q; g.fillRect(x0, l.y - h / 2, x1 - x0, h); g.restore(); }
+      g.fillStyle = "rgba(255,255,255,.55)"; g.fillRect(x0, l.y - h / 2 - 1.5, x1 - x0, 3); g.fillRect(x0, l.y + h / 2 - 1.5, x1 - x0, 3);
+      if (moving) for (let k = Math.ceil(b + .5); (k - b) * ppb < Math.abs(far - l.x); k++) { g.fillStyle = k % 4 ? "rgba(255,255,255,.13)" : "rgba(255,255,255,.34)"; g.fillRect(l.x + dirX * (k - b) * ppb - 1.5, l.y - h / 2, 3, h); }
+      // The ring on the bag: beats with the music, and takes the color of the glove that is about to arrive.
+      const r = R * (1 + p * .07 + l.pop * .12), near = l.near || 0; GFX.glow(g, l.x, l.y, r * (1.7 + near * .5), l.hot, .3 + near * .5 + l.glow * .5); g.beginPath(); g.arc(l.x, l.y, r, 0, 7); g.fillStyle = `rgba(9,17,42,${.5 - near * .2})`; g.fill(); g.lineWidth = 11 * z; g.strokeStyle = "rgba(9,17,42,.75)"; g.stroke(); g.lineWidth = 6 * z; g.strokeStyle = near > .05 ? l.hot : "#FFFFFF"; g.stroke();
+      g.lineWidth = 2.5 * z; g.strokeStyle = "rgba(255,255,255,.5)"; g.beginPath(); g.arc(l.x, l.y, r * .62, 0, 7); g.stroke();
     });
   }
+  // One glove: blue L or red R (orange for Luka: either hand). A hook has a big yellow arrow curling around it. on = how lit up it is.
+  function glove(x, y, d, n, on = 0, al = 1, dead = false) {
+    const H1 = handC(n), c = dead ? "#8A94A8" : H1.c, z = zoom(), im = gloveArt(c), dir = -dirX, t = performance.now() / 1000; g.save(); g.globalAlpha = al; g.translate(x, y);
+    if (n.gold && !dead) { GFX.glow(g, 0, 0, d * 1.1, "#FFD43B", .9); g.fillStyle = "#FFD43B"; g.strokeStyle = "rgba(9,17,42,.8)"; g.lineWidth = 3; GFX.star5(g, 0, 0, d * .78, t * 1.5); g.fill(); g.stroke(); }
+    if (on > 0) GFX.glow(g, 0, 0, d * (.9 + on * .5), on > .8 ? "#FFF3B0" : c, on * .95);
+    g.beginPath(); g.arc(0, 0, d / 2, 0, 7); g.fillStyle = GFX.shade(c, -.62); g.fill(); g.lineWidth = 4 * z; g.strokeStyle = on > .5 ? "#FFFFFF" : GFX.shade(c, .35); g.stroke();
+    if (im) { g.save(); g.scale(dir, (n.hand === 1 ? -1 : 1)); g.rotate(Math.PI / 2); g.drawImage(im, -d * .5, -d * .52, d, d); g.restore(); } if (on > .6) { g.globalCompositeOperation = "lighter"; g.globalAlpha = al * (on - .6); g.beginPath(); g.arc(0, 0, d / 2, 0, 7); g.fillStyle = "#FFF6D0"; g.fill(); g.globalCompositeOperation = "source-over"; g.globalAlpha = al; }
+    if (n.hook && !dead) { // the swing: a curled arrow
+      const r = d * .6, s = n.z ? 1 : -1; g.save(); g.scale(dir, -s); g.lineCap = "round"; g.lineJoin = "round"; const a0 = 2.9, a1 = 5.95, ax = Math.cos(a1) * r, ay = Math.sin(a1) * r, th = a1 + 1.75, k = d * .24; for (const [w, col] of [[d * .2, "rgba(9,17,42,.9)"], [d * .11, "#FFD43B"]]) { g.lineWidth = w; g.strokeStyle = g.fillStyle = col; g.beginPath(); g.arc(0, 0, r, a0, a1); g.stroke(); g.beginPath(); g.moveTo(ax + Math.cos(th) * k, ay + Math.sin(th) * k); g.lineTo(ax + Math.cos(th + 2.25) * k, ay + Math.sin(th + 2.25) * k); g.lineTo(ax + Math.cos(th - 2.25) * k, ay + Math.sin(th - 2.25) * k); g.closePath(); g.lineWidth = Math.max(1, w * .45); g.stroke(); g.fill(); } g.restore();
+    }
+    if (H1.l) word(H1.l, -dir * d * .02, d * .03, d * .52); g.restore();
+  }
+  const slideX = (l, beats) => l.x + dirX * beats * ppb, curl = (n, beats) => n.hook && beats > 0 && beats < 1.5 ? Math.sin(beats / 1.5 * Math.PI) * R * .42 * (n.z ? 1 : -1) : 0; // a hook swings into its ring
+  function drawNotes(t, dt) {
+    const b = beat(), z = zoom(), d = R * 1.62; lanes.forEach(l => { l.near = 0; l.hot = l.glow > .02 ? l.hot : "#FFFFFF"; }); const vis = notes.filter(n => (n.b - b) < lead + 1 && !n.hit);
+    vis.forEach((n, i) => { const m = vis[i + 1]; if (!m || m.c !== n.c || n.miss) return; const A = lanes[n.z], B = lanes[m.z]; g.strokeStyle = "rgba(255,255,255,.4)"; g.lineWidth = 9 * z; g.lineCap = "round"; g.beginPath(); g.moveTo(slideX(A, n.b - b), A.y); g.lineTo(slideX(B, m.b - b), B.y); g.stroke(); }); // gloves of one combo hang together
+    [...vis].reverse().forEach(n => {
+      const l = lanes[n.z], k = n.b - b, s = Math.abs(secs(k)); if (n.miss) { const a = Math.max(0, 1 + k * .8); glove(slideX(l, k), l.y + (1 - a) * R * .8, d * (.7 + a * .3), n, 0, a * .6, true); return; }
+      const on = Math.max(0, 1 - s / (LV.win[1] * 1.5)); if (on > l.near) { l.near = on; l.hot = handC(n).c; } glove(slideX(l, k), l.y + curl(n, k), d * (1 + on * .12), n, on * .75);
+    });
+    drawLit(dt);
+  }
+  // Punched in time: the glove stops in its ring, flares up and bursts into rays.
+  function drawLit(dt) {
+    lit.forEach(e => {
+      e.t += dt; const l = lanes[e.z], k = e.t / .5; if (!l || k >= 1) return; l.hot = e.c; const a = 1 - k * k, d = R * 1.62 * (1.12 + k * .7); if (e.q > 2) { glove(l.x, l.y, R * 1.5, e.n, 0, a * .6, true); return; }
+      g.save(); g.globalCompositeOperation = "lighter"; GFX.glow(g, l.x, l.y, R * (3 - k), e.c, a); g.translate(l.x, l.y); g.rotate(e.t * 1.4); g.fillStyle = GFX.rgba(e.c, a * [.75, .45, .25][e.q]); const N = [12, 8, 6][e.q], r1 = R * (1.2 + k * [2, 1.3, .9][e.q]); for (let i = 0; i < N; i++) { const an = i / N * 6.283; g.beginPath(); g.moveTo(Math.cos(an - .09) * R * .8, Math.sin(an - .09) * R * .8); g.lineTo(Math.cos(an) * r1, Math.sin(an) * r1); g.lineTo(Math.cos(an + .09) * R * .8, Math.sin(an + .09) * R * .8); g.fill(); } g.restore(); glove(l.x, l.y, d, e.n, 1, a);
+    }); lit = lit.filter(e => e.t < .5);
+    swirls.forEach(s => { s.t += dt; const k = s.t / .5; if (k >= 1) return; g.save(); g.translate(s.x, s.y); g.globalAlpha = 1 - k; g.lineCap = "round"; g.strokeStyle = s.c; for (let i = 0; i < 2; i++) { g.lineWidth = 12 * zoom() * (1 - k); g.beginPath(); g.arc(0, 0, R * (1 + k * 1.3), k * 9 + i * 3.14, k * 9 + i * 3.14 + 2); g.stroke(); } g.restore(); }); swirls = swirls.filter(s => s.t < .5);
+  }
+  // Warm-up: a glove slides into the ring over and over, to show what to do.
+  function drawWarm(t) {
+    const s = reach && reach.steps[reach.i], z = zoom(); if (!s || !lanes.length) return; const l = lanes[s.z], b = 1.6 - ((stT - reach.t0) % 2.1) * 1.25; drawLanes(t, false); if (reach.at < 1e8) { const n = { hand: s.hand, hook: s.hook, z: s.z }, k = Math.max(0, b); glove(slideX(l, k * 1.4), l.y + curl(n, k * .9), R * 1.62, n, b < .25 ? 1 : 0, b < -.75 ? .3 : 1); }
+    const G = freeGap(), h = handC(s), sub = s.hook ? "Swing around, like a big hug" : LV.hands ? "Straight at the ring" : "Punch the ring!", px = Math.min(62 * z, W / 9); word(s.hand < 0 ? (s.z ? "Low!" : "High!") : `${h.n} ${s.hook ? "HOOK" : "hand"}`, W / 2, G.y - 14 * z, px, h.c); word(sub, W / 2, G.y + px * .75, px * .5);
+  }
   function drawHud(t, dt) {
-    const z = zoom(), top = barY, px = 26 * z, py = barB + 14 * z; dispScore += (score - dispScore) * Math.min(1, dt * 9); if (["count", "play", "mega", "ask", "rest", "power"].includes(state)) {
+    const z = zoom(), top = barY, px = 26 * z, py = barB + 14 * z; dispScore += (score - dispScore) * Math.min(1, dt * 9); if (["play", "mega", "ask", "rest", "power"].includes(state)) {
       const thin = W < 620 * z, sy = thin ? barB + 20 * z : top; if (!thin || state !== "ask") word(fmtN(Math.round(dispScore)), W / 2, sy, 44 * z); if (streak > 2 && state !== "ask" && state !== "mega") word(`🔥 ${streak}  ×${mult()}`, W / 2, sy + 36 * z, 24 * z, "#FFB02E");
-      for (let i = 0; i < LV.rounds; i++) { g.beginPath(); g.arc(px + i * 24 * z, py, 8 * z, 0, 7); g.fillStyle = i < round || (i === round && state === "rest") ? "#5CE08A" : i === round ? "#FFD43B" : "rgba(255,255,255,.35)"; g.fill(); g.lineWidth = 3; g.strokeStyle = "rgba(15,28,58,.8)"; g.stroke(); }
-      if (state === "play") { const w = 74 * z, k = Math.min(1, roundT / LV.secs[round]); GFX.rr(g, px - 8 * z, py + 16 * z, w, 9 * z, 5 * z); g.fillStyle = "rgba(15,28,58,.7)"; g.fill(); if (k > .04) { GFX.rr(g, px - 8 * z, py + 16 * z, w * k, 9 * z, 5 * z); g.fillStyle = "#FFD43B"; g.fill(); } }
+      const r0 = round % LV.rounds; for (let i = 0; i < LV.rounds; i++) { g.beginPath(); g.arc(px + i * 24 * z, py, 8 * z, 0, 7); g.fillStyle = i < r0 || (i === r0 && state === "rest") ? "#5CE08A" : i === r0 ? "#FFD43B" : "rgba(255,255,255,.35)"; g.fill(); g.lineWidth = 3; g.strokeStyle = "rgba(15,28,58,.8)"; g.stroke(); }
+      if (state === "play") { const w = 74 * z, k = Math.min(1, roundT / roundSecs()); GFX.rr(g, px - 8 * z, py + 16 * z, w, 9 * z, 5 * z); g.fillStyle = "rgba(15,28,58,.7)"; g.fill(); if (k > .04) { GFX.rr(g, px - 8 * z, py + 16 * z, w * k, 9 * z, 5 * z); g.fillStyle = "#FFD43B"; g.fill(); } }
       if (power && state !== "power") { word(power.em, W - 30 * z, py + 6 * z, 34 * z); word(power.name, W - 54 * z, py + 7 * z, 21 * z, power.c, "right"); }
     }
   }
@@ -11208,6 +11301,13 @@ function gamePunch(root, tools) {
     GFX.glow(g, ex, ey, 90 * z, "#FF9A3C", .55); g.beginPath(); g.moveTo(x, y); g.lineTo(x - dx * n - dy * n * .8, y - dy * n - dx * n * .8); g.lineTo(x - dx * n + dy * n * .8, y - dy * n + dx * n * .8); g.closePath(); g.lineJoin = "round"; g.lineWidth = 5 * z; g.strokeStyle = "#173A5E"; g.stroke(); g.fillStyle = "#FF9A3C"; g.fill();
     if (dx) { word("📷", bx - dx * 12 * z, by, 34 * z); word("Camera", dx < 0 ? 18 * z : W - 18 * z, by + 40 * z, 25 * z, "#FFD43B", dx < 0 ? "left" : "right"); } else { word("📷 Camera", bx, by, 27 * z, "#FFD43B"); }
   }
+  const megaY = () => { const l = mid(), a = l.y - H * .2 - 12 * zoom(); return a - barB > 60 * zoom() ? (barB + a) / 2 : Math.min(H - 40 * zoom(), l.y + H * .28); };
+  // The first seconds of a workout: what the gloves mean.
+  function hintBar(z) {
+    const y = H - 34 * z; g.globalAlpha = Math.min(1, kidHint); if (!LV.hands) { word("Punch when the glove fits the ring!", W / 2, y, Math.min(32 * z, W / 17)); g.globalAlpha = 1; return; }
+    const px = Math.min(27 * z, W / 25), d = px * 1.7, it = [[{ hand: 0 }, "left"], [{ hand: 1 }, "right"], [{ hand: 0, hook: true, z: 0 }, "hook: swing around"]]; g.font = `800 ${Math.round(px)}px "Baloo 2", sans-serif`; const ws = it.map(([, s]) => d * 1.5 + g.measureText(s).width + px * 1.1); let x = (W - ws.reduce((a, b) => a + b, 0)) / 2; GFX.rr(g, x - px * .6, y - d * .8, ws.reduce((a, b) => a + b, 0) + px * .6, d * 1.6, d * .8); g.fillStyle = "rgba(9,17,42,.72)"; g.fill();
+    it.forEach(([n, s], i) => { glove(x + d * .6, y, d, n); word(s, x + d * 1.4, y, px, "#FFFFFF", "left"); x += ws[i]; }); g.globalAlpha = 1;
+  }
   function draw(t, dt) {
     g.clearRect(0, 0, W, H); const z = zoom();
     if (["intro", "eye", "loading"].includes(state)) { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, stream ? "rgba(20,33,61,.55)" : "#2B1B5A"); gr.addColorStop(1, stream ? "rgba(20,33,61,.8)" : "#8A2F5A"); g.fillStyle = gr; g.fillRect(0, 0, W, H); GFX.stars(g, W, H, t, 60, .5); return; }
@@ -11216,45 +11316,43 @@ function gamePunch(root, tools) {
       C.forEach(([x, y]) => { const px = Math.max(16 * z, Math.min(W - 16 * z, x)), py = Math.max(16 * z, Math.min(H - 16 * z, y)); g.beginPath(); g.arc(px, py, 15 * z, 0, 7); g.fillStyle = "#FFFFFF"; g.fill(); g.lineWidth = 5; g.strokeStyle = "#173A5E"; g.stroke(); }); drawEye(t); J.begin(g, t); J.end(g); return;
     }
     J.begin(g, t); g.fillStyle = "rgba(10,18,40,.16)"; g.fillRect(-30, -30, W + 60, H + 60);
-    drawFoe(t, dt); const showBoxes = ["count", "play", "ask", "set"].includes(state) || (state === "warm" && reach && reach.i >= 0);
-    if (showBoxes) lanes.forEach(l => { const on = state === "warm" ? (reach.order[reach.i] === l.i ? .7 + .3 * Math.sin(t * 6) : 0) : state === "ask" ? (Q && Q.right === l.i ? 1 : Q && Q.show && Q.r.answer === Q.opts[l.i] ? .8 : .25) : l.glow; if (state === "warm" && !on && !reach.got.length && reach.i < 1) return; if (state === "ask" && Q && Q.opts[l.i] == null) return; g.globalAlpha = state === "ask" && Q && Q.out.includes(l.i) ? .3 : 1; box(l, Math.max(0, on), t); g.globalAlpha = 1; });
-    if (state === "warm" && reach && reach.i >= 0 && reach.i < 3) { const l = lanes[reach.order[reach.i]]; if (l) { word("👊", l.x, l.y, Math.min(l.h, l.w) * (.5 + .05 * Math.sin(t * 6))); word(PUNCH_LANES[l.i].n + "!", W / 2, barB + 44 * z, 64 * z, l.c); } }
+    drawFoe(t, dt); if (state === "warm" || state === "set") drawWarm(t); if (state === "play") drawLanes(t, true);
+    if (state === "ask") lanes.forEach(l => { const on = Q && Q.right === l.i ? 1 : Q && Q.show && Q.r.answer === Q.opts[l.i] ? .8 : .25; if (Q && Q.opts[l.i] == null) return; g.globalAlpha = Q && Q.out.includes(l.i) ? .3 : 1; box(l, on, t); g.globalAlpha = 1; });
     cracks.forEach(c => { c.t += dt; const a = Math.max(0, 1 - c.t / (c.bolt ? .35 : .5)); if (a <= 0) return; let s = c.s; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = a; g.lineCap = "round"; const line = (pts, w, col) => { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
       if (c.bolt) { const pts = [[c.x + (rnd() - .5) * 120, -20]]; for (let i = 1; i < 9; i++) pts.push([c.x + (rnd() - .5) * 110 * (1 - i / 9), -20 + (c.y + 20) * i / 9]); pts.push([c.x, c.y]); line(pts, 16, "rgba(140,220,255,.5)"); line(pts, 5, "#FFFFFF"); }
       else for (let i = 0; i < 7; i++) { const an = i * .9 + rnd(), pts = [[c.x, c.y]]; let x = c.x, y = c.y, d = an; for (let k = 0; k < 4; k++) { d += (rnd() - .5) * 1.1; x += Math.cos(d) * c.r * .3; y += Math.sin(d) * c.r * .3; pts.push([x, y]); } line(pts, 7 * a, GFX.rgba(c.c, .55)); line(pts, 2.5, "#FFFFFF"); } g.restore(); }); cracks = cracks.filter(c => c.t < .5);
-    drawNotes(t); shots.forEach(s => { s.t += dt * (s.big ? 2.2 : 3.4); const k = Math.min(1, s.t), x = s.x + (foeX - s.x) * k, y = s.y + (foeY - s.y) * k - Math.sin(k * 3.14) * 40; ball(x, y, (s.big ? 44 : 17) * z, s.c, false, t); J.sparks(x, y, s.c, s.big ? 4 : 1, 160); if (k >= 1 && !s.done) { s.done = true; if (s.big) knockOut(); else foeHit(s.dmg); } }); shots = shots.filter(s => !s.done);
+    if (state === "play") drawNotes(t, dt); else if (state === "warm" || state === "set") drawLit(dt); shots.forEach(s => { s.t += dt * (s.big ? 2.2 : 3.4); const k = Math.min(1, s.t), x = s.x + (foeX - s.x) * k, y = s.y + (foeY - s.y) * k - Math.sin(k * 3.14) * 40; ball(x, y, (s.big ? 44 : 17) * z, s.c, false, t); J.sparks(x, y, s.c, s.big ? 4 : 1, 160); if (k >= 1 && !s.done) { s.done = true; if (s.big) knockOut(); else foeHit(s.dmg); } }); shots = shots.filter(s => !s.done);
     drawFists(performance.now() / 1000);
     if (state === "ask" && Q) lanes.forEach((l, i) => { const o = Q.opts[i]; if (o == null) return; const s = String(o), out = Q.out.includes(i), px = Math.min(l.h * .62, l.w * 1.5 / Math.max(1.4, [...s].length)); g.globalAlpha = out ? .4 : 1; word(s, l.x, l.y + 2, px); if (out) word("✕", l.x, l.y, l.h * .7, "#FF6B57"); g.globalAlpha = 1; });
-    if (state === "count") { const left = Math.max(0, fNext - beat()), n = Math.ceil(left); if (n <= 3 && n > 0) word(n, W / 2, H * .45, (120 + 60 * (left % 1)) * z, "#FFD43B"); else if (n > 3) word(`Round ${round + 1}`, W / 2, H * .42, 72 * z); }
-    if (state === "play" && ph && ph.rest) { word("Shake out your arms!", W / 2, titleY() + 10 * z, 46 * z, "#8CFFB0"); if (Math.random() < .3) J.parts.push({ k: 2, x: rand(0, W), y: -10, vx: rand(-30, 30), vy: 120, life: 2, color: pick(["#FFD43B", "#8CFFB0", "#7CF5FF"]), w: 9, h: 5, rot: 0, vr: 5, ph: rand(0, 6), grav: 60 }); }
-    if (state === "mega" && mega && !mega.done) { const l = lanes[1], r = Math.min(l.w, H * .2) * (1 + .06 * Math.sin(t * 14)), k = Math.min(1, stT / 2.3); GFX.glow(g, l.x, l.y, r * (1.4 + k), "#FFD43B", .4 + k * .5); g.lineWidth = 16 * z; g.strokeStyle = "rgba(15,28,58,.6)"; g.beginPath(); g.arc(l.x, l.y, r, 0, 7); g.stroke(); g.lineWidth = 11 * z; g.strokeStyle = "#FFD43B"; g.beginPath(); g.arc(l.x, l.y, r, -1.57, -1.57 + 6.29 * k); g.stroke(); word(mega.ready ? "👊" : Math.max(1, Math.ceil(2.3 - stT)), l.x, l.y, r * 1.1); word(mega.ready ? "PUNCH!" : "MEGA PUNCH", W / 2, titleY(), 62 * z, "#FFD43B"); if (mega.ready && stT > 9) megaPunch(null); }
-    if (state === "rest") { const c = (restT % 8) / 8, k = c < .5 ? c * 2 : 2 - c * 2, e = .5 - .5 * Math.cos(k * 3.1416), R = Math.min(W, H) * (.13 + .13 * e); g.fillStyle = "rgba(12,24,54,.5)"; g.fillRect(-30, -30, W + 60, H + 60); GFX.glow(g, W / 2, H * .5, R * 2, "#7CF5FF", .5); const gr = g.createRadialGradient(W / 2 - R * .3, H * .5 - R * .3, R * .1, W / 2, H * .5, R); gr.addColorStop(0, "#E9FFFF"); gr.addColorStop(1, "#3FA7E0"); g.fillStyle = gr; g.beginPath(); g.arc(W / 2, H * .5, R, 0, 7); g.fill(); word(c < .5 ? "Breathe in" : "Breathe out", W / 2, H * .5, 36 * z); word("💧 Rest your arms", W / 2, H * .5 + Math.min(W, H) * .34, 32 * z); }
+    if (state === "play" && roundT < 2.6) { const G = freeGap(), k = GFX.ease.outBack(Math.min(1, roundT * 3)); g.globalAlpha = Math.min(1, (2.6 - roundT) * 2); word(`Round ${round + 1}`, W / 2, G.y, 76 * z * k, "#FFD43B"); g.globalAlpha = 1; }
+    if (state === "play" && rests.some(r => beat() > r.b0 - 1)) { word("Shake out your arms!", W / 2, freeGap().y, Math.min(46 * z, W / 11), "#8CFFB0"); if (Math.random() < .3) J.parts.push({ k: 2, x: rand(0, W), y: -10, vx: rand(-30, 30), vy: 120, life: 2, color: pick(["#FFD43B", "#8CFFB0", "#7CF5FF"]), w: 9, h: 5, rot: 0, vr: 5, ph: rand(0, 6), grav: 60 }); }
+    if (state === "mega" && mega && !mega.done) { const l = mid(), r = Math.min(l.w * .95, H * .2) * (1 + .06 * Math.sin(t * 14)), k = Math.min(1, stT / 1.7); GFX.glow(g, l.x, l.y, r * (1.4 + k), "#FFD43B", .4 + k * .5); g.lineWidth = 16 * z; g.strokeStyle = "rgba(15,28,58,.6)"; g.beginPath(); g.arc(l.x, l.y, r, 0, 7); g.stroke(); g.lineWidth = 11 * z; g.strokeStyle = "#FFD43B"; g.beginPath(); g.arc(l.x, l.y, r, -1.57, -1.57 + 6.29 * k); g.stroke(); word(mega.ready ? "👊" : Math.max(1, Math.ceil(1.7 - stT)), l.x, l.y, r * 1.1); word(mega.ready ? "PUNCH!" : "MEGA PUNCH", W / 2, megaY(), 62 * z, "#FFD43B"); if (mega.ready && stT > 9) megaPunch(null); }
+    if (state === "rest") { const c = (restT % 8) / 8, k = c < .5 ? c * 2 : 2 - c * 2, e = .5 - .5 * Math.cos(k * 3.1416), R = Math.min(W, H) * (.13 + .13 * e); g.fillStyle = "rgba(12,24,54,.5)"; g.fillRect(-30, -30, W + 60, H + 60); GFX.glow(g, W / 2, H * .5, R * 2, "#7CF5FF", .5); const gr = g.createRadialGradient(W / 2 - R * .3, H * .5 - R * .3, R * .1, W / 2, H * .5, R); gr.addColorStop(0, "#E9FFFF"); gr.addColorStop(1, "#3FA7E0"); g.fillStyle = gr; g.beginPath(); g.arc(W / 2, H * .5, R, 0, 7); g.fill(); word(c < .5 ? "Breathe in" : "Breathe out", W / 2, H * .5, 36 * z); word("👊 Punch the bag when you're ready", W / 2, H * .5 + Math.min(W, H) * .36, Math.min(38 * z, W / 17), "#FFD43B"); }
     if (state === "power" && power) { g.fillStyle = "rgba(12,24,54,.45)"; g.fillRect(-30, -30, W + 60, H + 60); const k = GFX.ease.outBack(Math.min(1, stT * 2.2)); GFX.glow(g, W / 2, H * .42, 240 * k, power.c, .8); word(power.em, W / 2, H * .4, 120 * z * k); word(power.name + "!", W / 2, H * .4 + 100 * z, 56 * z * k, power.c); word(power.sub, W / 2, H * .4 + 146 * z, 27 * z * k); }
-    drawHud(t, dt); if (kidHint > 0 && state === "play" && !free) { word("Punch when the ring fits the box!", W / 2, H - 34 * z, 28 * z); }
+    drawHud(t, dt); if (kidHint > 0 && state === "play") hintBar(z);
     J.end(g); if (offCam > 1.2 && !["done", "power", "rest", "find"].includes(state)) { g.fillStyle = "rgba(12,24,54,.55)"; g.fillRect(0, 0, W, H); word("🙋 Step into the picture!", W / 2, H * .45, Math.min(56 * z, W / 11)); word("I need to see your head, arms and the bag", W / 2, H * .45 + 48 * z, Math.min(26 * z, W / 22)); }
   }
 
   // ---------- The loop ----------
   let paused = false, nagT = 0;
   loop((dt, t) => {
-    const now = performance.now(); if (PAUSED !== paused) { paused = PAUSED; if (paused) music.hold(); else music.go(); }
+    const now = performance.now(); if (state === "play" && offCam > 2) away = true; else if (!offCam || state !== "play") away = false; const halt = PAUSED || away; if (halt !== paused) { paused = halt; if (halt) music.hold(); else { if (state === "play") later4(); music.go(); } }
     const L = PAUSED ? undefined : track(now); if (L !== undefined && !["intro", "eye", "loading"].includes(state)) { const evs = sense.feed(L, now / 1000, asp(), bag); offCam = L ? 0 : offCam; if (state !== "find") evs.forEach(onPunch); }
     if (now / 1000 - sense.seen > .5 && !["intro", "eye", "loading", "find"].includes(state)) offCam += dt; stT += dt; J.update(dt); if (J.stop > 0) J.stop -= dt; lanes.forEach(l => { l.glow = Math.max(0, l.glow - dt * 5); l.pop = Math.max(0, l.pop - dt * 4); l.call = Math.max(0, l.call - dt * 2.2); });
     if (!PAUSED) {
-      if (offCam > 2.5 && ["warm", "count", "play", "ask", "mega"].includes(state) && (nagT -= dt) <= 0) { nagT = 9; talk("Step back into the picture!"); if (ph && !free) ph.notes.forEach(n => { n.miss = n.miss || !n.hit; }); }
-      if (state === "warm" && reach) { if (reach.i < 0) { if (sense.body && offCam === 0 && stT > 1.6) { reach.seenT = (reach.seenT || 0) + dt; if (reach.seenT > 1.2) { guessLanes(); setLanes(); warmNext(); } } else if (stT > 12 && !swapped && POSE.kind === "GPU" && tries > 60 && !sense.seen) swapPose(); } else if (reach.i < 3 && stT - reach.at > 7) { reach.at = stT; reach.nag = (reach.nag || 0) + 1; if (reach.nag > 2) warmNext(); else { talk(["Punch the high box!", "Punch the middle box!", "Punch the low box!"][reach.order[reach.i]]); } } }
-      if (state === "count") { if (free) fbeat += dt * 100 / 60; if (beat() >= fNext - .02) go("play"); }
-      if (state === "play") { play(dt); if (kidHint > 0) kidHint -= dt * .5; } if (state === "play" || state === "ask") judge(dt);
-      if (state === "rest") { restT += dt; if (restT > (dbg && dbg.punchFast ? 1.5 : 16)) startAsk(); } if (state === "ask" && Q && Q.open && stT - Q.at > 16) { Q.at = stT; Q.nags = (Q.nags || 0) + 1; if (Q.nags > 3) { askEl.hidden = true; Q = null; startRound(round + 1); } else talk(...Q.r.ask, P(.3), "Punch the answer!"); }
+      if (offCam > 2.5 && ["warm", "play", "ask", "mega"].includes(state) && (nagT -= dt) <= 0) { nagT = 9; talk("Step back into the picture!"); }
+      if (state === "warm" && reach) { if (reach.i < 0) { if (sense.body && offCam === 0 && stT > 1.6) { reach.seenT = (reach.seenT || 0) + dt; if (reach.seenT > 1.2) { guessLanes(); setLanes(); warmNext(); } } else if (stT > 12 && !swapped && POSE.kind === "GPU" && tries > 60 && !sense.seen) swapPose(); } else if (reach.i < reach.steps.length && stT - reach.at > 7) { reach.at = stT; reach.nag = (reach.nag || 0) + 1; if (reach.nag > 2) { reach.nag = 0; warmNext(); } else warmSay(); } }
+      if (state === "play" && !away) { if (free) { const k = Math.floor(fbeat); fbeat += dt * 100 / 60; if (Math.floor(fbeat) !== k) tone(Math.floor(fbeat) % 4 ? 330 : 440, { d: .05, v: .06, type: "triangle" }); } play(dt); if (kidHint > 0) kidHint -= dt; } if (state === "ask") judge(dt);
+      if (state === "rest") { const w = restT; restT += dt; if (w < 7 && restT >= 7) talk("Breathe in", P(2.6), "and breathe out."); } if (state === "ask" && Q && Q.open && stT - Q.at > 12) { Q.at = stT; Q.nags = (Q.nags || 0) + 1; if (Q.nags > 2) { askEl.hidden = true; Q = null; startRound(round + 1); } else talk(...Q.r.ask, P(.3), "Punch the answer!"); }
     }
     draw(t, dt);
   });
   const turned = () => { fit(); if (lanes.length) setLanes(); if (state === "eye") drawEyes(); if (state === "intro") drawHow(); }; onWin("resize", turned); onWin("orientationchange", () => later(turned, 250)); const ro = new ResizeObserver(() => { if (field.isConnected && (field.clientWidth !== W || field.clientHeight !== H)) { fit(); if (lanes.length) setLanes(); } }); ro.observe(field);
   // Coming back to the app: iOS stops the camera while it's away.
-  const back = () => { if (document.hidden) { if (state === "play" || state === "count" || state === "ask" || state === "mega") pauseGame(); return; } const tr = stream && stream.getVideoTracks()[0]; if (stream && (!tr || tr.readyState === "ended")) openCam().then(() => loadBag()).catch(() => {}); else if (stream) vid.play().catch(() => {}); };
+  const back = () => { if (document.hidden) { if (state === "play" || state === "ask" || state === "mega") pauseGame(); return; } const tr = stream && stream.getVideoTracks()[0]; if (stream && (!tr || tr.readyState === "ended")) openCam().then(() => loadBag()).catch(() => {}); else if (stream) vid.play().catch(() => {}); };
   document.addEventListener("visibilitychange", back);
   session.offs.push(() => { gone = true; ro.disconnect(); document.removeEventListener("visibilitychange", back); music.stop(.2); if (stream) stream.getTracks().forEach(t => t.stop()); vid.srcObject = null; stream = null; });
-  const api = { get state() { return state; }, get lanes() { return laneN; }, get ph() { return ph; }, get free() { return free; }, beat, get bag() { return bag; }, set bag(b) { bag = b; }, sense, get Q() { return Q; }, get mega() { return mega; }, get reach() { return reach; }, autoBag, stats: () => ({ state, round, score, hits, asked, punches, streak, bestStreak, off: med(off), ms: POSE.ms, kind: POSE.kind, power: power && power.id, roundT, bpm: bpm() }), laneNow: () => lanes, start };
+  const api = { get state() { return state; }, get lanes() { return laneN; }, get zones() { return zoneN; }, get notes() { return notes; }, get swing() { return swing; }, get free() { return free; }, beat, get bag() { return bag; }, set bag(b) { bag = b; }, sense, get Q() { return Q; }, get mega() { return mega; }, get reach() { return reach; }, autoBag, stats: () => ({ state, round, score, hits, asked, punches, streak, bestStreak, off: med(off), ms: POSE.ms, kind: POSE.kind, power: power && power.id, roundT, bpm: bpm(), kos, flip, seen: [...seen], hookOk: [...hookOk], lead, R, tips }), laneNow: () => lanes, start };
   if (dbg) dbg.punch = api; fit(); intro();
 }
 
@@ -11369,8 +11467,8 @@ function summary(p) {
 }
 // Notes from Claude to the parents. Updated in the code each time we work on the app together.
 const CLAUDE_NOTES = {
-  all: [["Dec 23", "Punch now asks each device once where its front camera is (left, top, right or bottom), because it differs between iPads and iPhones. The setup picture and tips match the answer, an orange arrow shows the spot on the live picture, and it keeps up if the device is turned around. Tap 'change' under the setup picture to pick again."], ["Dec 22", "New game: Punch 🥊, for your real punching bag. Stand the iPad on its side, 6 to 8 feet away, so it sees the bag and the player from the side. Tap the bag once, and the game draws three boxes (high, middle, low) on it at a height each child can reach. They punch the boxes in combos, with music (punch on the beat) or without (the boxes wait). A workout is three rounds of about 40 seconds. Each rest has slow breathing and then one question they answer by punching a box, which wins a power-up. If punches get weak or late, the game calls a short 'shake out your arms' break, and after two workouts in an hour it asks them to rest. Belts come from workout days, one per day, so there is no reason to overdo it. Please set it up with them the first times and have them wear gloves."], ["Dec 22", "Punch and privacy: the camera picture is only looked at on the iPad itself. Nothing is recorded, saved or sent. The first time, the game loads about 20 MB (the part that sees fists), so be on Wi-Fi. It needs iPadOS 16.4 or newer. If the picture moves by itself, turn off Center Stage in Control Center while the game is open."], ["Dec 19", "Practice plans: Claude now reads every answer the kids sync and sets what each of them practices more or less, in brain breaks, Towers and the learning games. The plan comes from the data repo, so it can change between app updates. Your own choices on this dashboard always win. Claude's notes below explain each plan."], ["Dec 19", "Towers: some tower buttons (Arrow, Cannon and Ballista) could show no picture. If one of the picture files failed to download for a moment, the game never asked for it again. Now it tries again a few times and fills in the pictures by itself."], ["Dec 12", "Opened from the home screen, the app no longer slides under the clock, and the plain strip at the bottom is gone. On phones, the top buttons and game names no longer get cut off. If everything looks small, Safari's page zoom for this site is below 100%: open iPad or iPhone Settings, Apps, Safari, Page Zoom, set it to 100%, then close and reopen the app."], ["Dec 6", "Wrong answers now teach instead of telling. The first miss gets a hint and another try: if it looks like a slip (off by one, a carrying or borrowing slip, swapped digits, the wrong sign, stopping after the first step), the hint points at exactly that; otherwise it's a tip about the concept. The wrong choice is crossed out. A second miss shows how to solve it, worked through (column adding with carrying, subtracting with borrowing, multiplying by tens and ones, dividing by multiplying back), plus the idea to remember. Only the first try counts in the record. Brain breaks also catch guessing: answering faster than the question could be read shows a 'Slow down!' warning, and every guess after that adds a question. Levels now follow each kid's real accuracy: Enzo moves up after 2 right in a row, Keira and Luka after 3; anyone moves up when 9 of their last 10 at a level were right, and down after 2 misses in a row or when fewer than half of the last 6 were right. Learn-game levels need few misses to move up (Keira 2, Enzo and Luka 3) and drop a level after a lot."], ["Nov 26", "Welcome to the parent dashboard. How we'll work together: the app records every answer and adapts on its own (harder after two right in a row, easier after misses, and it favors weak topics). I write notes and recommendations here. You pick choices below and leave me messages. When we work on the app, tap “Copy report for Claude” on each device the kids use and paste it into our chat. I'll review their answers, score their proficiency and update the curriculum."]],
-  little: [["Dec 22", "Punch is easier for Luka: mostly one or two punches at a time, more time for each one, and his questions are letters and numbers, read out loud."], ["Dec 19", "Luka asked for two heroes in Towers, like Enzo. After wave 3 he picks a second hero, and one tap on the ground sends both of them there, side by side. His heroes still can't get hurt, so his game is no harder. On phones, the hero buttons now fit next to the other buttons when there are two (Enzo's game too)."], ["Dec 19", "Robot is easier for Luka: the arrows point where the robot goes (up, down, left, right), with no turning. He starts over at level 1, where each tap moves the robot one square, starting with a straight line to the star. From level 4 he plans the whole path and presses play. A hand shows him how each time he opens Robot (up to level 5), and the 👆 button shows him again. When he goes the wrong way, the robot shows what happened, dots show the way to the star, and after a second miss the right arrow glows and the voice names it. Two good games (at most one miss) move him up a level."], ["Dec 19", "The Animals game is gone from Luka's Play menu, so he no longer gets any animal questions. His Numbers and Letters games now work like his brain breaks: a wrong answer grays out the choices, he watches the number or letter being written (with blocks to count, or a picture that starts with the letter), then tries the same question again, and the one he missed comes back next. The voice also says \"lives\" right now (rhymes with \"gives\")."], ["Dec 17", "Luka's brain breaks (and his questions in Towers and Duel) are only letters and numbers now: no more animal sounds. When he picks a wrong answer, the answers gray out and he watches the letter or number being written, stroke by stroke. A letter comes with a picture that starts with it (Moon starts with M!), a number with blocks he counts along with (ten, eleven, twelve). Then the same question comes back with the answers mixed up. The letter or number he missed comes back as the next question, with the one he mixed it up with among the choices, and again in later breaks until he gets it right twice. There is also a new question, Find the letter M."], ["Dec 17", "A brain break can't be skipped any more. Going home and opening another game, or any tile, even the sticker book, brings the same break back first, right where he left it, and the game starts after it. This works for all three kids. The letter F is now said as F: the voice used to spell it out as E, F, F."], ["Dec 12", "Dragons are only on your side in Towers now. The flying boss is a Wasp Queen (a Bat Queen in the painted art), and the small flyers that looked like blue dragons are giant wasps. They are exactly as strong as before."], ["Dec 12", "Luka picks his hero at the start of Towers now, and can be a soldier or a dragon. His towers show a big gold number and an Upgrade button, and can grow three more levels with crowns. He meets a few new monsters. If the castle keeps falling, it quietly gets easier."], ["Dec 12", "Trace has a new last step. After tracing a letter or number, Luka writes it by himself on blank lines, in any stroke order, and the app works out whether it looks right. It is forgiving (wobbly, slanted or stretched is fine). If it doesn't look like the letter, he sees the letter underneath and tries once more, and after the second try he always moves on. Once he has written a letter by himself, the step-by-step demo is skipped for it; the eyes button brings it back. How his writing goes shows up under Writing in the report. His sticker book also has 33 new 3D stickers (dinosaurs, a wolf, a volcano, a motorcycle and more)."], ["Dec 12", "Luka wanted Towers to be harder. He now plays on an open field like his brother and sister: crowds of monsters run at the castle from a magic gate, and his towers are walls that steer them. He has five towers, his own hero (tap the ground to move him), ten waves, a Minotaur King and a dragon. The castle can fall now, but then he just tries that wave again with extra gold. Sounds and words are still read aloud."], ["Dec 11", "Luka asked for Towers, so he has his own version in the Arcade tab: a ready-made road to the castle, three towers to put on the grass, tap a tower to make it stronger, and a meteor button. Six short waves, and his castle can't fall. Before each wave there's one of his questions (numbers 11 to 20, letters or animals), read aloud, for bonus gold; it's logged as 'tower defense'."], ["Dec 6", "Luka: you asked for numbers above 10 and no spelling yet. His number questions (brain breaks, the Numbers game and boss battles) now stay at 11 to 20: find the number, what's missing, bigger or smaller, tens and ones. After each sticker he gets Letter time instead of spelling: big and little letter, words that start with its sound, and a beginning-sound picture. Every letter keeps coming around, and missed ones come back sooner."], ["Nov 26", "Luka: brain breaks are numbers to 10, letters and animal sounds, all read aloud, with at most 2 extra questions after misses. I'm watching number recognition 1–10, letter names and beginning sounds. When those are steady (80%+), next is counting objects and numbers to 20."]],
+  all: [["Dec 23", "Punch plays like a dance game now. Gloves slide along two lanes to the bag and arrive on the beat; punch as the glove fits the ring and it lights up. Blue L is the left hand, red R is the right, and a curled yellow arrow is a hook (the wide swing). A straight punch is a jab, or a cross with the back hand. The game checks which hand it was and whether it was straight or swung, and gives a small tip when it was the other kind. Nobody calls out the punches anymore. Rounds are 1, 2 or 3 minutes (pick on the first card) and nothing makes the kids wait: a punch starts the next part, and they can keep going after round 3."], ["Dec 23", "Punch now asks each device once where its front camera is (left, top, right or bottom), because it differs between iPads and iPhones. The setup picture and tips match the answer, an orange arrow shows the spot on the live picture, and it keeps up if the device is turned around. Tap 'change' under the setup picture to pick again."], ["Dec 22", "New game: Punch 🥊, for your real punching bag. Stand the iPad on its side, 6 to 8 feet away, so it sees the bag and the player from the side. Tap the bag once, and the game draws three boxes (high, middle, low) on it at a height each child can reach. They punch the boxes in combos, with music (punch on the beat) or without (the boxes wait). A workout is three rounds of about 40 seconds. Each rest has slow breathing and then one question they answer by punching a box, which wins a power-up. If punches get weak or late, the game calls a short 'shake out your arms' break, and after two workouts in an hour it asks them to rest. Belts come from workout days, one per day, so there is no reason to overdo it. Please set it up with them the first times and have them wear gloves."], ["Dec 22", "Punch and privacy: the camera picture is only looked at on the iPad itself. Nothing is recorded, saved or sent. The first time, the game loads about 20 MB (the part that sees fists), so be on Wi-Fi. It needs iPadOS 16.4 or newer. If the picture moves by itself, turn off Center Stage in Control Center while the game is open."], ["Dec 19", "Practice plans: Claude now reads every answer the kids sync and sets what each of them practices more or less, in brain breaks, Towers and the learning games. The plan comes from the data repo, so it can change between app updates. Your own choices on this dashboard always win. Claude's notes below explain each plan."], ["Dec 19", "Towers: some tower buttons (Arrow, Cannon and Ballista) could show no picture. If one of the picture files failed to download for a moment, the game never asked for it again. Now it tries again a few times and fills in the pictures by itself."], ["Dec 12", "Opened from the home screen, the app no longer slides under the clock, and the plain strip at the bottom is gone. On phones, the top buttons and game names no longer get cut off. If everything looks small, Safari's page zoom for this site is below 100%: open iPad or iPhone Settings, Apps, Safari, Page Zoom, set it to 100%, then close and reopen the app."], ["Dec 6", "Wrong answers now teach instead of telling. The first miss gets a hint and another try: if it looks like a slip (off by one, a carrying or borrowing slip, swapped digits, the wrong sign, stopping after the first step), the hint points at exactly that; otherwise it's a tip about the concept. The wrong choice is crossed out. A second miss shows how to solve it, worked through (column adding with carrying, subtracting with borrowing, multiplying by tens and ones, dividing by multiplying back), plus the idea to remember. Only the first try counts in the record. Brain breaks also catch guessing: answering faster than the question could be read shows a 'Slow down!' warning, and every guess after that adds a question. Levels now follow each kid's real accuracy: Enzo moves up after 2 right in a row, Keira and Luka after 3; anyone moves up when 9 of their last 10 at a level were right, and down after 2 misses in a row or when fewer than half of the last 6 were right. Learn-game levels need few misses to move up (Keira 2, Enzo and Luka 3) and drop a level after a lot."], ["Nov 26", "Welcome to the parent dashboard. How we'll work together: the app records every answer and adapts on its own (harder after two right in a row, easier after misses, and it favors weak topics). I write notes and recommendations here. You pick choices below and leave me messages. When we work on the app, tap “Copy report for Claude” on each device the kids use and paste it into our chat. I'll review their answers, score their proficiency and update the curriculum."]],
+  little: [["Dec 23", "Luka's questions are only letters and numbers now: letter names, big and little letters, finding numbers, counting things, and what comes next. Rhymes, sight words, beginning sounds and missing-number puzzles are gone. He learns three new numbers at a time, starting with the first ones he doesn't know, mixed with the ones he does. New ones join as he gets them right."], ["Dec 22", "Punch is easier for Luka: mostly one or two punches at a time, more time for each one, and his questions are letters and numbers, read out loud."], ["Dec 19", "Luka asked for two heroes in Towers, like Enzo. After wave 3 he picks a second hero, and one tap on the ground sends both of them there, side by side. His heroes still can't get hurt, so his game is no harder. On phones, the hero buttons now fit next to the other buttons when there are two (Enzo's game too)."], ["Dec 19", "Robot is easier for Luka: the arrows point where the robot goes (up, down, left, right), with no turning. He starts over at level 1, where each tap moves the robot one square, starting with a straight line to the star. From level 4 he plans the whole path and presses play. A hand shows him how each time he opens Robot (up to level 5), and the 👆 button shows him again. When he goes the wrong way, the robot shows what happened, dots show the way to the star, and after a second miss the right arrow glows and the voice names it. Two good games (at most one miss) move him up a level."], ["Dec 19", "The Animals game is gone from Luka's Play menu, so he no longer gets any animal questions. His Numbers and Letters games now work like his brain breaks: a wrong answer grays out the choices, he watches the number or letter being written (with blocks to count, or a picture that starts with the letter), then tries the same question again, and the one he missed comes back next. The voice also says \"lives\" right now (rhymes with \"gives\")."], ["Dec 17", "Luka's brain breaks (and his questions in Towers and Duel) are only letters and numbers now: no more animal sounds. When he picks a wrong answer, the answers gray out and he watches the letter or number being written, stroke by stroke. A letter comes with a picture that starts with it (Moon starts with M!), a number with blocks he counts along with (ten, eleven, twelve). Then the same question comes back with the answers mixed up. The letter or number he missed comes back as the next question, with the one he mixed it up with among the choices, and again in later breaks until he gets it right twice. There is also a new question, Find the letter M."], ["Dec 17", "A brain break can't be skipped any more. Going home and opening another game, or any tile, even the sticker book, brings the same break back first, right where he left it, and the game starts after it. This works for all three kids. The letter F is now said as F: the voice used to spell it out as E, F, F."], ["Dec 12", "Dragons are only on your side in Towers now. The flying boss is a Wasp Queen (a Bat Queen in the painted art), and the small flyers that looked like blue dragons are giant wasps. They are exactly as strong as before."], ["Dec 12", "Luka picks his hero at the start of Towers now, and can be a soldier or a dragon. His towers show a big gold number and an Upgrade button, and can grow three more levels with crowns. He meets a few new monsters. If the castle keeps falling, it quietly gets easier."], ["Dec 12", "Trace has a new last step. After tracing a letter or number, Luka writes it by himself on blank lines, in any stroke order, and the app works out whether it looks right. It is forgiving (wobbly, slanted or stretched is fine). If it doesn't look like the letter, he sees the letter underneath and tries once more, and after the second try he always moves on. Once he has written a letter by himself, the step-by-step demo is skipped for it; the eyes button brings it back. How his writing goes shows up under Writing in the report. His sticker book also has 33 new 3D stickers (dinosaurs, a wolf, a volcano, a motorcycle and more)."], ["Dec 12", "Luka wanted Towers to be harder. He now plays on an open field like his brother and sister: crowds of monsters run at the castle from a magic gate, and his towers are walls that steer them. He has five towers, his own hero (tap the ground to move him), ten waves, a Minotaur King and a dragon. The castle can fall now, but then he just tries that wave again with extra gold. Sounds and words are still read aloud."], ["Dec 11", "Luka asked for Towers, so he has his own version in the Arcade tab: a ready-made road to the castle, three towers to put on the grass, tap a tower to make it stronger, and a meteor button. Six short waves, and his castle can't fall. Before each wave there's one of his questions (numbers 11 to 20, letters or animals), read aloud, for bonus gold; it's logged as 'tower defense'."], ["Dec 6", "Luka: you asked for numbers above 10 and no spelling yet. His number questions (brain breaks, the Numbers game and boss battles) now stay at 11 to 20: find the number, what's missing, bigger or smaller, tens and ones. After each sticker he gets Letter time instead of spelling: big and little letter, words that start with its sound, and a beginning-sound picture. Every letter keeps coming around, and missed ones come back sooner."], ["Nov 26", "Luka: brain breaks are numbers to 10, letters and animal sounds, all read aloud, with at most 2 extra questions after misses. I'm watching number recognition 1–10, letter names and beginning sounds. When those are steady (80%+), next is counting objects and numbers to 20."]],
   big: [["Dec 19", "Enzo's Barracks is in Towers (his idea): it costs 250 gold, and every wave it sends out 3 helpers (4 and 5 after upgrades) who fight next to his hero. Each helper is about as strong as one monster of that wave, and they go back inside when the wave ends, so they never pile up into an army. He can build one."], ["Dec 19", "Towers questions now pay real gold, so getting them right matters. Between waves Enzo answers 1 question, 2 from wave 3, and 3 from wave 6 on. The prize grows with every wave, and right answers in a row on the first try (a 🔥 streak) multiply it, up to 2 times. From wave 5 he can choose a bonus round of up to 3 more questions that pay 1.5 times as much. Milestones pay extra too: a new skill, moving up a level, mastering a topic (5 right in a row) and every 10, 25, 50... questions right. He can build only 1 Gold Mine now, so questions are the way to get rich. Science questions are now a short passage about something interesting (black holes, DNA, how ships float...) with a reading question about it, and his reading questions use them too, since the old passages were far below his level. Fixed: vocabulary questions sometimes failed at his level, so the game skipped them."], ["Dec 19", "Towers has Enzo's disaster menu, which he designed with Claude: the 🌋 button opens a list of disasters to buy with gold, then he taps where it happens. Meteor 50 gold, Ice storm, Volcano and Tornado 100, Earthquake and Lightning storm 200 (his prices), and each one waits 20 seconds before it can be used again (his choice). It replaces the free meteor in his game; Keira and Luka still have the free meteor. How strong each one is was a first guess, for him to playtest."], ["Dec 18", "Towers now has Enzo's own hero design, which he planned with Claude: heroes have a life bar, monsters that get close hit them, a hero whose life runs out comes back at the castle after 20 seconds, a second hero joins after wave 5, and you tap a hero, then tap where it should go. Heroes heal between waves for now. It is a playtest: ask Enzo what felt too hard, too easy or too slow, and he can tune it with Claude. It is only in Enzo's game for now, because in test games it made Keira's Towers much harder."], ["Dec 12", "Dragons are only on your side in Towers now. The flying boss is a Wasp Queen (a Bat Queen in the painted art), and the small flyers that looked like blue dragons are giant wasps. They are exactly as strong as before."], ["Dec 12", "When a math problem has to be explained to Enzo, he now gets one just like it right away with the steps laid out, then one on his own, then a check the next day. It works in every game, including the bonus questions in Towers. Until now the same kind almost never came back after a miss (2 times out of 57). Explanations show one step at a time, so he can't skip ahead. He has scratch paper on every math problem now, with undo and a Show me button, and when he keeps missing the same kind, the app writes out an example by hand and then opens the pad for his turn. His repeat misses so far: sharing as a fraction (he flips 4/7 to 7/4), adding fractions with different bottoms (he adds the bottoms too), two-digit multiplying (often off by exactly 10), money problems (he stops after the first step) and primes. The Practicing list below shows where he is on each one."], ["Dec 12", "Towers is a real strategy game now. Monsters come out of the mist all along the field and can't be hurt at the gate, so camping at the entrance no longer works: he needs walls (5 gold each) to make a long maze, and the sign counts the steps. Every monster blocks some towers and is weak to others. Enzo isn't told which: he sees blocked and super! in the fight and a report after the wave, and he gets a tip only after the same monster has beaten him three times. New: gold, interest and an Upgrade button above the towers, Master levels, a screen to pick a hero (now also a soldier and a dragon), six new monsters, three new towers (Ballista, Poison, Gold Mine), hidden combos to find, and an endless mode after wave 20. It gets a little easier after a loss and harder after a win."], ["Dec 12", "33 new 3D stickers to win. Seven of them are also gear for boss battles: a T-rex, mammoth, wolf or eagle as a buddy, a boomerang and a boxing glove as weapons, and a royal crown. The sticker book now scrolls, with bigger stickers and his own at the top."], ["Dec 12", "Towers is rebuilt to play like the Warcraft maps you remember. There is no drawn road any more: swarms pour out of a gate and find their own way across an open field, so his towers are walls and the skill is leaving one gap and stacking power there. He has a hero (the class he picked for boss battles) that he sends around the field; it levels up and he picks the upgrades. Four bosses: a Minotaur King, a giant beetle with armor, a dragon that flies over walls, and a Skeleton King who calls up more monsters. The book button explains every tower, specialty and monster and how to use or beat it, and a card pops up the first time he meets something new. The palette button switches between 3D and painted art. In test games, a player who builds funnels wins with about half the hearts left, and one who scatters towers usually loses between wave 15 and 20."], ["Dec 12", "New stickers: Enzo and Keira just see the word and hear it once. No more letter-by-letter out loud."], ["Dec 11", "Towers is more strategic now (you asked, remembering the old Warcraft tower defense maps). Damage types: knights' armor and ghosts mean he has to mix in Lightning and Magic, not just arrows and cannons. A scouting report shows the next wave and what beats it. Saved gold earns 10% interest each wave (capped at 40), so spend-or-save is a real choice and a little percent practice. A War Drum tower powers up its neighbors, so where towers go matters. At ★3 each tower picks one of two specialties (Sniper or Volley, Mortar or Fire, and so on). He can also pick what each tower aims at, and there's a meteor spell on a cooldown. New monsters: fast wolves, healing shamans, ghosts and a dragon boss, over 20 waves. Night falls in the middle waves and the towers light up."], ["Dec 6", "New: Towers, a tower defense game for Enzo and Keira (Arcade tab). Towers are also walls, so they build a maze and the monsters walk the long way. Five towers with special powers and upgrades, flyers that ignore the maze, armored knights and a troll boss. Before each wave there's one question at their level for bonus gold (logged as 'tower defense')."], ["Dec 6", "Enzo said bosses were too easy, so bosses are now real battles. He builds a hero and equips gear he has won (weapons hit harder, a shield blocks, helmets add hearts, a buddy hits on combos, a potion heals). Wrong answers and slow ones (30 seconds) let the boss hit back, and the boss can win. Boss questions use his current level, not the world's starting level."], ["Nov 26", "Enzo: starts at NYS 3rd-grade content and moves up to 4th and 5th grade as he gets questions right. I'm watching multi-digit multiplication, fractions, word problems and reading inference. Goal: a steady 80%+ at 4th-grade level, then 5th-grade fractions and decimals."]],
   keira: [["Dec 19", "Science questions are now a short passage about something interesting (bats, volcanoes, the Moon...) with a reading question about it, instead of quick fact questions. Her reading questions at her level use them too."], ["Dec 12", "Dragons are only on your side in Towers now. The flying boss is a Wasp Queen (a Bat Queen in the painted art), and the small flyers that looked like blue dragons are giant wasps. They are exactly as strong as before."], ["Dec 12", "Towers has walls for building mazes, a gold bar with interest, upgrades, new heroes (a soldier and a dragon too), new monsters and three new towers. Keira's monsters are easier than Enzo's, and unlike him she is told what beats each one. Her scratch paper has a Show me button that writes out an example like her problem."], ["Dec 12", "Her scratch paper pen is much smoother now, more like real ink. There is an undo button that also brings back a page cleared by accident. With an Apple Pencil, pressing harder makes a thicker line and a hand resting on the screen is ignored. She also has 33 new 3D stickers to win, and some of them are gear for boss battles."], ["Dec 12", "Towers is all new (see the note for Enzo). Keira's monsters are about a quarter weaker than his, and her hero starts as a girl; she can change the hero in the first wave by tapping the hero's picture."], ["Dec 12", "Keira asked not to hear every letter said out loud when she wins a sticker. Now she and Enzo just see the word and hear its name once, then spell it on their own; letters aren't spoken as they tap them either. Luka's Letter time is unchanged."], ["Dec 11", "Keira asked to change her pen color on the scratch paper: it now has 10 colors and a thick or thin pen, and it remembers her last choice."], ["Dec 6", "Keira: multi-step math now comes with a Work it out panel. The problem is split into labeled steps (for example, Step 1: 6 books at $8 each, then Step 2: add the bookmark). She types each step's answer on a number pad, and it carries into the next step, so she still does every calculation but doesn't have to hold it all in her head. Big division is done by taking out a big chunk first (the partial-quotients method schools use), and 2-digit multiplying by tens and ones. A step missed twice shows its answer so she doesn't get stuck; those answers show in the report as 'worked it out in steps' and count as needing help. Every math question also has a ✏️ Scratch paper button: a full-screen grid sheet to write on."], ["Dec 6", "Keira: boss battles now have a fight timer; hers is 50 seconds per question (Enzo's is 30), since the harder problems take her longer. Reading questions get extra time."], ["Nov 26", "Keira: starts at NYS 5th-grade level with extra word problems (your request). Word problems cover the 5th-grade test types: multi-step money, fractions with unlike denominators, fraction of a number, volume, unit conversions, remainders. I'll look at which types she misses and adjust. Reading: main idea, theme, inference and figurative language."]],
 };
