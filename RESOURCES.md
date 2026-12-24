@@ -39,13 +39,17 @@ This repo is public, so anything committed must allow **redistributing the files
 - [MediaPipe Tasks Vision](https://www.npmjs.com/package/@mediapipe/tasks-vision) 1.5.0 + Pose Landmarker lite (Apache 2.0): finds 33 body points in a camera picture, on the device. **In use since v52** in Punch and (v55) Dash, in `camera/` (about 20 MB, downloaded on first play). The npm version reports usage to Google every minute; `tools/vendor_pose.mjs` removes that and fails if any Google address is left. Needs iPadOS 16.4 (WebAssembly SIMD). About 37 ms a picture on this PC's CPU.
 - Camera pages need https, so on an iPad this can only be tried on the published site. To test here: Chrome's fake camera (`openChrome([...flags])` in `tools/chrome.mjs`) and `__debug.punchPose` / `__debug.dashPose`, which replace the tracker.
 - The tracker can also cut out each person (`outputSegmentationMasks`, used in Dash). Two rules: give it pictures whose width and height divide by 8 (an odd width crashes the whole tracker), and `close()` every mask. It costs about 10 to 15 ms more per picture.
+- The first pictures after loading take much longer (the chip is warming up): leave them out when judging whether a device is fast enough.
+
+## 3D on the device
+- Dash (since v56) draws its worlds live with plain WebGL, no library: `dash3D()` in index.html builds every tree, building and hurdle from simple shapes in code (`shape()` with box, cone, ball, hoop, gem, star), with flat colors, fog, a curved road and glow drawn as soft light pictures. It is smooth and adds no download, so use it for other "things coming at you" games. The player is a flat cut-out picture standing in the 3D scene. A slow device gets fewer dots and fewer things beside the road (`G3.pace`).
 
 ## Small libraries worth embedding (minified, inline; stay on plain Canvas 2D)
 - [perfect-freehand](https://github.com/steveruizok/perfect-freehand) (MIT, 2 KB): beautiful pen strokes. **In use since v41** as `drawInk()` in index.html (scratch paper and Trace). Use it anywhere a child draws; Paint is the next good place.
 - [$Q recognizer](https://depts.washington.edu/acelab/proj/dollar/qdollar.html) (BSD): recognizes a drawn letter offline. **In use since v41** in Trace as `inkCloud()`/`inkDist()`, with each point's line direction added (the plain version mixed up too many letters: 60% right, now about 90%) and an ink check that stops scribbles.
 - [Hershey fonts JSON](https://github.com/techninja/hersheytextjs) (MIT): single-line letter paths for tracing guides.
 - [canvas-confetti](https://github.com/catdad/canvas-confetti) (ISC, 4 KB), [Matter.js](https://github.com/liabru/matter-js) (MIT, 25 KB, physics for Merge and Stack), [KaTeX](https://github.com/KaTeX/KaTeX) (MIT, 75 KB, only if CSS fractions aren't enough).
-- [Three.js](https://github.com/mrdoob/three.js) (MIT): only offline, to render 3D models into sprites. PixiJS and Phaser would mean a rewrite.
+- [Three.js](https://github.com/mrdoob/three.js) (MIT): only offline, to render 3D models into sprites. For live 3D see "3D on the device" above. PixiJS and Phaser would mean a rewrite.
 
 ## Learning content
 - [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT, 17 KB): spaced repetition for times tables, spelling, vocabulary and letters.
