@@ -95,6 +95,110 @@
    "beat0": 0.5,
    "bars": 32,
    "credit": "“Lost Utopia” by Tricks & Traps, CC0 1.0"
+  },
+  {
+   "id": "pixel-quest",
+   "name": "Pixel Quest",
+   "em": "👾",
+   "file": "pixel-quest.mp3",
+   "bpm": 140,
+   "beat0": 0.5,
+   "bars": 32
+  },
+  {
+   "id": "night-race",
+   "name": "Night Race",
+   "em": "🏎️",
+   "file": "night-race.mp3",
+   "bpm": 128,
+   "beat0": 0.5,
+   "bars": 32
+  },
+  {
+   "id": "brass-blast",
+   "name": "Brass Blast",
+   "em": "🎺",
+   "file": "brass-blast.mp3",
+   "bpm": 120,
+   "beat0": 0.5,
+   "bars": 32
+  },
+  {
+   "id": "dragon-chase",
+   "name": "Dragon Chase",
+   "em": "🐉",
+   "file": "dragon-chase.mp3",
+   "bpm": 136,
+   "beat0": 0.5,
+   "bars": 32
+  },
+  {
+   "id": "turbo",
+   "name": "Turbo",
+   "em": "⚡",
+   "file": "turbo.mp3",
+   "bpm": 150,
+   "beat0": 0.5,
+   "bars": 40
+  },
+  {
+   "id": "jungle-run",
+   "name": "Jungle Run",
+   "em": "🐒",
+   "file": "jungle-run.mp3",
+   "bpm": 132,
+   "beat0": 0.5,
+   "bars": 32
+  },
+  {
+   "id": "surf",
+   "name": "Surf's Up",
+   "em": "🏄",
+   "file": "surf.mp3",
+   "bpm": 122,
+   "beat0": 0.5,
+   "bars": 32,
+   "credit": "“Happy Bee - Surf” by Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  {
+   "id": "horn-rock",
+   "name": "Fire Rock",
+   "em": "🔥",
+   "file": "horn-rock.mp3",
+   "bpm": 128,
+   "beat0": 0.5,
+   "bars": 32,
+   "credit": "“Hotrock” by Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  {
+   "id": "milkshake",
+   "name": "Milkshake Bop",
+   "em": "🍦",
+   "file": "milkshake.mp3",
+   "bpm": 146,
+   "beat0": 0.5,
+   "bars": 32,
+   "credit": "“Malt Shop Bop” by Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  {
+   "id": "silly-polka",
+   "name": "Silly Polka",
+   "em": "🤪",
+   "file": "silly-polka.mp3",
+   "bpm": 145,
+   "beat0": 0.5,
+   "bars": 40,
+   "credit": "“Pixel Peeker Polka - faster” by Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  {
+   "id": "hoedown",
+   "name": "Hoedown",
+   "em": "🤠",
+   "file": "hoedown.mp3",
+   "bpm": 130,
+   "beat0": 0.5,
+   "bars": 48,
+   "credit": "“River Valley Breakdown” by Kevin MacLeod (incompetech.com), CC BY 4.0"
   }
  ]
 }
