@@ -199,6 +199,16 @@
    "beat0": 0.5,
    "bars": 48,
    "credit": "“River Valley Breakdown” by Kevin MacLeod (incompetech.com), CC BY 4.0"
+  },
+  {
+   "id": "born-again",
+   "name": "Born Again",
+   "em": "🌟",
+   "file": "born-again.mp3",
+   "bpm": 126,
+   "beat0": 0.5,
+   "bars": 64,
+   "credit": "“Born Again” by radionarcotix and Decktonic, CC BY 4.0"
   }
  ]
 }

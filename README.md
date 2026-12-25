@@ -13,7 +13,7 @@ Levels, stickers and settings are saved on the device only.
 
 - `index.html` is the whole game in one file.
 - `art/` holds pictures made ahead of time (for the Towers game): `art/real/` is the 3D look, `art/painted/` the painted one. `sfx/` holds recorded sound effects. Each has its own credits file and license.
-- `camera/` holds the body tracker for the camera games, Punch and Dash (Google MediaPipe, Apache 2.0, with its usage reporting removed). It runs on the device; the camera picture is never saved or sent. `music/` holds the workout songs and their credits. Both are downloaded the first time one of them is played, not with the app.
+- `camera/` holds the body tracker for the camera games, Punch and Dash (Google MediaPipe, Apache 2.0, with its usage reporting removed). It runs on the device; the camera picture is never saved or sent. `music/` holds the workout songs and their credits. Both are downloaded the first time one of them is played, not with the app. Songs a family adds themselves are kept only on that device (IndexedDB `littletaps-songs`).
 - `RESOURCES.md` lists free art, sound and learning material to use instead of starting from scratch.
 - `voice/` holds the recorded voice. Every line the games say is listed in the data block of `index.html`.
 - `docs/` is the home-screen app version that GitHub Pages serves. It's generated, so don't edit it by hand.

@@ -38,3 +38,8 @@ Second set, prepared the same way. Checked and downloaded on 2026-12-23 (Hotrock
   "Pixel Peeker Polka - faster" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
 - **Hoedown** (`hoedown.mp3`): "River Valley Breakdown" by Kevin MacLeod, CC BY 4.0. https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300032
   "River Valley Breakdown" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
+
+Third set, prepared the same way. Checked and downloaded on 2026-12-24.
+
+- **Born Again** (`born-again.mp3`): "Born Again" by radionarcotix and Decktonic, CC BY 4.0. https://montoya.itch.io/born-again
+  License: http://creativecommons.org/licenses/by/4.0/
