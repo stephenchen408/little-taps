@@ -39,6 +39,9 @@ The family has a Google AI Ultra plan. Use it for new characters, monsters, towe
 - Downloading: right-click the video, Download, 720p (original size, free; 4K costs credits). Save it as `art/inbox/clip-<boss>.mp4`.
 - `tools/.venv/Scripts/python tools/clip.py <boss>` makes `clips/<boss>.mp4` (about 1 MB, no sound track) and `clips/<boss>.mp3`. Then add the boss to `TD_CLIPS` in `index.html`. The app fetches a film two waves early and keeps it on the device; it plays once per game, only with the "studio" look, and any tap skips it.
 - Test every way it can go: `node tools/.cache/v61/film.mjs big 390x844 film watch` (also skip, pause, leave, old, missing).
+- Several films in one request work well (four at once, ready in under a minute): describe the shared scene once, then "VIDEO 1, ...", "VIDEO 2, ...".
+- Flow sometimes adds black bars; `clip.py` finds and crops them.
+- The right-click menu opens higher for videos lower on the page: look before clicking.
 - Keep the character in the middle of the picture: upright phones show only the middle square.
 - Say what the sound should be (steps, a goofy roar), "no music, no speech, no text", and "funny and impressive, not scary".
 

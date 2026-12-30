@@ -2631,7 +2631,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "62 (Dec 30, new Hero style look for all of Towers, the Troll King's entrance film, syncing fix)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "62 (Dec 30, new Hero style look for all of Towers, entrance films for the five bosses, syncing fix)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -9288,7 +9288,7 @@ const TD_SRC = { arrow: "Arrows", cannon: "Cannons", ice: "Ice", bolt: "Lightnin
 // Two towers working together on the same monster. Nobody tells the kids; the first time one happens it's a discovery.
 const TD_COMBOS = { shatter: ["❄️💣", "Shatter", "Cannons smash monsters that are iced."], conduct: ["❄️⚡", "Conduct", "Lightning jumps farther when monsters are iced."], flare: ["🔥🔮", "Flare", "Magic bursts on burning monsters."] };
 const WALL_COST = 5;
-const TD_CLIPS = new Set(["troll"]); // bosses with an entrance film in clips/
+const TD_CLIPS = new Set(["troll", "golem", "necro", "queen", "lord"]); // bosses with an entrance film in clips/
 const TD_WAVES_LITTLE = [[["goblin", 8]], [["goblin", 10], ["slime", 3]], [["runner", 6], ["goblin", 6]], [["bat", 8], ["goblin", 6]], [["goblin", 10], ["troll", 1]], [["wolf", 9], ["iceant", 4]], [["orc", 6], ["runner", 8]], [["zombie", 10], ["bat", 8]], [["orc", 7], ["iceant", 8], ["wolf", 6]], [["goblin", 14], ["queen", 1]],
   [["knight", 8], ["goblin", 10]], [["ghost", 10], ["slime", 7]], [["archer", 6], ["cart", 5], ["goblin", 8]], [["shaman", 2], ["orc", 8], ["wolf", 9]], [["zombie", 10], ["goblin", 12], ["golem", 1]]];
 // What the scouting report says about each kind of monster.
@@ -9896,7 +9896,7 @@ function gameTowers(root, tools) {
   // ---- Waves ----
   function startWave() {
     if (phase !== "build" || state !== "play" || !qDone || wave >= LAST()) return;
-    const def = waveAt(wave).map(([k, n]) => [k, TD_FOES[k].boss ? n : Math.max(1, Math.round(n * TUNE.n))]), boss = def.find(([k]) => TD_FOES[k].boss); wave++; phase = "wave"; later(spawnHelpers, 400); waveGold = 0; stat = {}; leaks = 0; towers.forEach(x => { x.did = 0; }); goBtn.classList.remove("ready"); goBtn.textContent = `🌊 Wave ${wave}`; pop.hidden = true; sel = null; nextEl.hidden = true; tries = 0; qCount = 0;
+    const def = waveAt(wave).map(([k, n]) => [k, TD_FOES[k].boss ? n : Math.max(1, Math.round(n * TUNE.n))]), boss = def.filter(([k]) => TD_FOES[k].boss).sort((a, b) => TD_FOES[b[0]].hp - TD_FOES[a[0]].hp)[0]; /* two bosses in one wave: the strongest one is announced */ wave++; phase = "wave"; later(spawnHelpers, 400); waveGold = 0; stat = {}; leaks = 0; towers.forEach(x => { x.did = 0; }); goBtn.classList.remove("ready"); goBtn.textContent = `🌊 Wave ${wave}`; pop.hidden = true; sel = null; nextEl.hidden = true; tries = 0; qCount = 0;
     let q = []; def.forEach(([k, n]) => { if (!TD_FOES[k].boss) for (let i = 0; i < n; i++) q.push(k); }); q = shuffle(q);
     // Swarms: packs rush out together with a short breath in between; bosses walk in near the end with a last pack around them.
     const pack = LITTLE ? 4 + wave * .5 : Math.min(26, 8 + wave * .9); spawnQ = []; q.forEach((k, i) => spawnQ.push([k, i % Math.round(pack) === 0 && i ? (LITTLE ? 1.9 : 2.1) : LITTLE ? .28 : .06])); def.filter(([k]) => TD_FOES[k].boss).forEach(([k]) => spawnQ.splice(Math.max(0, spawnQ.length - 5), 0, [k, 1.6]));

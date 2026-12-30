@@ -4,6 +4,6 @@ All pictures in this folder were made with **Google Nano Banana** in the Gemini 
 
 Still drawn by the app or taken from the other sets: the walls, the magic circle, the grass and small effects (see `art/real/CREDITS.md`).
 
-## Boss entrance film (`clips/`)
+## Boss entrance films (`clips/`)
 
-- `clips/troll.mp4` and `clips/troll.mp3`: the Troll King steps out of the gate. Made with Google Flow (Omni 1.2 Flash) on Dec 30, 2026, prepared with `tools/clip.py`.
+The Troll King, the golem, the necromancer, the Bat Queen and the Dark Lord step out of the gate (`clips/<boss>.mp4` and `.mp3`). Made with Google Flow (Omni 1.2 Flash) on Dec 30, 2026, prepared with `tools/clip.py`.
