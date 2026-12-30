@@ -5,3 +5,6 @@ __pycache__/
 
 tools/voice_check.json
 tools/voice_report.json
+
+# Originals from Google Flow and Nano Banana (see ART_STUDIO.md)
+art/inbox/

@@ -2,6 +2,8 @@
 
 Learning games for three kids (Luka 3, Enzo 8, Keira 10), a home-screen web app on iPad and iPhone. Never show ages in the app.
 
+- **Every session starts with the lesson check-up in [TEACHING.md](TEACHING.md)** (`node tools/checkup.mjs`), before the work that was asked for and without being asked. It also holds the rules for how we teach. Learning side only: gameplay changes aren't logged there.
+- **New characters and scenes: [ART_STUDIO.md](ART_STUDIO.md)** (Google Flow and Nano Banana, on the family's Google AI Ultra plan).
 - **Before making art, sound, question banks or utilities from scratch, read [RESOURCES.md](RESOURCES.md)** and use what is listed there. Add good finds to it, and drop things that turned out badly.
 - `index.html` is the whole app in one file and the only source for it. `docs/` is generated: never edit it. Build and voice commands are in `README.md`.
 - `art/` and `sfx/` hold pre-built pictures and sounds with their credits; rebuild them with the scripts in `tools/`.

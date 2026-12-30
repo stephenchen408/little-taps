@@ -8,6 +8,9 @@ This repo is public, so anything committed must allow **redistributing the files
 - 3D models and big sprite sheets are prepared ahead of time on the PC and shipped as WebP sprite sheets, so games stay smooth on iPads. Sheets at most 2048 x 2048, one per character, loaded only when needed.
 - Tools in this repo: `tools/chrome.mjs` (headless Chrome for painting and packing), `tools/flare.mjs` + `tools/pack_flare.mjs` (Flare RPG characters), `tools/render_art.mjs` + `tools/art/` (our own painted set with stone, wood, metal and fur materials).
 
+## Made to order: Google Flow and Nano Banana
+The family's Google AI Ultra plan (since Dec 30, 2026). **First choice for new characters, monsters, towers and backgrounds.** How to get in, the style to use, ready prompts and the way into the game: [ART_STUDIO.md](ART_STUDIO.md).
+
 ## Characters, monsters, worlds
 | What | License | Good for |
 |---|---|---|

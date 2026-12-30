@@ -112,7 +112,48 @@ def fixed_phonemes(text):
     return fixed if fixed != ph else None
 
 
+# Luka's "s" practice: the same word with its s held longer ("sssnake"), so he can hear it and copy it. Key "sss:snake"; "sss:" alone is just the sound.
+def hiss_span(a, at_end):
+    """Start and end (samples) of the s: the stretch at the start or the end of the word where nearly all the sound is high-pitched."""
+    n = int(SR * .008)
+    hi = []
+    for i in range(0, len(a) - n, n):
+        sp = np.abs(np.fft.rfft(a[i:i + n] * np.hanning(n))) ** 2
+        k = int(3200 / (SR / n))
+        hi.append((sp[k:].sum() / (sp.sum() + 1e-9)) if np.sqrt(np.mean(a[i:i + n] ** 2)) > .012 else -1)
+    idx = range(len(hi) - 1, -1, -1) if at_end else range(len(hi))
+    run = []
+    for i in idx:
+        if hi[i] > .6: run.append(i)
+        elif len(run) >= 5: break
+        elif hi[i] >= 0 and i * n / SR > .12 and not at_end: break
+        else: run = []
+    return (min(run) * n, (max(run) + 1) * n) if len(run) >= 5 else None
+
+
+def hold_s(a, at_end, extra=.62):
+    span = hiss_span(a, at_end)
+    if not span: raise SystemExit("no s found")
+    s, e = span
+    q = (e - s) // 4
+    core = a[s + q:e - q]                       # the steady middle of the s
+    g = min(len(core), int(SR * .05)); hop = g // 2; win = np.hanning(g + 1)[:g]
+    rng = np.random.default_rng(7); L = int(SR * extra); mid = np.zeros(L + g, dtype=np.float32)
+    for i in range(0, L, hop):                  # many short overlapping bits of it, in random order, so it never sounds like a loop
+        o = rng.integers(0, max(1, len(core) - g)); mid[i:i + g] += core[o:o + g] * win
+    k = int(SR * .04); env = np.sqrt(np.convolve(mid ** 2, np.ones(k) / k, mode="same")) + 1e-6   # even out the loudness, so it doesn't flutter
+    mid = (mid / np.maximum(env, env.max() * .15)).astype(np.float32)
+    lvl = max(np.sqrt(np.mean(core ** 2)), .11); mid *= lvl / (np.sqrt(np.mean(mid[g:-g] ** 2)) + 1e-9)
+    f = min(int(SR * .03), q); up = np.linspace(0, 1, f); cut = (s + e) // 2
+    left, right = a[:cut].copy(), a[cut:].copy(); left[-f:] = left[-f:] * (1 - up) + mid[:f] * up; right[:f] = right[:f] * up + mid[-f:] * (1 - up)
+    return np.concatenate([left, mid[f:-f], right]).astype(np.float32), mid
+
+
 def clip_for(key, text):
+    if key.startswith("sss:"):
+        w = key[4:]
+        if not w: return finish(hold_s(clip_for("sun", "sun"), False, 1.3)[1] * np.concatenate([np.linspace(.2, 1, 3000), np.ones(int(SR * 1.3) + int(SR * .05) - 9000), np.linspace(1, 0, 6000)])[:int(SR * 1.3) + int(SR * .05)]) * .6
+        return hold_s(clip_for(w, w), not w.startswith("s"))[0]
     if key in PHONEMES:
         f = cache / f"ph_{hashlib.sha1(f'{VOICE}|{SPEED}|{PHONEMES[key]}'.encode()).hexdigest()[:16]}.npy"
         if f.exists(): return np.load(f)
@@ -164,6 +205,9 @@ if os.environ.get("ONLY"):
         a = clip_for(k, lines[k])
         from voicecheck import transcribe
         print(f"{k!r:12} -> {transcribe(a, SR)!r}", flush=True)
+        if k.startswith("sss:") and k[4:]:
+            end = not k[4:].startswith("s"); b0, b1 = hiss_span(clip_for(k[4:], k[4:]), end); s0, s1 = hiss_span(a, end); fr = [float(np.sqrt(np.mean(a[i:i + 480] ** 2))) for i in range(s0 + 960, s1 - 960, 480)]
+            print(f"             s held {(s1 - s0) / SR:.2f}s (was {(b1 - b0) / SR:.2f}s), loudness {min(fr):.3f} to {max(fr):.3f}, whole word peak {np.max(np.abs(a)):.2f}", flush=True)
     sys.exit(0)
 index = {"marker": MARKER_AT, "sprites": {}, "clips": {}}
 for si in range(0, len(keys), CLIPS_PER_SPRITE):
