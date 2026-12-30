@@ -45,10 +45,10 @@ for (const f of fs.readdirSync(path.join(root, "voice"))) copy(path.join("voice"
 for (const f of fs.readdirSync(path.join(root, "site", "icons"))) copy(path.join("site", "icons", f), path.join("icons", f));
 copy(path.join("site", "manifest.webmanifest"), "manifest.webmanifest");
 // Pictures and sounds made ahead of time (art/painted, art/real, sfx).
-const extra = []; const walk = d => { if (!fs.existsSync(path.join(root, d))) return; fs.mkdirSync(path.join(out, d), { recursive: true }); for (const f of fs.readdirSync(path.join(root, d), { withFileTypes: true })) { const p = d + "/" + f.name; if (f.isDirectory()) walk(p); else { copy(p, p); extra.push(p); } } };
+const extra = []; const walk = d => { if (!fs.existsSync(path.join(root, d))) return; fs.mkdirSync(path.join(out, d), { recursive: true }); for (const f of fs.readdirSync(path.join(root, d), { withFileTypes: true })) { const p = d + "/" + f.name; if (p === "art/inbox") continue; /* originals stay on this computer */ if (f.isDirectory()) walk(p); else { copy(p, p); extra.push(p); } } };
 walk("art"); walk("sfx");
-// Big files only the Punch game needs (body tracker, songs): saved the first time they are used, not at install.
-const pre = extra.length; walk("camera"); walk("music"); const later = extra.splice(pre), LAZY = later.filter(f => f !== "music/index.json"); if (later.length > LAZY.length) extra.push("music/index.json");
+// Big files only some games need (body tracker, songs, boss entrances): saved the first time they are used, not at install.
+const pre = extra.length; walk("camera"); walk("music"); walk("clips"); const later = extra.splice(pre), LAZY = later.filter(f => f !== "music/index.json"); if (later.length > LAZY.length) extra.push("music/index.json");
 
 const files = ["./", "manifest.webmanifest",
   ...fs.readdirSync(path.join(out, "icons")).map(f => "icons/" + f),

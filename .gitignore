@@ -8,3 +8,9 @@ tools/voice_report.json
 
 # Originals from Google Flow and Nano Banana (see ART_STUDIO.md)
 art/inbox/
+
+cloud/.dev.vars
+.wrangler/
+
+# Private working notes for the next session
+HANDOFF.md

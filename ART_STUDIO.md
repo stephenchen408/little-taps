@@ -5,13 +5,13 @@ The family has a Google AI Ultra plan. Use it for new characters, monsters, towe
 | Tool | Where | Good for |
 |---|---|---|
 | Nano Banana (Google's image model) | gemini.google.com, and inside Flow | Characters, towers, backgrounds, icons. It keeps a character the same across pictures when you give it the first one as a reference. |
-| Flow | labs.google/fx/tools/flow | The same pictures plus short videos (Veo), for intros and boss entrances. |
+| Flow | flow.google.com (the old labs.google address is blocked, don't use it) | The same pictures plus short videos (Veo), for intros and boss entrances. |
 
 ## Getting in
 
-- **By browser:** Claude opens the site in the app's browser pane. Two things only the parent can do: allow both sites in the app's site permissions, and sign in to Google in the pane. Claude never types a password and never works around a blocked site.
+- **By browser:** Claude uses the parent's Chrome through the Claude in Chrome extension (the parent's choice), where Google is already signed in. In Gemini: Images, paste the prompt, Enter, about 30 seconds. If it is ever signed out, only the parent signs in. Claude never types a password and never works around a blocked site.
 - **By hand (always works):** Claude writes the prompts below for what is needed, the parent makes the pictures and saves them in `art/inbox/` with the names from the list. Claude takes it from there.
-- Status on Dec 30, 2026: both sites are blocked by the site permissions, so use the second way until that changes. Update this line when it does.
+- Status on Dec 30, 2026: gemini.google.com and flow.google.com both work in Chrome, signed in with Ultra. Update this line when that changes.
 
 ## From picture to game
 
@@ -21,6 +21,26 @@ The family has a Google AI Ultra plan. Use it for new characters, monsters, towe
 4. Try it in the game at real size, on iPad and phone. A picture that looks great big can be mush at 60 pixels.
 5. Add a line to `art/<set>/CREDITS.md`: "Made with Google Nano Banana", the date and the prompt.
 6. Show the parent (and the kids!) before it replaces something they like. **Keep the "real" and "painted" Towers sets:** new art goes in a third set that can be switched on.
+
+## Moving characters: pose sheets (how the Towers set "studio" was made)
+
+- Ask for one picture with all poses: "A grid of 4 columns and 2 rows, eight frames of one walk in order, all facing right, legs clearly changing from frame to frame, same size in every cell, feet on one line per row, wide gaps. Flat pure magenta background (#FF00FF), no lines, no shadows, no text." Two small monsters fit in one 4x4 sheet. Purple things get a pure green background instead.
+- Stay in the same chat, so the style stays the same. One chat each for heroes, monsters and towers.
+- Weapons stay low in every frame, or the figure seems to jump. Bad frames can be skipped (`pick` in the settings).
+- Save the original in `art/inbox/<sheet>.jpeg`, add the sheet to `tools/art/studio.json`, then `node tools/studio_art.mjs <sheet>`. It cuts, scales, lines up the feet and writes `art/studio/index.json`. Useful settings: `tall` (height), `base` (width of a tower's stone foot), `air` (flyers), `glow` (lights with a soft glow, so no background color stays in it), `flip`, `fade`.
+- Gemini sometimes says it hit a limit or thinks forever: reload the page and ask again with fewer or other words ("bomb" didn't work, "iron ball with a piece of rope" may).
+- Downloading: hover over the picture first, then the three dots, then Download.
+
+## Short videos with Flow
+
+- In a project of our own (never the family's projects), type the request in the chat and ask for the price first. Flow always asks before it spends credits.
+- **Price on Dec 30, 2026: 12 credits for 4 seconds** (Omni 1.2 Flash, 720p, with sound), 9 for 3 seconds. Ready in about half a minute.
+- Describe our character in full, because a picture can't be attached from here. The Troll King came out right on the first try that way.
+- Downloading: right-click the video, Download, 720p (original size, free; 4K costs credits). Save it as `art/inbox/clip-<boss>.mp4`.
+- `tools/.venv/Scripts/python tools/clip.py <boss>` makes `clips/<boss>.mp4` (about 1 MB, no sound track) and `clips/<boss>.mp3`. Then add the boss to `TD_CLIPS` in `index.html`. The app fetches a film two waves early and keeps it on the device; it plays once per game, only with the "studio" look, and any tap skips it.
+- Test every way it can go: `node tools/.cache/v61/film.mjs big 390x844 film watch` (also skip, pause, leave, old, missing).
+- Keep the character in the middle of the picture: upright phones show only the middle square.
+- Say what the sound should be (steps, a goofy roar), "no music, no speech, no text", and "funny and impressive, not scary".
 
 ## Rules
 

@@ -24,9 +24,10 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
+  if (url.hostname === "api.github.com" || url.pathname.startsWith("/api/")) return; // syncing always asks the server: a saved answer would hide what the other devices did
   // The page itself: try the network first so updates show up, fall back to the saved copy offline.
   if (e.request.mode === "navigate") {
-    e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put("./", copy)); return r; })
+    e.respondWith(fetch(e.request).then(r => { if (r.ok && !url.pathname.endsWith("/code")) { const copy = r.clone(); caches.open(CACHE).then(c => c.put("./", copy)); } return r; })
       .catch(() => caches.match("./")));
     return;
   }
@@ -35,5 +36,4 @@ self.addEventListener("fetch", e => {
     if (r.ok || r.type === "opaque") { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return r;
   })));
-  void url;
 });
