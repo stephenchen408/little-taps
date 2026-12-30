@@ -29,4 +29,4 @@ Details about the kids belong in `claude.json` and in Claude's memory, never in 
 
 ## What the app does by itself between sessions
 
-Levels move after every few answers, missed topics come back sooner, a topic that keeps going wrong gets easier and then rests, the number of questions follows the balance of learning and playing, and each change is written to the dashboard's timeline. What it can't do is understand *why* somebody gets something wrong, or write new lessons. That is what the check-up is for.
+Levels move after every few answers, missed topics come back sooner, a topic that keeps going wrong gets easier and then rests, the number of questions follows the balance of learning and playing (only real learning counts: the clock stops after a minute without a touch, or 2.5 minutes with a lot to read, and one break counts for 5 minutes at most; the play after it is as long as the real work, never over 5 minutes), and each change is written to the dashboard's timeline. What it can't do is understand *why* somebody gets something wrong, or write new lessons. That is what the check-up is for.

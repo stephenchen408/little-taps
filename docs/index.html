@@ -1420,7 +1420,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
     <div class="vcgrid" id="vcGrid"></div>
     <p id="vcList" class="ver"></p>
     <h3>Brain breaks</h3>
-    <p>Arcade games pause for a short brain break: about 3 questions for Luka, 4 for Enzo and 2 for Keira, one or two more or fewer to keep learning and playing in balance (the goal is on the dashboard), plus one more for each miss. After a long stretch or one hard problem it ends early. The timer counts arcade play time across all games and keeps running when they switch games, go home or close the app; it only resets when a break is finished. Once a break is due, opening any game or tile brings it up first, right where it was left. Questions get harder or easier as they go. Luka's are letters and numbers; a wrong answer grays out the choices while he watches a short lesson.</p>
+    <p>Arcade games pause for a short brain break: about 3 questions for Luka, 4 for Enzo and 2 for Keira, one or two more or fewer to keep learning and playing in balance (the goal is on the dashboard), plus one more for each miss. After a long stretch or one hard problem it ends early. Only real learning counts: the learning clock stops after a minute without a touch (2½ minutes when there is a lot to read), and one break counts for 5 minutes at most. After a break they play as long as they really worked, but never more than 5 minutes before the next one. The timer counts arcade play time across all games and keeps running when they switch games, go home or close the app; it only resets when a break is finished. Once a break is due, opening any game or tile brings it up first, right where it was left. Questions get harder or easier as they go. Luka's are letters and numbers; a wrong answer grays out the choices while he watches a short lesson.</p>
     <div class="seg" id="gateMins" style="margin-bottom:8px"><button data-m="1">Every 1 min</button><button data-m="2">2 min</button><button data-m="3">3 min</button><button data-m="0">Off</button></div>
     <p id="skills"></p>
     <h3>Progress</h3>
@@ -2631,7 +2631,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "62 (Dec 30, new Hero style look for all of Towers, entrance films for the five bosses, syncing fix)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "63 (Dec 30, only real learning time counts, 5 minutes at most per break; new Towers look and boss films)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -2885,6 +2885,7 @@ const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullY
 setInterval(() => {
   if (!PROFILE || !playId || stage.hidden || document.hidden) return;
   const key = stage.querySelector(".gate") ? "brainbreak" : PAUSED ? null : playId; if (!key) return;
+  if (key === "brainbreak" ? !wakeOn || learnRun > LEARN_CAP : !wakeOn && !(gameOfId(playId) || { arcade: true }).arcade) return; // nobody there
   const t = store.get("time", {}), d = dayKey(); (t[d] = t[d] || {})[key] = (t[d][key] || 0) + 5; playSecs += 5;
   const days = Object.keys(t).sort(); while (days.length > 90) delete t[days.shift()];
   store.set("time", t);
@@ -2892,16 +2893,28 @@ setInterval(() => {
 // ---------- Playing and learning: the parent wants about equal time for both (Dec 30). Every second on screen counts as one or the other: questions
 // (between Towers waves, in Duel, brain breaks, explanations, scratch paper) and Learn games are learning, the rest of an arcade game is play. Punch and Dash are
 // exercise, so they count as neither. Two and a half minutes without a touch counts as nothing (someone walked away). bal: { day: { play, learn } }.
+// Only real learning counts (the parent, Dec 30: a brain break left on the screen must not earn a long play time). wakeT runs only while somebody is there: it
+// stops a minute after the last touch, or 2.5 minutes when there is a lot to read (passages, word problems). One stretch of questions never counts for more than
+// LEARN_CAP seconds, and the play after a break never lasts longer than that either. When it stops, the empty time since the last touch is taken back, so
+// waiting never makes a break shorter or the play longer.
+const LEARN_CAP = 300, LONG_READ = ".passage, .gate .prompt, .tdq .prompt, .tdq .qtext";
+let wakeT = 0, wakeOn = true, still = 0, stillAt = 0, learnRun = 0, playRun = 0;
+function wakeTick() {
+  const long = [...document.querySelectorAll(LONG_READ)].some(e => e.textContent.trim().length > 90);
+  wakeOn = !document.hidden && !pauseOv && Date.now() - lastTouch < (long ? 150000 : 60000);
+  if (stillAt !== lastTouch) { stillAt = lastTouch; still = 0; } if (wakeOn) { wakeT++; still++; } else { wakeT -= still; still = 0; }
+}
 let lastTouch = Date.now(), balT = 0, balNow = null; ["pointerdown", "pointermove", "keydown"].forEach(e => window.addEventListener(e, () => { lastTouch = Date.now(); }, { passive: true, capture: true }));
 const LEARN_VIEW = ".gate, .tdq:not([hidden]), .tsheet, .scratch, .duelf .choice:not(.wait)";
 function balTick() {
-  if (!PROFILE || !playId || stage.hidden || document.hidden || Date.now() - lastTouch > 150000) return; const gm = gameOfId(playId); if (!gm || gm.gym) return;
-  const learn = !!document.querySelector(LEARN_VIEW) || !gm.arcade; if (PAUSED && !learn) return;
+  if (!PROFILE || !playId || stage.hidden || document.hidden) return; const gm = gameOfId(playId); if (!gm || gm.gym) return;
+  const learn = !!document.querySelector(LEARN_VIEW) || !gm.arcade; if (learn ? !wakeOn : PAUSED || Date.now() - lastTouch > 150000) return;
+  if (!learn) { if (++playRun >= 10) learnRun = 0; } else { playRun = 0; if (gm.arcade && ++learnRun > LEARN_CAP) return; }
   balNow = balNow || { play: 0, learn: 0 }; balNow[learn ? "learn" : "play"]++; if (++balT % 5) return;
   const B = store.get("bal", {}), d = dayKey(), x = B[d] = B[d] || {}; Object.entries(balNow).forEach(([k, n]) => { if (n) x[k] = (x[k] || 0) + n; }); balNow = null;
   const days = Object.keys(B).sort(); while (days.length > 120) delete B[days.shift()]; store.set("bal", B);
 }
-setInterval(balTick, 1000);
+setInterval(() => { wakeTick(); balTick(); }, 1000);
 // The share of learning over the last hour and a half they were on (up to two weeks back), or null when there isn't enough yet.
 function balance(B = store.get("bal", {})) {
   let p = 0, l = 0; for (const d of Object.keys(B).sort().reverse()) { if (Date.now() - new Date(d + "T12:00").getTime() > 15 * 864e5) break; p += B[d].play || 0; l += B[d].learn || 0; if (p + l > 5400) break; }
@@ -3622,8 +3635,8 @@ function openGate(onDone, opts = {}) {
   // Difficulty adapts as it goes: two right in a row = a harder problem next; two misses in a row = a bit easier.
   let lvl = boss ? boss.lv : skillOf(track), got = 0, misses = 0, need = Q, streak = 0, missStreak = 0, round = null, busy = false, unlockAt = 0, guesses = 0, shownAt = 0, readMs = 0, lukaAgain = null;
   const usedWant = new Set(); // Luka: letters and numbers already asked again in this break
-  // The break is over early after a long stretch or one hard problem, and the play after it lasts at least as long as the break did.
-  const t0 = Date.now(), secs = () => (Date.now() - t0) / 1000, tired = () => !boss && guesses < 2 && got + misses > 0 && (secs() > TIRED_AT() || (Date.now() - (round && round._t0 || Date.now())) / 1000 > TIRED_AT() * .6);
+  // The break is over early after a long stretch or one hard problem, and the play after it lasts as long as they really worked (at least gateMins, at most LEARN_CAP).
+  const w0 = wakeT, secs = () => wakeT - w0, tired = () => !boss && guesses < 2 && got + misses > 0 && (secs() > TIRED_AT() || (round && round._w0 != null ? wakeT - round._w0 : 0) > TIRED_AT() * .6); // only time somebody was there
   const onward = () => { if (tired() && got < need) finish(true); else next(false); };
   if (resumed) { got = saved.got || 0; misses = saved.misses || 0; need = Math.max(need, saved.need || need); guesses = saved.guesses || 0; lukaAgain = saved.want || null; }
   const keep = () => { if (!boss) store.set("gateRun", { track, got, misses, need, guesses, want: round && round.want ? { ...round.want } : null, t: Date.now() }); };
@@ -3728,7 +3741,7 @@ function openGate(onDone, opts = {}) {
   function finish(early) {
     if (boss) { later(() => { ov.remove(); onDone({ got, n: Q }); if (syncReady()) setTimeout(() => syncNow(true), 1500); }, 600); return; }
     store.set("skill." + track, lvl);
-    gateClock = -Math.max(0, Math.min(240, secs() - gateMins * 60)); saveGateClock(); store.set("gateReset", Date.now()); store.set("gateRun", null); // the break counts as done only now
+    gateClock = -Math.max(0, Math.min(LEARN_CAP, secs()) - gateMins * 60); saveGateClock(); store.set("gateReset", Date.now()); store.set("gateRun", null); // the break counts as done only now
     const stars = misses === 0 ? 3 : misses <= 2 ? 2 : 1;
     store.set("breaks", store.get("breaks", 0) + 1); award(stars === 3 ? 40 : 30, 5); if (syncReady()) setTimeout(() => syncNow(), 2500);
     celebrate(); sfx.yay(); say(...(early === true ? ["Good work on that one!", P(.3)] : []), "Back to the game!", P(.5), "Tap when you're ready!");
@@ -3738,7 +3751,7 @@ function openGate(onDone, opts = {}) {
   }
   next(true);
 }
-if (window.__debug) Object.assign(window.__debug, { sayCard: f => sayCard(f), bal: () => ({ share: balance(), shift: balShift("b"), clock: gateClock }), stepsOf: r => { const g = gSteps(r), pl = g ? null : padPlan(r); return g ? g.length : pl ? pl.moves.length : (workedOf(r) || [0]).length; }, multiRound: (...a) => multiRound(...a), nextTrack: (...a) => nextTrack(...a), pickRound: (...a) => pickRound(...a), redoTaught: r => redoTaught(r), skillOf: k => skillOf(k), paceUp: (...a) => paceUp(...a), lukaLesson: (...a) => lukaLesson(...a), plan: () => planOf(), pickC: (track, n = 200) => { const F = { numbers: numberRoundPro, math: mathRoundPro, story: wordProblemRound, reading: readingRound, vocab: vocabRound, science: scienceRound }[track], out = {}; for (let i = 0; i < n; i++) { const r = pickRound(F, skillOf(track), track, null, true); out[r._c] = (out[r._c] || 0) + 1; } return out; }, showLoot: (...a) => showLoot(...a), sync: { mergeDevice, wipePlayer, META, syncNow: f => syncNow(f), gate: v => (v != null && (gateClock = v), gateClock) }, openGate, logAnswer, conceptOf, reward: (...a) => reward(...a), rounds: () => ({ wordProblemRound, readingRound, numberRoundPro, mathRoundPro, vocabRound, scienceRound, flapPair, stackLabel }) });
+if (window.__debug) Object.assign(window.__debug, { sayCard: f => sayCard(f), bal: () => ({ share: balance(), shift: balShift("b"), clock: gateClock, wake: wakeT, on: wakeOn }), stepsOf: r => { const g = gSteps(r), pl = g ? null : padPlan(r); return g ? g.length : pl ? pl.moves.length : (workedOf(r) || [0]).length; }, multiRound: (...a) => multiRound(...a), nextTrack: (...a) => nextTrack(...a), pickRound: (...a) => pickRound(...a), redoTaught: r => redoTaught(r), skillOf: k => skillOf(k), paceUp: (...a) => paceUp(...a), lukaLesson: (...a) => lukaLesson(...a), plan: () => planOf(), pickC: (track, n = 200) => { const F = { numbers: numberRoundPro, math: mathRoundPro, story: wordProblemRound, reading: readingRound, vocab: vocabRound, science: scienceRound }[track], out = {}; for (let i = 0; i < n; i++) { const r = pickRound(F, skillOf(track), track, null, true); out[r._c] = (out[r._c] || 0) + 1; } return out; }, showLoot: (...a) => showLoot(...a), sync: { mergeDevice, wipePlayer, META, syncNow: f => syncNow(f), gate: v => (v != null && (gateClock = v), gateClock) }, openGate, logAnswer, conceptOf, reward: (...a) => reward(...a), rounds: () => ({ wordProblemRound, readingRound, numberRoundPro, mathRoundPro, vocabRound, scienceRound, flapPair, stackLabel }) });
 // Picks a column count that gives the biggest cells for n items.
 const fitGrid = (el, n, aspect = 1, pad = 28, gap = 10) => {
   const W = el.clientWidth - pad, H = el.clientHeight - pad;
@@ -3840,7 +3853,7 @@ function askText(parts) {
     .join(" ").replace(/\s+([?.!,:])/g, "$1").replace(/\s+/g, " ").trim().replace(/^((what|which|how|who|where|is|can|does)\b.*[^?.!])$/i, "$1?");
 }
 function showPrompt(promptEl, round) {
-  round._t0 = Date.now();
+  round._t0 = Date.now(); round._w0 = wakeT;
   const text = PRO && !/class="wp"/.test(round.prompt) ? askText(round.ask) : "";
   promptEl.classList.toggle("withq", !!text); const tag = round._redo ? `<div class="redotag">${REDO_TAG[round._down ? "easy" : round._redo]}</div>` : "";
   promptEl.innerHTML = text ? `<div class="qtext">${text.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</div><div class="pbody">${round.prompt}</div>` : round.prompt; if (tag) promptEl.insertAdjacentHTML("afterbegin", tag);
@@ -9742,7 +9755,7 @@ function gameTowers(root, tools) {
   function startPlay(skip) { if (skip !== true) { state = "play"; overlay(ovl, ""); return chooseHero(() => startPlay(true)); } state = "play"; overlay(ovl, ""); say(LITTLE ? "Pick a tower, then tap the grass to build it." : "Build towers to make a maze!"); later(askQuestion, LITTLE ? 2600 : 0); }
   // ---- Bonus question before each wave ----
   const TRACK_FN = LITTLE ? Object.fromEntries(GATE_TRACKS) : { numbers: numberRoundPro, math: mathRoundPro, story: wordProblemRound, reading: readingRound, vocab: vocabRound, science: scienceRound };
-  let lastTrack = "", missStreak = 0, streak = 0, qRun = 0, qCount = 0, breakT = 0, quizT = 0, playT = 0; const wanted = new Set(); // Luka: missed letters and numbers already asked again this time
+  let lastTrack = "", missStreak = 0, streak = 0, qRun = 0, qCount = 0, breakT = 0, quizT = 0, playT = 0, wakeWas = wakeT; const wanted = new Set(); // Luka: missed letters and numbers already asked again this time
   // Questions between waves (the parent, Dec 19: a real reason to answer them, and to answer more. Since Dec 30 the same for all three):
   // 1 before the first wave for everyone, so the fun starts right away. Then 1 required question, 2 from wave 3, 3 from wave 6; Luka's are quick, so he gets 2, and 3 from wave 3.
   // The parent also wants about equal time playing and learning (Dec 30), so balShift() adds or takes away one or two: from 1 up to 4 (Luka 5).
@@ -9798,7 +9811,7 @@ function gameTowers(root, tools) {
       report = null; if (bonus) { earn(bonus, "quiz"); setChip(); for (let i = 0; i < 8; i++) coin(W / 2, by + ROWS * S / 2, i * .05); J.text(W / 2, by + ROWS * S / 2, `+${bonus} gold`, "#FFD43B", Math.max(26, S * .8)); TDS.coin(); say("Bonus gold!"); }
       const go = () => { if (LITTLE && phase === "build" && state === "play" && wave && breakT < TIRED_AT() && sayDue()) return sayCard(ready); ready(); }, ready = () => { goBtn.classList.add("ready"); scout(); meetFoes(); };
       if (phase !== "build" || state !== "play" || wave >= LAST()) return go();
-      if (breakT > TIRED_AT() || (Date.now() - round._t0) / 1000 > TIRED_AT() * .6) { if (qCount < qNeed()) { say2("💪 You stuck with it. Time to play!"); msgT = 3; if (LITTLE) tl("play"); else say("Good work on that one!"); } return go(); }
+      if (breakT > TIRED_AT() || wakeT - (round._w0 == null ? wakeT : round._w0) > TIRED_AT() * .6) { if (qCount < qNeed()) { say2("💪 You stuck with it. Time to play!"); msgT = 3; if (LITTLE) tl("play"); else say("Good work on that one!"); } return go(); }
       if (qCount < qNeed()) { qDone = false; later(() => askQuestion(), bonus ? 1300 : 400); return; } // the next required question
       if (qCount < qMax()) later(() => offerMore(go), bonus ? 1200 : 300); else go();
     }
@@ -10066,7 +10079,7 @@ function gameTowers(root, tools) {
   }
   // ---- One step of the battle ----
   function update(dt) {
-    J.update(dt); corpses.forEach(c => c.t += dt); corpses = corpses.filter(c => c.t < (c.boss ? 2.4 : 1.1)); coins.forEach(c => { c.t += dt; if (c.t > 0) { c.vy += 700 * dt; c.x += c.vx * dt; c.y += c.vy * dt; } }); coins = coins.filter(c => c.t < c.life); if (msgT > 0) msgT -= dt; if (!PAUSED && state === "play") { const q = Math.min(dt, .1); if (qBox.hidden) playT += q; else { quizT += q; breakT += q; } }
+    J.update(dt); corpses.forEach(c => c.t += dt); corpses = corpses.filter(c => c.t < (c.boss ? 2.4 : 1.1)); coins.forEach(c => { c.t += dt; if (c.t > 0) { c.vy += 700 * dt; c.x += c.vx * dt; c.y += c.vy * dt; } }); coins = coins.filter(c => c.t < c.life); if (msgT > 0) msgT -= dt; if (!PAUSED && state === "play") { if (qBox.hidden) playT += Math.min(dt, .1); else { const b = breakT; breakT = Math.max(0, breakT + wakeT - wakeWas); quizT += Math.min(breakT, LEARN_CAP) - Math.min(b, LEARN_CAP); } } wakeWas = wakeT;
     if (state !== "play" || guideOpen || !turnEl.hidden) return; dt *= speed; const n = Math.ceil(dt / .034); for (let i = 0; i < n; i++) step(dt / n);
   }
   function step(dt) {
@@ -10617,7 +10630,7 @@ function gameTowers(root, tools) {
   if (window.__debug) window.__debug.towers = {
     info: () => ({ state, phase, wave, gold, lives, towers: towers.length, foes: foes.length, COLS, ROWS, L, mid, land, S, qDone, little: LITTLE, hero: [hero.lv, hero.pts, +hero.x.toFixed(1), +hero.y.toFixed(1)], art: artName }), gold: v => { gold = v; setChip(); }, start: () => startPlay(true), choose: () => chooseHero(), setHero: (cls, g) => { store.set("tdHero", { cls, g: g || "m" }); newHero(); }, wave: () => { qDone = true; qBox.hidden = true; startWave(); }, setWave: n => { wave = n; setChip(); scout(); }, speed: v => { speed = v; }, at, flow: () => dist,
     data: { MATCH: TD_MATCH, FOES: TD_FOES, WAVES: TD_WAVES, LW: TD_WAVES_LITTLE }, steps: () => steps, stat: () => stat, safe: SAFE, foeInfo: () => foes.map(f => [f.k, M(f.x, f.y), f.hp / f.max]), build: (k, c, r) => { placing = k; const why = canBuild(c, r); placing = null; if (why) return why; if (k === "wall") { grid[r][c] = { k: "wall", c, r, built: wave }; recompute(); return "ok"; } const tw = { k, c, r, lv: 1, cd: 0, spent: 0, aim: "first", born: clock }; towers.push(tw); grid[r][c] = tw; recompute(); bankUI(); return "ok"; }, by: () => by, next: (c, r) => { const t = grid[r][c], u = t && t.lv && nextUp(t); return u ? { ...u, lv: t.lv, m: t.m || 0 } : null; }, purse: () => ({ ...purse }), buy: (c, r, i) => { const t = grid[r][c]; if (!t || !t.lv) return false; const u = nextUp(t), br = u && u.k === "br" ? TT[t.k].br[i || 0] : null; if (!u || gold < (br ? br.cost : u.cost)) return false; upgrade(t, br ? br.cost : u.cost, br); pop.hidden = true; sel = null; return true; }, up: (c, r, i) => { const t = grid[r][c]; if (!t || !t.lv) return "none"; if (t.lv < 3) t.lv++; else if (i != null && TT[t.k].br && !t.br) { t.br = TT[t.k].br[i]; t.lv = 4; } return t.lv; },
-    meteor: (x, y) => { disT.meteor = 0; gold = Math.max(gold, 50); castDis("meteor", x, y); }, helpers: () => helpers.map(u => [+u.x.toFixed(2), +u.y.toFixed(2), Math.round(u.hp), u.max]), ask: () => { qDone = false; qCount = 0; askQuestion(); }, q: () => ({ qRun, qCount, need: qNeed(), max: qMax(), qDone, wave, gold }), dis: (k, x, y) => castDis(k, x, y), disT: () => ({ ...disT }), disOpen: () => !disBox.hidden, effects: () => ({ pools: pools.length, twisters: twisters.length, storms: storms.length, tossed: foes.filter(f => f.toss).length }), hero: (x, y) => sendHero(x, y), heroUp: k => { if (hero.pts) { hero.pts--; hero.ups[k]++; } },
+    meteor: (x, y) => { disT.meteor = 0; gold = Math.max(gold, 50); castDis("meteor", x, y); }, helpers: () => helpers.map(u => [+u.x.toFixed(2), +u.y.toFixed(2), Math.round(u.hp), u.max]), ask: () => { qDone = false; qCount = 0; askQuestion(); }, clocks: () => ({ quizT, playT, breakT }), q: () => ({ qRun, qCount, need: qNeed(), max: qMax(), qDone, wave, gold }), dis: (k, x, y) => castDis(k, x, y), disT: () => ({ ...disT }), disOpen: () => !disBox.hidden, effects: () => ({ pools: pools.length, twisters: twisters.length, storms: storms.length, tossed: foes.filter(f => f.toss).length }), hero: (x, y) => sendHero(x, y), heroUp: k => { if (hero.pts) { hero.pts--; hero.ups[k]++; } },
     heroes: () => heroes.map(h => ({ id: h.def.id, hp: Math.round(h.hp), max: h.max, down: +(h.down || 0).toFixed(1), sel: !!h.sel, x: +h.x.toFixed(2), y: +h.y.toFixed(2), btn: h.btn ? h.btn.textContent : "" })),
     wipe: () => { foes = []; spawnQ = []; }, skipReward: n => rewarded.add(n), hurtHero: (i, n) => { const h = heroes[i]; h.hp -= n; if (h.hp <= 0) heroFall(h); }, unlock: () => chooseHero(null, true), screenOf: (x, y) => { const r = cv.getBoundingClientRect(); return [r.left + cx(0) + x * S, r.top + cy(0) + y * S]; }, resume: () => { state = "play"; }, fresh: () => { reset(); }, time: (n = 40) => { const a = performance.now(); for (let i = 0; i < n; i++) draw(a / 1000 + i / 60); g.getImageData(0, 0, 1, 1); return (performance.now() - a) / n; }, art: setArt, foes: () => foes.map(f => [f.k, +f.x.toFixed(2), +f.y.toFixed(2), Math.round(f.hp)]), step, state: () => ({ phase, state, wave, lives, gold, qDone }), guide: openGuide, cost: (k, lv, i) => lv === 0 ? priceOf(k) : lv < 3 ? TT[k].up[lv - 1] : TT[k].br ? TT[k].br[i || 0].cost : 0, done: () => { qDone = true; qBox.hidden = true; },
   };
@@ -13205,7 +13218,7 @@ function repBalance(p) {
     <div class="rkey"><span><i class="le"></i> Learning <b>${share}%</b> · ${fmtMin(L)}</span><span><i class="pl"></i> Playing <b>${100 - share}%</b> · ${fmtMin(P)}</span>${goal ? `<span><u></u> Goal ${goal}%</span>` : ""}<small>${wide ? "last 4 weeks" : "last 7 days"}</small></div>
     <div class="rcols">${D.map(x => `<div data-tip="${new Date(x.d + "T12:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}: learning ${fmtMin(x.learn)}, playing ${fmtMin(x.play)}${x.est && x.play + x.learn ? " (estimate)" : ""}"><span><i class="pl" style="height:${h(x.play)}%"></i><i class="le" style="height:${h(x.learn)}%"></i></span>${wide ? "" : `<small>${new Date(x.d + "T12:00").toLocaleDateString(undefined, { weekday: "short" })}</small>`}</div>`).join("")}</div>` : "<p>No play time yet.</p>"}
     <div class="recopts rgoal"><b>Goal for learning:</b>${[[35, "A third"], [50, "Half"], [60, "A bit more"], [0, "Off"]].map(([v, t]) => `<button data-goal="${v}" class="${goal === v ? "on" : ""}">${t}</button>`).join("")}</div>
-    <p class="fine">Behind the goal, a few more questions come up. After a long stretch or one hard problem, it's always play time. Punch and Dash don't count.</p></div>`;
+    <p class="fine">Behind the goal, a few more questions come up. After a long stretch or one hard problem, it's always play time. Only real learning counts: the clock stops when nobody touches the screen, and one break counts for 5 minutes at most. Punch and Dash don't count.</p></div>`;
 }
 function repAreas(p, S) {
   const A = areaRows(p, S); if (!A.length) return ""; return `<div class="rcardp"><h2>🎯 Is it the right level?</h2><div class="rareas"><div class="rzone"><span></span><em>hard</em><em class="ok">just right</em><em>easy</em></div>
