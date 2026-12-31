@@ -150,6 +150,13 @@ def hold_s(a, at_end, extra=.62):
 
 
 def clip_for(key, text):
+    if key.startswith("snd:"):  # the sound of a letter, not its name
+        import letter_sounds
+        f = cache / f"snd2_{key[4:]}.npy"
+        if f.exists(): return np.load(f)
+        a = np.asarray(letter_sounds.make(key[4:])[0], dtype=np.float32)
+        np.save(f, a)
+        return a
     if key.startswith("sss:"):
         w = key[4:]
         if not w: return finish(hold_s(clip_for("sun", "sun"), False, 1.3)[1] * np.concatenate([np.linspace(.2, 1, 3000), np.ones(int(SR * 1.3) + int(SR * .05) - 9000), np.linspace(1, 0, 6000)])[:int(SR * 1.3) + int(SR * .05)]) * .6

@@ -37,11 +37,16 @@ Details about the kids belong in `claude.json` and in Claude's memory, never in 
 - **A miss is a lesson.** First a hint that makes them think, then step by step, one step at a time, then a similar problem on their own, then a check on another day. Never only the answer.
 - **Understand before calculating** in word problems: What do we want to know? What comes first? Draw it. Does the answer make sense? No key-word tricks ("altogether means add").
 - **Help fades.** Do it together, then with fewer hints, then alone. If it goes wrong, the help comes back.
+  In problems with steps (`STEPS_FOR`, `fadeOf`): every step laid out, then the last one open, then all open, then alone with a button for the steps. An answer with every step laid out never counts as "knows it" (`g: 0` in the record).
+- **Three in a row, alone.** After a problem that had to be explained: one with the steps, then three right in a row without help, then the next day (`RUN_NEED`). A slip that a hint could fix needs only one.
+- **It comes back.** What was learned is asked again after 1 week, 3 weeks, then every month and a half, two old questions at the start of the day (`recallNow`). Forgotten: practiced again.
+- **Facts by heart.** Once a day two minutes of facts on the number pad (`openFacts`): beat your own score, no ticking clock, nothing is lost. Times first, then division, then squares and percents.
+- **Letters have a name and a sound.** A letter known by name gets its sound (`soundRound`, sounds from `tools/letter_sounds.py`), with a word that starts with it. Short sounds are cut short: "b", never "buh".
 - **Mix and return.** Mix kinds of problems, and bring old ones back after days and weeks.
 - **Reading:** what kind of question is it, where in the passage is the clue, what does it tell us. Passages are true and interesting.
 - **Never wear them out.** About as much play as learning (goal on the dashboard). A long stretch or one hard problem ends the questions. They should want to come back.
 - **Praise the effort,** not being smart. No scolding sounds, no "wrong!".
-- **Luka:** letters and numbers only, one new thing at a time among known ones, plus saying "s" words out loud (Snake Talk). He says the word and taps: the app can't hear him, so it never claims a word was right.
+- **Luka:** letters (names and, since Dec 30, sounds) and numbers only, one new thing at a time among known ones, plus saying "s" words out loud (Snake Talk). He says the word and taps: the app can't hear him, so it never claims a word was right.
 
 ## What the app does by itself between sessions
 

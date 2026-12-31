@@ -332,7 +332,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .wsl { display: block; font-weight: 800; font-size: clamp(.9rem, 3.7vw, 1.05rem); color: #3d5a80; line-height: 1.2; }
 .whelp { font-style: normal; color: #b06a00; }
 .wsx { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 2px; font: 800 clamp(1.35rem, 6vw, 2.1rem)/1.15 "Baloo 2", sans-serif; font-variant-numeric: tabular-nums; }
-.wsx i { font-style: normal; color: #D2462F; }
+.wsx i { font-style: normal; color: #D2462F; } .wsx .wsq { display: none; } .wstep.open .wsx > :not(.wsin):not(.wsu):not(.wsq) { display: none; } .wstep.open .wsx .wsq { display: inline; font-size: .7em; }
 .wref { color: #9aa8b8; } .wref.got { color: #157a34; }
 .wsin { min-width: 3ch; padding: 0 10px; border: 3px solid var(--ink); border-radius: 10px; background: #fffbe8; text-align: center; }
 .wsin.empty::after { content: "?"; color: #c4b99a; }
@@ -345,6 +345,9 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .spad button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
 .spad .sgo { grid-column: 1 / -1; background: linear-gradient(#B4F0A8, var(--leaf)); }
 .gbody.land .stepsbox, .quiz.land .stepsbox { flex-basis: 55%; }
+.gate:has(> .gcard .stepsbox) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); } .gate .gcard:has(.stepsbox) { height: min(100%, calc(900px * var(--z))); } /* the card stays on the screen, with room for all the steps */
+@media (min-width: 900px) and (orientation: landscape) { .gate .gcard:has(.stepsbox) { width: min(100%, calc(980px * var(--z))); } .gbody.land:has(.stepsbox) > .prompt { flex: 1 1 42%; } .gbody.land:has(.stepsbox) > .stepsbox { flex: 1 1 58%; } }
+.prompt:has(> .sscr.solo) .redotag { margin-inline: 44px; } .prompt:has(> .mshelp) .wp { padding-inline: 52px; }
 /* Luka's Towers: big pictures to tap */
 .tdint.kid { flex: 0 0 auto; min-width: calc(84px * var(--z)) !important; } .tdpop .tdkid { padding: 4px; border-radius: 16px; background: #eef4ff; display: grid; place-items: center; } .tdpop .tdkid.on { background: #ffe37a; box-shadow: 0 0 0 4px var(--sun); } .tdf .tdkid canvas.tdic { width: calc(96px * var(--z)); height: calc(96px * var(--z)); } .tdpop .tdkid span { font-size: calc(1.5 * var(--u)); line-height: 1; }
 .tdkidrow { display: flex; gap: 6px; justify-content: center; } .tdkidrow button { flex: 1; } .tdkid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; } .tdkid3 .tdhu { padding: 8px 2px; } .tdkid3 .tdhu i { font-style: normal; font-size: calc(2.6 * var(--u)); line-height: 1.1; }
@@ -781,8 +784,12 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .arow i { font-style: normal; }
 .arow b { min-width: 1.6em; font-size: .6em; color: var(--ink); }
 .showme { padding: 8px 18px; border: 3px solid var(--ink); border-radius: 999px; background: var(--paper); font-weight: 800; font-size: 1.1rem; }
-.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 420px); align-self: center; }
-.key { height: min(7vh, 58px); border: 4px solid var(--ink); border-radius: 16px; background: var(--paper); box-shadow: 0 4px 0 var(--ink); font-size: clamp(1.4rem, 6vw, 2rem); font-weight: 800; padding: 0; }
+.factbar { flex: none; height: 12px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; } .factbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #BFE8FF, #7CC8FF); transition: width .5s linear; }
+.facts .gbody { justify-content: center; gap: calc(12px * var(--z)); } .gate.facts { grid-template: minmax(0, 1fr) / minmax(0, 1fr); } .facts .gcard { width: min(100%, calc(560px * var(--z))); height: min(100%, calc(760px * var(--z))); } .facts .tq { font-size: min(calc(3.4rem * var(--z)), 11vw); flex: none; } .facts .fact { white-space: nowrap; } .facts .ansbox { min-width: 1.7em; } .facts .key { flex: none; height: min(7.4vh, calc(62px * var(--z))); } .factsf .gate { top: 0; } .facts .fgrid b, .facts .fgrid u { height: min(calc(26px * var(--z)), 3.6vh); } .facts .tq small { font-size: .45em; } .facts .ansbox[hidden], .facts .pad[hidden] { display: none; } .fsay { min-height: 1.6em; text-align: center; font-size: calc(1.3rem * var(--z)); font-weight: 700; } .fsay p { margin: 0; font-size: calc(1.05rem * var(--z)); } .facts .pad .key:nth-child(10) { grid-column: 1; } .facts .pad .key:nth-child(11) { grid-column: 2; }
+.fend { flex: 1 1 auto; min-height: 0; overflow: auto; text-align: center; } .fend h2 { margin: 0 0 4px; } .fend p { margin: 4px 0 8px; font-weight: 600; } .fgo { flex: none; align-self: center; } .factsf { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; background: linear-gradient(160deg, #F3FAFF, #DCEEFF); } .fsets span { display: inline-block; margin: 2px 4px; padding: 3px 12px; border: 2px solid rgba(23,58,94,.3); border-radius: 999px; opacity: .6; } .fsets span.on { opacity: 1; background: #fff; border-color: var(--ink); }
+.fgrid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; width: min(100%, calc(520px * var(--z))); margin: 0 auto; font-variant-numeric: tabular-nums; } .fgrid b, .fgrid u { display: grid; place-items: center; height: calc(26px * var(--z)); border-radius: 6px; font-size: calc(.8rem * var(--z)); text-decoration: none; } .fgrid u { background: rgba(23,58,94,.08); color: rgba(23,58,94,.4); } .fgrid u.s, .fleg u.s { background: #FFE9A8; color: #6b4a00; } .fgrid u.q, .fleg u.q { background: #8ADf90; color: #0d4d1c; font-weight: 800; } .fleg { font-size: calc(.9rem * var(--z)); } .fleg u { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: rgba(23,58,94,.12); vertical-align: -2px; margin-left: 10px; }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(8px * var(--z)); width: min(100%, calc(420px * var(--z))); align-self: center; }
+.key { height: min(7vh, calc(58px * var(--z))); border: 4px solid var(--ink); border-radius: 16px; background: var(--paper); box-shadow: 0 4px 0 var(--ink); font-size: clamp(1.4rem, 6vw, calc(2rem * var(--z))); font-weight: 800; padding: 0; line-height: 1; }
 .key { background: linear-gradient(#FFFFFF, var(--paper) 55%, #EDE6D6); }
 .key:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .key.ok { background: linear-gradient(#9BE49D, var(--leaf) 60%, #3FAF45); }
@@ -1031,7 +1038,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .tbar i { display: block; width: 100%; border-radius: 4px 4px 0 0; min-height: 0; }
 .tbar i.ar, .key.ar { background: #E08A2E; } .tbar i.le, .key.le { background: #3D7DD8; }
 .tdays small { font-size: .72rem; font-weight: 700; color: #4A5D73; }
-.key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: middle; margin: 0 2px 0 8px; }
+i.key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: middle; margin: 0 2px 0 8px; }
 .syncbtns { margin-top: 10px; }
 .syncbtns button { padding: 8px 16px; border: 3px solid var(--ink); border-radius: 999px; background: linear-gradient(#B4F0A8, var(--leaf)); font-weight: 800; font-size: 1rem; box-shadow: 0 3px 0 var(--ink); }
 .sync label { display: block; margin-top: 8px; font-weight: 700; }
@@ -1168,6 +1175,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- Captions (big kid) ---------- */
 :has(> .caption):has(.gate, .reward) > .caption { display: none; } /* a game's hint must not cover the button of a break that opens over it */
+:has(> .caption):has(.timesf) > .caption { display: none; } /* it would cover the number keys */
 .caption { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 46; max-width: min(92%, 640px); padding: 8px 18px; pointer-events: none; text-align: center;
   border: 3px solid var(--ink); border-radius: 18px; background: rgba(255,253,246,.95); box-shadow: 0 5px 0 rgba(23,58,94,.35); font-weight: 800; line-height: 1.25;
   font-size: clamp(1.05rem, 4.4vw, 1.45rem); color: var(--ink); text-wrap: balance; }
@@ -1435,6 +1443,8 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
     <div class="seg" id="gateMins" style="margin-bottom:8px"><button data-m="1">Every 1 min</button><button data-m="2">2 min</button><button data-m="3">3 min</button><button data-m="0">Off</button></div>
     <p>🧭 <b>Expeditions:</b> one longer lesson of 8 to 10 minutes that ties reading, math, science and history together. How much screen time between two of them?</p>
     <div class="seg" id="questMins" style="margin-bottom:8px"><button data-q="20">20 min</button><button data-q="30">30 min</button><button data-q="60">1 hour</button><button data-q="0">Off</button></div>
+    <p>⚡ <b>Two-minute facts</b> (Enzo and Keira): once a day, times tables and division on the number pad. They only try to beat their own score.</p>
+    <div class="seg" id="factsOn" style="margin-bottom:8px"><button data-f="1">On</button><button data-f="">Off</button></div>
     <p id="skills"></p>
     <h3>Progress</h3>
     <p>Levels and stickers are saved on this device.</p>
@@ -2267,6 +2277,7 @@ window.LT = (() => {
     PUNCH_PHRASES.forEach(p => add(p)); // new lines go last, so the voice files before them stay the same and don't download again
     Object.entries(TD_LITTLE).forEach(([k, t]) => add("td:" + k, t)); ["Good work on that one!", "Tap the grass to build it.", "Perfect!"].forEach(p => add(p));
     add("sss:", "sss"); [...SAY_WORDS.flatMap(g => g.w)].forEach(([w]) => { add(w); add("sss:" + w, w); }); SAY_FUN.forEach(([t]) => add(t)); Object.entries(SAY_LINES).forEach(([k, t]) => add("sayit:" + k, t));
+    LETTERS.forEach(([l]) => add("snd:" + l.toLowerCase(), l.toLowerCase())); ["says", "Which letter says", "insect", "fox", "Facts"].forEach(w => add(w)); // the sound of each letter: tools/letter_sounds.py
     return L;
   }
   return { READING, HIST_READ, SCI_READ, VOCAB_QA2, PRO_SPELL2, VOCAB_QA, SCI_FACTS, MISSIONS, missionText, PRO_WORDS, PRO_SPELL, OPPOSITES, SYNONYMS, PLURALS, SYLLABLES, ANIMAL_INFO, SCI_CLASSES, WORD_PROBLEMS, COUNTBY, LADDERS, GOODS, COIN_NAMES, COLORS, LN, LETTERS, ABC_WORDS, HERO_CLASSES, HERO_HAIRS, GEAR, BOSSES, numWords, an, cap, PRAISE, SPELL3, SPELL4, RHYMES, SIGHT, CRITTERS, PLACES, ASK_PLACES, SHAPE_INFO,
@@ -2753,7 +2764,7 @@ function mergeDevice(R) {
   return changed;
 }
 const praise = () => pick(PRAISE);
-const APP_VERSION = "67 (Dec 30, six more expeditions, 640 new questions, 16 long texts, 16 new kinds of word problems)"; // shown in the grown-ups screen so you can tell which copy is loaded
+const APP_VERSION = "68 (Dec 30, help that fades, old topics come back, three in a row, two-minute facts, letter sounds)"; // shown in the grown-ups screen so you can tell which copy is loaded
 
 /* ---------- Audio context + sound effects ---------- */
 let ac = null;
@@ -3045,7 +3056,7 @@ function readFilmLoad(round) {
   serieSeen(round);
   if (readFilmNow) { readFilmNow.f.free(); readFilmNow = null; } const w = round.want, t = round._ps && round._ps.title, seen = store.get("filmsSeen", {}), fresh = k => Date.now() - (seen[k] || 0) > FILM_AGAIN;
   if (t) { const k = slugOf(t); if (READ_FILMS.has(k) && fresh(k)) readFilmNow = { k, round, f: filmGet("read/" + k), title: t }; }
-  else if (!PRO && w && w.L && ABC_FILMS.has(w.L.toLowerCase())) { const L = w.L.toUpperCase(), k = "abc/" + L.toLowerCase(), word = (LETTERS.find(x => x[0] === L) || [])[1]; if (word && fresh(k)) readFilmNow = { k, round, f: filmGet(k), title: `<span class="abcl">${L}${L.toLowerCase()}</span> ${word}`, say: [L, P(.3), word] }; }
+  else if (!PRO && w && w.L && ABC_FILMS.has(w.L.toLowerCase())) { const L = w.L.toUpperCase(), k = "abc/" + L.toLowerCase(), word = (LETTERS.find(x => x[0] === L) || [])[1]; if (word && fresh(k)) readFilmNow = { k, round, f: filmGet(k), title: `<span class="abcl">${L}${L.toLowerCase()}</span> ${word}`, say: [L, "says", "snd:" + L.toLowerCase(), P(.3), word] }; }
 }
 function readFilm(host, round, then) {
   const r = readFilmNow, w = round.want, mark = k => store.set("filmsSeen", { ...store.get("filmsSeen", {}), [k]: Date.now() }); if (!host || !host.isConnected) return then();
@@ -3381,6 +3392,7 @@ function conceptOf(r, track) {
   if (k0.startsWith("rhymeq:")) return "Rhymes";
   if (k0.startsWith("countby:") || keys.some(x => x.startsWith("countby:"))) return "Skip counting";
   if (k0 === "Find the number") return "Number recognition";
+  if (k0 === "Which letter says") return "Letter sounds";
   if (k0 === "Find the letter" || (k0 === "Find" && /^little [A-Z]$/.test(keys[1] || ""))) return "Letter names";
   if (k0 === "Find the word") return "Sight words";
   if (k0.startsWith("What number is this?")) return "Tens and ones";
@@ -3433,10 +3445,10 @@ function logAnswer(src, track, r, ok, picked) {
   if (ok && r._stepHelp) { ok = false; picked = `worked it out in steps, ${r._stepHelp} step${r._stepHelp > 1 ? "s" : ""} shown`; }
   const log = store.get("log", []);
   const sec = round0(r); log.push({ t: Date.now(), ...(sec ? { d: sec } : {}), s: src, k: track, c: r._c || conceptOf(r, track), lv: r._lv || 0, ok: ok ? 1 : 0,
-    q: askText(r.ask || []).slice(0, 140), a: labelOf(r, r.answer), p: picked == null ? null : labelOf(r, picked) });
+    q: askText(r.ask || []).slice(0, 140), a: labelOf(r, r.answer), p: picked == null ? null : labelOf(r, picked), ...(r._stepsOn && (!r._fade || r._asked) ? { g: 0 } : {}), ...(r._recall ? { m: 1 } : {}) }); // g: 0 = every step was laid out; m: an old topic came back
   if (log.length > 2500) log.splice(0, log.length - 2500);
-  store.set("log", log); redoLog(track, r, ok); if (r._ms) msLog(r, ok); gradeNote(track); if (!PRO) lukaLearned(track);
-  award(ok ? 10 : 2, ok ? 1 : 0);
+  store.set("log", log); fadeLog(r, ok); redoLog(track, r, ok); recallLog(track, r, ok); if (r._ms) msLog(r, ok); gradeNote(track); if (!PRO) lukaLearned(track);
+  if (src !== "f") award(ok ? 10 : 2, ok ? 1 : 0); // the two-minute facts give their points at the end
 }
 // ---------- XP, coins and levels (per player) ----------
 // Right answer +10 XP and a coin; a miss still earns +2 XP for trying. Brain break +30 XP, mission +50 XP.
@@ -3543,12 +3555,13 @@ const FOCUS_W = { more: 3, less: .4, skip: .02 };
 // ---------- Learning from misses (the parent asked on Dec 12 for Enzo, who learns well from examples but skips steps and works in his head) ----------
 // A math problem that had to be explained is followed by one just like it, then another, then a check the next day:
 //   stage 1  guided: the steps are laid out and he fills in each one (or works on the scratch pad when there are no separate steps)
-//   stage 2  on his own
+//   stage 2  on his own, three right in a row when it had to be explained (the parent, Dec 30: help only lasts when they then do it alone)
 //   stage 3  the next day: does he still remember?
 // A miss goes back a stage. Missing the same kind again and again shows a worked example written out by hand on the scratch pad (padLesson).
 // After four failed tries in a row it rests until the next day, and the parent dashboard says so. The list works across all the games.
 // Each new miss brings an easier version first (down 1 or 2 steps), and right answers climb back up. The same kind is never more than 2 of the
 // last 5 questions, and after 7 tries in a day it rests until the next day (before Dec 30 one topic filled a third of Enzo's questions).
+const RUN_NEED = 3; // after a problem that had to be explained: this many right in a row on their own (not after a slip that a hint could fix)
 const REDO_FOR = { big: true, keira: true }, REDO_REST = 16 * 36e5, REDO_DAY = 7;
 const LADDER = { math: [3, 4, 5, 6], numbers: [2, 3, 4, 5], story: [2, 4, 5], vocab: [3, 4, 5, 6], reading: [4, 7, 12], science: [4, 7, 12] }; // the levels where the questions really change
 const easier = (track, lvl, down) => { const L = LADDER[track] || []; let i = L.length - 1; while (i > 0 && L[i] > lvl) i--; return down && L.length ? Math.min(lvl, L[Math.max(0, i - down)]) : lvl; };
@@ -3567,6 +3580,27 @@ function similarRound_(track, c, lv, not) {
   for (const d of [0, 0, -1, 1, -2, 2, 3]) for (let i = 0; i < 90; i++) { const r = make(Math.max(1, lv + d)); r._c = conceptOf(r, track); if (r._c !== c) continue; r._lv = Math.max(1, lv + d); r._k = track; if ((r._qa || askText(r.ask || [])) !== not) return r; spare = r; }
   return spare;
 }
+// ---------- "Do you still remember?" (the parent, Dec 30): what was learned comes back after 1 week, then 3 weeks, then every month and a half, two questions a day at most.
+// "recall": { kind: { track, lv, s: how often it was still there, due, last } }. A miss goes to the practice list like any other and the kind starts again at one week.
+const RECALL_GAP = [7, 21, 45, 60], RECALL_DAY = 2, DAY = 864e5;
+const recallSoon = (c, track, lv, s = 0) => { const R = store.get("recall", {}) || {}, now = Date.now(); R[c] = { track, lv: lv || 1, s, due: now + RECALL_GAP[Math.min(s, RECALL_GAP.length - 1)] * DAY, last: now }; store.set("recall", R); };
+let recallAt = "";
+function recallSync() { // once a day: kinds that go well and haven't come up for a while join the list by themselves
+  const day = dayOf(Date.now()); if (recallAt === PROFILE + day) return; recallAt = PROFILE + day; const R = store.get("recall", {}) || {}, busy = new Set(redoList().map(e => e.c)), by = {};
+  store.get("log", []).forEach(e => { if (MATHY.has(e.k) && e.c !== MS_C && e.g !== 0) (by[e.c] = by[e.c] || []).push(e); });
+  for (const [c, x] of Object.entries(by)) { const y = x.slice(-6), l = x[x.length - 1]; if (R[c] || busy.has(c) || y.length < 4 || y.filter(e => e.ok).length / y.length < .75) continue; R[c] = { track: l.k, lv: l.lv || 1, s: 0, due: l.t + RECALL_GAP[0] * DAY, last: l.t }; }
+  store.set("recall", R);
+}
+const recallLeft = () => { const d = store.get("recallDay", {}) || {}; return d.d === dayOf(Date.now()) ? RECALL_DAY - d.n : RECALL_DAY; };
+function recallNow(track) {
+  if (!REDO_FOR[PROFILE] || recallLeft() <= 0) return null; recallSync(); const now = Date.now(), busy = new Set(redoList().map(e => e.c)), R = store.get("recall", {}) || {};
+  return Object.entries(R).map(([c, e]) => ({ c, ...e })).filter(e => (!track || e.track === track) && e.due <= now && !busy.has(e.c)).sort((a, b) => a.due - b.due)[0] || null;
+}
+const agoWords = d => d < 13 ? "last week" : d < 45 ? `${Math.round(d / 7)} weeks ago` : `${Math.round(d / 30)} months ago`;
+function recallLog(track, r, ok) {
+  if (!r._recall) return; const n = recallLeft(), e = r._recall, days = Math.round((Date.now() - e.last) / DAY); store.set("recallDay", { d: dayOf(Date.now()), n: RECALL_DAY - n + 1 });
+  recallSoon(r._c, track, e.lv, ok ? e.s + 1 : 0); if (ok) gotIt(r._c, true, days); else adapted("down", r._c, `Forgot how after ${days} days, so it is practiced again`);
+}
 // Called for every first answer to a problem (see logAnswer).
 function redoLog(track, r, ok) {
   if (!redoHas(track, r)) return; const l = redoList(); let e = l.find(x => x.c === r._c), now = Date.now();
@@ -3575,16 +3609,16 @@ function redoLog(track, r, ok) {
   if (ok) {
     if (!e || !r._redo) return; e.fails = 0; e.t = now;
     if (e.stage < 3 && e.down) e.down--; // right on the easier one: a step back up
-    else if (e.stage === 1) e.stage = 2; else if (e.stage === 2) { e.stage = 3; e.due = now + REDO_REST; e.stuck = false; gotIt(e.c); } else { l.splice(l.indexOf(e), 1); gotIt(e.c, true); }
+    else if (e.stage === 1) { e.stage = 2; e.run = 0; } else if (e.stage === 2 && e.real && (e.run = (e.run || 0) + 1) < RUN_NEED) { /* one more of the three */ } else if (e.stage === 2) { e.stage = 3; e.run = 0; e.due = now + REDO_REST; e.stuck = false; gotIt(e.c); } else { l.splice(l.indexOf(e), 1); gotIt(e.c, true); recallSoon(e.c, e.track, e.lv); }
     if (e.stage < 3 && e.n >= REDO_DAY) rest(); return redoSave(l);
   }
   if (!e) { e = { c: r._c, track, lv: r._lv || 1, stage: 2, miss: 0, fails: 0, down: 0 }; l.push(e); } else { e.down = Math.min(2, e.down + 1); if (LADDER[track] && easier(track, e.lv, e.down) < Math.min(e.lv, LADDER[track].at(-1))) adapted("down", e.c, "Missed it more than once, so easier ones come first"); }
-  e.miss++; e.t = now; if ((e.due || 0) <= now || e.stage === 3) e.due = 0; if (!r._redo) e.lv = Math.min(e.lv, r._lv || e.lv); e.q = r._qa || askText(r.ask || []); if (e.stage === 3) e.stage = 2;
+  e.miss++; e.run = 0; e.t = now; if ((e.due || 0) <= now || e.stage === 3) e.due = 0; if (!r._redo) e.lv = Math.min(e.lv, r._lv || e.lv); e.q = r._qa || askText(r.ask || []); if (e.stage === 3) e.stage = 2;
   if (r._redo && (++e.fails >= 4 || e.n >= REDO_DAY)) rest(); redoSave(l);
 }
 // He needed the explanation: the next one is guided. Returns true when this kind has gone wrong again and again.
 function redoTaught(r) {
-  const l = redoList(), e = l.find(x => x.c === r._c); if (e) { e.stage = 1; redoSave(l); }
+  const l = redoList(), e = l.find(x => x.c === r._c); if (e) { e.stage = 1; e.real = true; e.run = 0; redoSave(l); }
   const last = store.get("log", []).filter(x => x.c === r._c).slice(-6); return (e && e.miss >= 2) || last.filter(x => !x.ok).length >= 2;
 }
 // The parents' timeline: each time the app changes what a kid gets, it writes down when, what and why (see the dashboard). d: up, down, know.
@@ -3594,7 +3628,7 @@ function gradeNote(track) {
   const ok = L.reduce((n, e) => n + e.ok, 0) / L.length; if (was && g > was && ok < .6) return; G[track] = g; store.set("grNow", G); if (was) adapted(g > was ? "up" : "down", AREA_NAMES[track], g > was ? `Moved up to grade ${g} questions (${Math.round(ok * 100)}% right lately)` : `Back to grade ${g} questions for a while, to make it solid`);
 }
 function adapted(d, c, m) { const L = store.get("curric", []), now = Date.now(); if (L.some(e => e.c === c && e.m === m && now - e.t < 5 * 864e5)) return; L.push({ t: now, d, c, m }); store.set("curric", L.slice(-200)); }
-function gotIt(c, kept) { adapted("know", c, kept ? "Still remembered it the next day" : "Got it after practicing it step by step"); const d = document.createElement("div"); d.className = "gotit"; d.innerHTML = `✅ <b>${kept ? "You still remember it!" : "You've got it!"}</b><small>${esc(c.replace("Word problems: ", "Word problems, "))}</small>`; document.body.appendChild(d); later(() => d.remove(), 2600); }
+function gotIt(c, kept, days) { adapted("know", c, kept ? `Still remembered it ${days ? `after ${days} days` : "the next day"}` : "Got it after practicing it step by step"); const d = document.createElement("div"); d.className = "gotit"; d.innerHTML = `✅ <b>${kept ? "You still remember it!" : "You've got it!"}</b><small>${esc(c.replace("Word problems: ", "Word problems, "))}</small>`; document.body.appendChild(d); later(() => d.remove(), 2600); }
 const REDO_TAG = { 1: "🔁 One just like it. Go step by step!", 2: "🔁 One more like it. This time on your own!", 3: "🔁 Do you still remember how?", easy: "🔁 An easier one like it first. You can do this!" };
 // Topics in a subject that go wrong a lot lately (under 7 in 10 of the last 8), worst first.
 function weakTopics(log, track, tired) {
@@ -3608,9 +3642,11 @@ function pickRound(make, lvl, track, lastC, plain) {
   noTops = !!plain; try { return pickRound_(make, lvl, track, lastC, plain); } finally { noTops = false; }
 }
 function pickRound_(make, lvl, track, lastC, plain) {
-  const fit = PRO && !plain; if (fit && track === "story" && msDue()) { const m = multiRound(); m._lv = lvl; m._k = track; m._c = MS_C; return m; }
+  const fit = PRO && !plain, old = fit ? recallNow(track) : null, back = old && similarRound(track, old.c, old.lv); if (back) { back._recall = old; return back; } // the day starts with what was learned weeks ago
+  if (old) { const R = store.get("recall", {}); delete R[old.c]; store.set("recall", R); }
+  if (fit && track === "story" && msDue()) { const m = multiRound(); m._lv = lvl; m._k = track; m._c = MS_C; return m; }
   const tired = fit ? tiredTopics() : new Set(), rd = !plain && redoNow(track, tired), down = rd && rd.stage < 3 ? downOf(rd) : 0, same = rd && similarRound(track, rd.c, easier(track, rd.lv, down), rd.q);
-  if (same) { same._redo = rd.stage; same._down = down; return same; }
+  if (same) { same._redo = rd.stage; same._down = down; same._run = rd.real && rd.stage === 2 && !down ? rd.run || 0 : null; return same; }
   const log = store.get("log", []).slice(-500), cands = [], seen = {}; if (fit) log.forEach(e => { seen[e.c] = e.t; });
   for (let i = 0; i < 6; i++) { const r = make(lvl); r._lv = lvl; r._k = track; r._c = conceptOf(r, track); cands.push(r); }
   if (fit) weakTopics(log, track, tired).filter(c => c !== lastC).slice(0, 2).forEach(c => { const r = similarRound(track, c, lvl); if (r) cands.push(r); });
@@ -3634,6 +3670,7 @@ function nextTrack(fns, last, src) {
   const ago = ks => { const i = seq.map(e => ks.includes(e.k)).lastIndexOf(true); return i < 0 ? 99 : seq.length - 1 - i; }, focus = new Set(log.slice(-300).filter(e => focusOf(plan, e.c) === "more").map(e => e.k)); Object.entries(plan.focusTrack || {}).forEach(([k, v]) => { if (v === "more") focus.add(k); }); // what the plan says to practice
   const weigh = ks => { const w = ks.map(k => { const xs = log.filter(e => e.k === k).slice(-12), acc = xs.length ? xs.reduce((a, e) => a + e.ok, 0) / xs.length : .5; return (k === last ? .3 : 1) * (.6 + (1 - acc) * 1.4) * (unitT.has(k) ? 2.5 : 1) * (focus.has(k) ? 2.5 : 1) * (PRO && k === "story" ? 1.6 : 1) * ((plan.focusTrack || {})[k] === "less" ? .3 : 1); }); let roll = Math.random() * w.reduce((a, b) => a + b, 0), i = 0; while (i < ks.length - 1 && (roll -= w[i]) > 0) i++; return ks[i]; };
   if (!PRO) return weigh(Object.keys(fns));
+  const old = recallNow(); if (old && fns[old.track]) return old.track;
   if (ago(PASSAGES) >= (src === "b" ? 3 : 2)) return weigh(PASSAGES);
   const again = redoNow(); if (again && fns[again.track]) return again.track;
   return ago(["vocab"]) >= 9 ? "vocab" : weigh(Object.keys(fns).filter(k => !PASSAGES.includes(k)));
@@ -4097,7 +4134,7 @@ function questSteps(q) {
 // Luka: two letters and a number of the day, with films, finding, matching and counting. Built from what he is learning now.
 function lukaQuest() {
   const have = [...ABC_FILMS].map(x => x.toUpperCase()), last = store.get("questABC", []), pool = have.filter(x => !last.includes(x)), L = []; for (let i = 0; i < 40 && L.length < 3; i++) { const x = lukaLetter("Letter names"); if (have.includes(x) && !L.includes(x)) L.push(x); } while (L.length < 3) { const x = pick(pool.length ? pool : have); if (!L.includes(x)) L.push(x); }
-  const top = Math.max(5, Math.min(20, lukaNumbers().top || 10)), a = ri(3, Math.min(10, top)), b = top > 10 ? ri(11, top) : ri(2, top), S = []; L.forEach((x, i) => { const n = i === 1 ? b : i ? ri(1, Math.min(10, top)) : a; S.push(["film", x], ["find", x], ["low", x], ["case", x], ["count", n], ["findn", n]); });
+  const top = Math.max(5, Math.min(20, lukaNumbers().top || 10)), a = ri(3, Math.min(10, top)), b = top > 10 ? ri(11, top) : ri(2, top), S = []; L.forEach((x, i) => { const n = i === 1 ? b : i ? ri(1, Math.min(10, top)) : a; S.push(["film", x], ["find", x], ["low", x], ["case", x], ["sound", x], ["count", n], ["findn", n]); });
   return { id: "luka", em: "🧭", title: L.join(" ") + " " + a, letters: L, steps: [...S, ["pick"]] };
 }
 function openQuest(host, onDone, id) {
@@ -4120,6 +4157,7 @@ function openQuest(host, onDone, id) {
     if (k === "math") { const r = { prompt: `<div class="wp">${a.em} ${a.q}</div>`, ask: [a.q], _qa: a.q, answer: a.ans, choices: four(a.ans, a.alts), kind: typeof a.ans === "string" ? "word" : undefined, right: [a.why], full: true, wrong: () => ["Not quite."], _concept: a.c }; if (a.steps) r.steps = a.steps; return [r, /^Word problems/.test(a.c) ? "story" : TOP_OF[a.c] ? TOP_OF[a.c][0] : "math"]; }
     if (k === "word") return [{ prompt: `<div class="wordbig">${a}</div>`, ask: [`What does "${a}" mean?`], _qa: `What does "${a}" mean?`, answer: b, choices: shuffle([b, ...c]), kind: "long", right: [`${capW(a)}: ${b}.`], full: true, wrong: () => ["Not quite."], _concept: "Word meanings" }, "vocab"];
     if (k === "link") return [{ prompt: `<div class="wordbig">🔗</div>`, ask: [a], _qa: a, answer: b, choices: shuffle([b, ...c]), kind: "long", right: [d], full: true, wrong: () => ["Not quite."], _concept: "Connecting ideas" }, "reading"];
+    if (k === "sound") return [soundRound(a, 3), "letters"];
     if (k === "find" || k === "low" || k === "case") { let r = null; if (k === "case") { for (let n = 0; n < 60 && !r; n++) { const x = letterRound(2, null); if (x.teach && x.teach.both && x.want.L === a) r = x; } } return [r || letterRound(2, { L: a, lower: k === "low" }), "letters"]; }
     return [numberRound(2, { n: a }), "numbers"];
   }
@@ -4170,6 +4208,60 @@ function openQuest(host, onDone, id) {
 }
 // An answer from Claude to a question this kid wrote (claude.json: answers [{ p, q, a }]). Each one is shown once.
 function questAnswer() { const A = ((store.get("claudeRemote", null) || {}).answers || []).filter(x => x.p === PROFILE), seen = store.get("ansSeen", []), a = A.find(x => !seen.includes(x.q)); if (a) store.set("ansSeen", [...seen, a.q].slice(-100)); return a || null; }
+// ---------- Two-minute facts (the parent, Dec 30): once a day about two minutes of facts on the number pad, and they try to beat their own score. No ticking clock, no
+// red, nothing is lost. "facts": { "m6x7": { n: how often, r: [last answers: ms, or -1], s: 1 slow or missed, 2 quick, t } }. What was slow or missed comes back the
+// next day; quick ones return after some days. When most of a set is quick, the next one opens: times, division, then squares and percents.
+const FACT_SECS = 120, FACT_MAX = 30, FACT_OPEN = .85;
+const FACT_SETS = [["Times", range(2, 12).flatMap(a => range(a, 12).map(b => `m${a}x${b}`))], ["Division", range(2, 12).flatMap(a => range(a, 12).flatMap(b => a === b ? [`d${a * b}/${a}`] : [`d${a * b}/${a}`, `d${a * b}/${b}`])).filter((x, i, L) => L.indexOf(x) === i)],
+  ["Squares and percents", [...range(13, 20).map(n => `s${n}`), ...["1/2", "1/4", "3/4", "1/5", "2/5", "3/5", "4/5", "1/10", "3/10", "7/10", "9/10", "1/20", "1/25", "1/50"].map(f => "p" + f)]]];
+function factOf(k) { // what is shown, the answer, and how it goes into the record
+  const m = k.slice(1).split(/[x/]/).map(Number); if (k[0] === "m") { const [a, b] = Math.random() < .5 ? m : [m[1], m[0]]; return { q: `${a} × ${b}`, ans: a * b, ask: ["What is", a, "times", b] }; }
+  if (k[0] === "d") return { q: `${m[0]} ÷ ${m[1]}`, ans: m[0] / m[1], ask: ["What is", m[0], "divided by", m[1]] }; if (k[0] === "s") return { q: `${m[0]} × ${m[0]}`, ans: m[0] * m[0], ask: ["What is", m[0], "times", m[0]] };
+  return { q: `${m[0]}/${m[1]}`, pct: true, ans: 100 * m[0] / m[1], ask: [`What is ${m[0]}/${m[1]} as a percent?`] };
+}
+const factLimit = a => 3300 + 700 * String(a).length, factQuick = (F, L) => L.filter(k => F[k] && F[k].s === 2).length, factSets = F => { let n = 1; while (n < FACT_SETS.length && factQuick(F, FACT_SETS[n - 1][1]) >= FACT_SETS[n - 1][1].length * FACT_OPEN) n++; return n; };
+const factsOn = () => PRO && store.get("factsOn", true), factsDue = () => factsOn() && store.get("factsDay", "") !== dayOf(Date.now());
+function factList(F) { // today's facts: first what was slow or missed, then new ones, then quick ones that haven't come up for a while
+  const open = FACT_SETS.slice(0, factSets(F)).flatMap(x => x[1]), old = open.filter(k => F[k] && F[k].s === 1).sort((a, b) => F[a].t - F[b].t), fresh = FACT_SETS.slice(0, factSets(F)).flatMap(x => shuffle(x[1].filter(k => !F[k]))), good = open.filter(k => F[k] && F[k].s === 2).sort((a, b) => F[a].t - F[b].t);
+  const a = old.slice(0, 12), b = fresh.slice(0, Math.max(6, 24 - a.length - Math.min(6, good.length))), c = good.slice(0, Math.max(6, FACT_MAX - a.length - b.length)); const mix = []; while (a.length || b.length || c.length) { if (a.length) mix.push(a.shift()); if (b.length) mix.push(b.shift()); if (c.length && (mix.length % 3 === 2 || !b.length)) mix.push(c.shift()); } return mix; // the slow ones first, always with others in between
+}
+function factGrid(F) { // all the times facts at a glance: rows and columns 2 to 12
+  const st = (a, b) => { const e = F[`m${Math.min(a, b)}x${Math.max(a, b)}`]; return !e ? "" : e.s === 2 ? "q" : "s"; };
+  return `<div class="fgrid"><i></i>${range(2, 12).map(b => `<b>${b}</b>`).join("")}${range(2, 12).map(a => `<b>${a}</b>${range(2, 12).map(b => `<u class="${st(a, b)}">${a * b}</u>`).join("")}`).join("")}</div>`;
+}
+const factLegend = '<p class="fleg"><u class="q"></u> quick <u class="s"></u> practicing <u></u> still to come</p>';
+function openFacts(host, onDone) {
+  const F = store.get("facts", {}) || {}, was = factQuick(F, FACT_SETS.flatMap(x => x[1])), setsWas = factSets(F), queue = factList(F), again = {}, best = store.get("factsBest", 0); let typed = "", k = null, cur = null, t0 = 0, right = 0, n = 0, busy = true, over = false, bad = 0; const w0 = wakeT, now = new Set();
+  const ov = document.createElement("div"); ov.className = "gate facts"; ov.innerHTML = `<div class="gcard"><div class="ghead"><b>⚡ Two-minute facts</b></div><div class="factbar"><i></i></div><div class="gbody"><div class="tq"><span class="fact"></span><span class="ansbox empty">?</span></div><div class="fsay"></div><div class="pad">${["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0"].map(x => `<button class="key" data-k="${x}" aria-label="${x === "⌫" ? "Delete" : x}">${x}</button>`).join("")}</div></div></div>`; host.appendChild(ov);
+  const factEl = $(".fact", ov), ans = $(".ansbox", ov), said = $(".fsay", ov), bar = $(".factbar i", ov); ov._cur = () => cur; const draw = () => { ans.textContent = typed || "?"; ans.classList.toggle("empty", !typed); };
+  const next = () => {
+    if (over || !ov.isConnected) return; if (wakeT - w0 >= FACT_SECS || n >= FACT_MAX || !queue.length) return finish(); k = bad >= 3 && queue.some(x => F[x] && F[x].s === 2) ? queue.splice(queue.findIndex(x => F[x] && F[x].s === 2), 1)[0] : queue.shift(); // three misses in a row: an easy one
+    cur = factOf(k); typed = ""; said.textContent = ""; ans.classList.remove("good"); factEl.innerHTML = cur.pct ? `${cur.q} <small>= how many %?</small>` : `${cur.q} =`; draw(); replay(factEl, "hop"); busy = false; t0 = performance.now();
+  };
+  const done = ok => {
+    busy = true; n++; const ms = Math.round(performance.now() - t0), e = F[k] = F[k] || { n: 0, r: [], s: 1 }; e.n++; e.t = Date.now(); e.r = [...e.r, ok ? ms : -1].slice(-3); const L = e.r.slice(-2); e.s = L.every(x => x >= 0 && x <= factLimit(cur.ans)) && (L.length > 1 || ms <= factLimit(cur.ans) * .7) ? 2 : 1; store.set("facts", F); now.add(k);
+    logAnswer("f", "times", { ask: cur.ask, answer: cur.ans, _lv: 5, _c: k[0] === "d" ? "Division facts" : k[0] === "p" ? "Fractions as percents" : "Times tables", _t0: Date.now() - ms }, ok, ok ? null : Number(typed));
+    if (ok) { right++; bad = 0; ans.classList.add("good"); sfx.note(2 + right % 6); later(next, 320); } else { bad++; said.innerHTML = `${cur.q} = <b>${cur.ans}${cur.pct ? "%" : ""}</b>`; replay(said, "pop-in"); if ((again[k] = (again[k] || 0) + 1) < 3) queue.splice(Math.min(2, queue.length), 0, k); later(next, 2100); }
+  };
+  const key = x => { if (busy || over) return; if (x === "⌫") typed = typed.slice(0, -1); else if (typed.length < 4) typed += x; draw(); sfx.tap(); if (typed.length >= String(cur.ans).length && x !== "⌫") done(Number(typed) === cur.ans); };
+  $(".pad", ov).addEventListener("pointerdown", e => { const b = e.target.closest("button"); if (b) { e.preventDefault(); key(b.dataset.k); } });
+  const onKey = e => { if (!ov.isConnected) return window.removeEventListener("keydown", onKey); if (/^[0-9]$/.test(e.key)) key(e.key); else if (e.key === "Backspace") key("⌫"); else return; e.preventDefault(); }; window.addEventListener("keydown", onKey);
+  const tick = setInterval(() => { if (!ov.isConnected) return clearInterval(tick); bar.style.width = Math.min(100, (wakeT - w0) / FACT_SECS * 100) + "%"; }, 500);
+  function finish() {
+    if (over) return; over = true; clearInterval(tick); const beat = right > best, q = factQuick(F, FACT_SETS.flatMap(x => x[1])), more = q - was, ns = factSets(F), body = $(".gbody", ov); if (beat) store.set("factsBest", right); store.set("factsDay", dayOf(Date.now())); const D = store.get("factsLog", []); D.push({ t: Date.now(), n: right, m: n - right, q }); store.set("factsLog", D.slice(-120));
+    award(20 + right * 2, 5); if (beat) sfx.yay(); else sfx.note(6); body.innerHTML = `<div class="fend"><h2>${beat && best ? "🏅 New best!" : "👏 Done!"} <span>${right} facts</span></h2><p>${best && !beat ? `Your best so far: ${best}. ` : ""}${more > 0 ? `<b>${more} ${was ? "more " : ""}${more === 1 ? "is" : "are"} quick ${was ? "now" : "already"}.</b> ` : ""}${ns > setsWas ? `<b>New: ${FACT_SETS[ns - 1][0].toLowerCase()}!</b> ` : ""}What was slow comes back tomorrow.</p>${factGrid(F)}${factLegend}</div><button class="tgo fgo">Done ▶</button>`;
+    $(".fgo", ov).addEventListener("click", () => { sfx.tap(); ov.remove(); onDone({ right, n, more }); });
+  }
+  // a calm start: nothing runs before the first tap
+  factEl.textContent = "Ready?"; ans.hidden = true; const go = document.createElement("button"); go.className = "tgo fgo"; go.textContent = "Start ▶"; said.innerHTML = `<p>Answer as many as you can in two minutes.${best ? ` Your best: <b>${best}</b>.` : ""} Nobody is counting the mistakes.</p>`; said.after(go); $(".pad", ov).hidden = true;
+  go.addEventListener("click", () => { sfx.tap(); go.remove(); ans.hidden = false; $(".pad", ov).hidden = false; next(); });
+}
+function gameFacts(root) {
+  const draw = () => {
+    const F = store.get("facts", {}) || {}, n = factSets(F), today = store.get("factsDay", "") === dayOf(Date.now()); root.innerHTML = `<div class="field factsf"><div class="fend"><h2>⚡ Two-minute facts</h2><p>${today ? "Done for today. You can play again if you like." : "Today's facts are waiting."} ${store.get("factsBest", 0) ? `Your best: <b>${store.get("factsBest", 0)}</b>.` : ""}</p><p class="fsets">${FACT_SETS.map((x, i) => `<span class="${i < n ? "on" : ""}">${i < n ? "" : "🔒 "}${x[0]} ${factQuick(F, x[1])}/${x[1].length}</span>`).join("")}</p>${factGrid(F)}${factLegend}</div><button class="tgo fgo">Start ▶</button></div>`;
+    const f = $(".factsf", root); $(".fgo", root).addEventListener("click", () => { sfx.tap(); openFacts(f, draw); });
+  }; draw();
+}
 // The expeditions page: the next one, and all the finished ones to do again.
 function gameQuest(root) {
   const draw = () => {
@@ -4194,6 +4286,7 @@ window.addEventListener("pagehide", saveGateClock);
 function openGate(onDone, opts = {}) {
   const boss = opts.boss || null, host = opts.host || stage, xpBefore = store.get("xp", 0);
   if (!boss && questDue()) return openQuest(host, r => { onDone(); pauseGame(`🧭 Expedition done! ${r.ok} of ${r.n} right`, xpStrip(xpBefore)); });
+  if (!boss && factsDue()) return openFacts(host, r => { gateClock = -Math.max(0, Math.min(LEARN_CAP, FACT_SECS) - gateMins * 60); saveGateClock(); store.set("gateReset", Date.now()); store.set("gateRun", null); onDone(); pauseGame(`⚡ ${r.right} facts! ${r.more > 0 ? `${r.more} more ${r.more === 1 ? "is" : "are"} quick now` : "See you tomorrow"}`, xpStrip(xpBefore)); });
   if (!boss) saveGateClock();
   const TRACK_FN = PRO ? { numbers: numberRoundPro, math: mathRoundPro, story: wordProblemRound, reading: readingRound, vocab: vocabRound, science: scienceRound } : Object.fromEntries(GATE_TRACKS);
   const tracks = Object.entries(TRACK_FN);
@@ -4301,7 +4394,7 @@ function openGate(onDone, opts = {}) {
       });
       wrap.appendChild(b);
     });
-    layout(); drawPips(); stepify(round, wrap, promptEl, track);
+    layout(); drawPips(); if (stepify(round, wrap, promptEl, track)) layout(); // the card is wider with the steps
     // Answers unlock after a moment to read (big kid) or to hear the question (little kid), so it can't be tapped through.
     let lock;
     const title = boss ? "Boss challenge!" : "Brain break!";
@@ -4328,7 +4421,7 @@ function openGate(onDone, opts = {}) {
   }
   next(true);
 }
-if (window.__debug) Object.assign(window.__debug, { countShow: n => countShow(stage, n, () => {}), makers: { vocab: l => vocabRound(l), science: l => scienceRound(l), story: l => wordProblemRound(l), reading: l => readingRound(l), passage: t => { const ps = [...LONG_SCI, ...LONG_HIST].find(x => x.title === t); return passageRound(ps, ps.qs[0], "🔬", "Science reading: "); } }, banks: () => ({ LANG_QA, KNOW_QA, SPELL_TIPS, LONG_SCI, LONG_HIST }), quests: () => QUESTS, questNext: () => questNext().id, likes: () => likesOf(), openQuest: (id, done) => openQuest(stage, done || (() => {}), id), lukaQuest: () => lukaQuest(), tops: () => TOPS, topRound: (k, c, e) => topRound(k, TOP_OF[c][1], e), padPlan: r => padPlan(r), lesson: r => padLesson({ round: r, onClose() {} }), mulSteps, divSteps, pickRound: (t, l) => pickRound(redoMake()[t], l, t, null), passage: (title, i = 0) => { const L = [[HIST_READ, "📜"], [SCI_READ, "🔬"], [READING, ""]].map(([X, e]) => [X.find(p => p.title === title), e]).find(x => x[0]), [ps, e] = L, [q, ans, wrong, expl, skill] = ps.qs[i]; return { prompt: passageBox(ps, e), kind: "long", ask: [q], answer: ans, choices: shuffle([ans, ...wrong]), right: [expl], full: true, wrong: () => ["Not quite."], _concept: "Reading: " + skill, _c: "Reading: " + skill, _k: "reading", _lv: 4, _qa: q, _ps: { text: ps.text, skill, expl, ans, title } }; }, sayCard: f => sayCard(f), bal: () => ({ share: balance(), shift: balShift("b"), clock: gateClock, wake: wakeT, on: wakeOn }), stepsOf: r => { const g = gSteps(r), pl = g ? null : padPlan(r); return g ? g.length : pl ? pl.moves.length : (workedOf(r) || [0]).length; }, multiRound: (...a) => multiRound(...a), nextTrack: (...a) => nextTrack(...a), pickRound: (...a) => pickRound(...a), redoTaught: r => redoTaught(r), skillOf: k => skillOf(k), paceUp: (...a) => paceUp(...a), lukaLesson: (...a) => lukaLesson(...a), plan: () => planOf(), pickC: (track, n = 200) => { const F = { numbers: numberRoundPro, math: mathRoundPro, story: wordProblemRound, reading: readingRound, vocab: vocabRound, science: scienceRound }[track], out = {}; for (let i = 0; i < n; i++) { const r = pickRound(F, skillOf(track), track, null, true); out[r._c] = (out[r._c] || 0) + 1; } return out; }, showLoot: (...a) => showLoot(...a), sync: { mergeDevice, wipePlayer, META, syncNow: f => syncNow(f), gate: v => (v != null && (gateClock = v), gateClock) }, openGate, logAnswer, conceptOf, reward: (...a) => reward(...a), rounds: () => ({ wordProblemRound, readingRound, numberRoundPro, mathRoundPro, vocabRound, scienceRound, flapPair, stackLabel }) });
+if (window.__debug) Object.assign(window.__debug, { countShow: n => countShow(stage, n, () => {}), pick: (t, l) => pickRound(redoMake()[t], l, t), track: () => nextTrack(redoMake(), "", "b"), logAnswer, taught: r => redoTaught(r), makers: { vocab: l => vocabRound(l), science: l => scienceRound(l), story: l => wordProblemRound(l), reading: l => readingRound(l), passage: t => { const ps = [...LONG_SCI, ...LONG_HIST].find(x => x.title === t); return passageRound(ps, ps.qs[0], "🔬", "Science reading: "); } }, banks: () => ({ LANG_QA, KNOW_QA, SPELL_TIPS, LONG_SCI, LONG_HIST }), quests: () => QUESTS, questNext: () => questNext().id, likes: () => likesOf(), openQuest: (id, done) => openQuest(stage, done || (() => {}), id), lukaQuest: () => lukaQuest(), tops: () => TOPS, topRound: (k, c, e) => topRound(k, TOP_OF[c][1], e), padPlan: r => padPlan(r), lesson: r => padLesson({ round: r, onClose() {} }), mulSteps, divSteps, pickRound: (t, l) => pickRound(redoMake()[t], l, t, null), passage: (title, i = 0) => { const L = [[HIST_READ, "📜"], [SCI_READ, "🔬"], [READING, ""]].map(([X, e]) => [X.find(p => p.title === title), e]).find(x => x[0]), [ps, e] = L, [q, ans, wrong, expl, skill] = ps.qs[i]; return { prompt: passageBox(ps, e), kind: "long", ask: [q], answer: ans, choices: shuffle([ans, ...wrong]), right: [expl], full: true, wrong: () => ["Not quite."], _concept: "Reading: " + skill, _c: "Reading: " + skill, _k: "reading", _lv: 4, _qa: q, _ps: { text: ps.text, skill, expl, ans, title } }; }, sayCard: f => sayCard(f), bal: () => ({ share: balance(), shift: balShift("b"), clock: gateClock, wake: wakeT, on: wakeOn }), stepsOf: r => { const g = gSteps(r), pl = g ? null : padPlan(r); return g ? g.length : pl ? pl.moves.length : (workedOf(r) || [0]).length; }, multiRound: (...a) => multiRound(...a), nextTrack: (...a) => nextTrack(...a), pickRound: (...a) => pickRound(...a), redoTaught: r => redoTaught(r), skillOf: k => skillOf(k), paceUp: (...a) => paceUp(...a), lukaLesson: (...a) => lukaLesson(...a), plan: () => planOf(), pickC: (track, n = 200) => { const F = { numbers: numberRoundPro, math: mathRoundPro, story: wordProblemRound, reading: readingRound, vocab: vocabRound, science: scienceRound }[track], out = {}; for (let i = 0; i < n; i++) { const r = pickRound(F, skillOf(track), track, null, true); out[r._c] = (out[r._c] || 0) + 1; } return out; }, showLoot: (...a) => showLoot(...a), sync: { mergeDevice, wipePlayer, META, syncNow: f => syncNow(f), gate: v => (v != null && (gateClock = v), gateClock) }, openGate, logAnswer, conceptOf, reward: (...a) => reward(...a), rounds: () => ({ wordProblemRound, readingRound, numberRoundPro, mathRoundPro, vocabRound, scienceRound, flapPair, stackLabel }) });
 // Picks a column count that gives the biggest cells for n items.
 const fitGrid = (el, n, aspect = 1, pad = 28, gap = 10) => {
   const W = el.clientWidth - pad, H = el.clientHeight - pad;
@@ -4432,7 +4525,7 @@ function askText(parts) {
 function showPrompt(promptEl, round) {
   round._t0 = Date.now(); round._w0 = wakeT;
   const text = PRO && !/class="wp"/.test(round.prompt) ? round._head || askText(round.ask) : ""; // _head: what may be read when the spoken question would give the answer away (spelling)
-  promptEl.classList.toggle("withq", !!text); const tag = round._redo ? `<div class="redotag">${REDO_TAG[round._down ? "easy" : round._redo]}</div>` : "";
+  promptEl.classList.toggle("withq", !!text); const tag = round._recall ? `<div class="redotag">🕰️ You learned this ${agoWords((Date.now() - round._recall.last) / DAY)}. Do you still remember?</div>` : round._redo ? `<div class="redotag">${round._run != null ? `🔁 On your own now! ${"●".repeat(round._run)}${"○".repeat(Math.max(0, RUN_NEED - round._run))} three right in a row` : REDO_TAG[round._down ? "easy" : round._redo]}</div>` : "";
   promptEl.innerHTML = text ? `<div class="qtext">${text.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c])}</div><div class="pbody">${round.prompt}</div>` : round.prompt; if (tag) promptEl.insertAdjacentHTML("afterbegin", tag);
   readFilmLoad(round); promptEl.querySelectorAll(".passage").forEach(passageCue); const gb = promptEl.closest(".gbody"); if (gb) gb.scrollTop = 0; topIntro(round);
 }
@@ -4642,6 +4735,14 @@ function msGuide(round, wrap, promptEl, track) {
 // into the next step, so she still does all the math, just organized. A step missed twice shows its answer and moves on.
 // Finishing taps the right answer for her. The answer counts as right in the record only if no step had to be shown.
 const STEPS_FOR = { keira: true };
+// The help fades (the parent, Dec 30). For each kind of problem ("fade": { kind: stage }):
+//   0 every step laid out   1 the last step is only a question   2 all steps are only questions   3 on her own, with a button for the steps
+// Solved without help: one stage on. A miss: one stage back. Answers at stage 0 are marked in the record (g: 0) and don't count as "knows it".
+const FADE_TOP = 3, fadeOf = r => Math.min(FADE_TOP, (store.get("fade", {}) || {})[r._c] || 0);
+function fadeLog(r, ok) {
+  if (r._fade == null) return; const F = store.get("fade", {}) || {}, was = fadeOf(r), s = !ok || r._stepHelp ? Math.max(0, was - 1) : r._peek ? was : r._asked ? Math.min(was, 2) : Math.min(FADE_TOP, was + 1);
+  if (s === was) return; F[r._c] = s; store.set("fade", F); if (s === FADE_TOP) adapted("up", r._c, "Does these without the steps now");
+}
 const MATHY = new Set(["math", "story", "numbers"]);
 let scratchOpen = false;
 function unstep(wrap) {
@@ -4654,6 +4755,11 @@ function stepify(round, wrap, promptEl, track) {
   promptEl.querySelectorAll(".mshelp").forEach(b => b.remove()); if (round._ms) return msGuide(round, wrap, promptEl, track);
   const guided = round._redo === 1; if (!STEPS_FOR[PROFILE] && !PRO) return false; // Enzo gets the steps only right after an explanation
   const S0 = guided ? gSteps(round) : STEPS_FOR[PROFILE] ? round.steps : null, S = S0 && S0.length > 1 ? S0 : null;
+  const fade = S && STEPS_FOR[PROFILE] ? round._asked || guided ? 0 : round._fade ?? (round._fade = fadeOf(round)) : 0; // guided (right after an explanation): all steps again
+  if (S && fade >= FADE_TOP) { // on her own: the answers are there, and the steps only when she asks for them
+    const h = document.createElement("button"); h.className = "mshelp"; h.textContent = "🧮 Show me the steps"; h.addEventListener("click", () => { sfx.tap(); round._asked = true; stepify(round, wrap, promptEl, track); }); promptEl.appendChild(h);
+    const b = document.createElement("button"); b.className = "sscr solo"; b.textContent = "✏️"; b.setAttribute("aria-label", "Scratch paper"); b.addEventListener("click", () => openScratch(round)); promptEl.appendChild(b); return false;
+  }
   if (!S) {
     // No steps, but still math: just the scratch paper.
     if (MATHY.has(track)) { const b = document.createElement("button"); b.className = "sscr solo"; b.textContent = "✏️"; b.setAttribute("aria-label", "Scratch paper"); b.addEventListener("click", () => openScratch(round)); promptEl.appendChild(b); if (guided) { b.classList.add("ready"); later(() => { if (b.isConnected && !tutorOpen && !scratchOpen) openScratch(round, true); }, 900); } }
@@ -4664,8 +4770,8 @@ function stepify(round, wrap, promptEl, track) {
   const tok = x => x && typeof x === "object" ? `<b class="wref" data-r="${x.r}"${x.v == null ? "" : ` data-v="${x.v}"`}>?</b>` : /^[+−×÷]$/.test(x) ? `<i>${x}</i>` : `<b>${typeof x === "number" ? fmtN(x) : x}</b>`;
   const box = document.createElement("div"); box.className = "stepsbox";
   box.innerHTML = `<div class="shead"><b>🧮 Work it out</b><button class="sscr">✏️ Scratch paper</button></div>
-    <div class="slist">${S.map((st, i) => `<div class="wstep${i ? "" : " on"}" data-i="${i}"><span class="wsl">Step ${i + 1}: ${st.t}</span>
-      <div class="wsx">${st.x.map(tok).join("")}<i>${st.eq || "="}</i><span class="wsin empty"></span>${st.u ? `<span class="wsu">${st.u}</span>` : ""}</div></div>`).join("")}</div>
+    <div class="slist">${S.map((st, i) => `<div class="wstep${i ? "" : " on"}${fade === 2 || (fade === 1 && i === S.length - 1) ? " open" : ""}" data-i="${i}"><span class="wsl">Step ${i + 1}: ${st.t}</span>
+      <div class="wsx"><span class="wsq">✏️</span>${st.x.map(tok).join("")}<i>${st.eq || "="}</i><span class="wsin empty"></span>${st.u ? `<span class="wsu">${st.u}</span>` : ""}</div></div>`).join("")}</div>
     <div class="spad">${["7", "8", "9", "⌫", "4", "5", "6", ".", "1", "2", "3", "0"].map(k => `<button data-k="${k}" aria-label="${k === "⌫" ? "Delete" : k}">${k}</button>`).join("")}<button class="sgo" data-k="go">Check ✓</button></div>`;
   wrap.hidden = true; wrap.after(box);
   let cur = 0, typed = "", tries = 0, locked = false;
@@ -4673,7 +4779,7 @@ function stepify(round, wrap, promptEl, track) {
   const show = () => { const el = inEl(); el.textContent = typed; el.classList.toggle("empty", !typed); stepEl(cur).classList.remove("bad"); };
   function accept(helped) {
     const st = S[cur], el = stepEl(cur);
-    el.classList.remove("on", "bad"); el.classList.add("done"); if (helped) el.classList.add("helped");
+    el.classList.remove("on", "bad", "open"); el.classList.add("done"); if (helped) el.classList.add("helped");
     inEl().textContent = fmtV(st, st.ans); inEl().classList.remove("empty"); replay(el, "hop"); sfx.note(cur + 2);
     box.querySelectorAll(`.wref[data-r="${cur}"]`).forEach(r => { r.textContent = r.dataset.v || fmtV(st, st.ans); r.classList.add("got"); replay(r, "hop"); });
     cur++; typed = ""; tries = 0; locked = false;
@@ -4685,6 +4791,7 @@ function stepify(round, wrap, promptEl, track) {
     const st = S[cur], v = parseFloat(typed.replace(/[$,]/g, "")), want = st.m ? st.ans / 100 : st.ans;
     if (Math.abs(v - want) < 1e-6) return accept(false);
     tries++; sfx.boop(); const el = stepEl(cur); el.classList.add("bad"); replay(el, "wiggle");
+    if (el.classList.contains("open")) { el.classList.remove("open"); round._peek = true; tries = 0; typed = ""; return void later(show, 700); } // the first miss on an open step shows what to calculate
     if (tries >= 2) { // show this step's answer, then carry on
       locked = true; round._stepHelp++;
       el.querySelector(".wsl").insertAdjacentHTML("beforeend", ` <em class="whelp">It's ${fmtV(st, st.ans)}. Look at how, then keep going!</em>`);
@@ -5242,11 +5349,26 @@ const lukaLetter = c => { const { known, learn } = lukaLetters(c); return learn.
 // For the parents' timeline: a new number or letter he knows.
 let lukaNew = null; // what he just learned, for a surprise in Towers
 function lukaLearned(track) {
-  if (track !== "numbers" && track !== "letters") return; const old = store.get("lukaKnow", null), now = { n: lukaNumbers().known.filter(n => n > 10), l: lukaLetters("Letter names").known, b: lukaLetters("Big and little letters").known }; store.set("lukaKnow", now); if (!old) return;
+  if (track !== "numbers" && track !== "letters") return; const old = store.get("lukaKnow", null), now = { n: lukaNumbers().known.filter(n => n > 10), l: lukaLetters("Letter names").known, b: lukaLetters("Big and little letters").known, s: lukaLetters("Letter sounds").known }; store.set("lukaKnow", now); if (!old) return;
   lukaNew = [...now.n.filter(n => !(old.n || []).includes(n)), ...now.l.filter(x => !(old.l || []).includes(x))]; if (!lukaNew.length) lukaNew = null;
-  now.n.filter(n => !(old.n || []).includes(n)).forEach(n => adapted("know", "Numbers", `Knows the number ${n}`)); now.l.filter(x => !(old.l || []).includes(x)).forEach(x => adapted("know", "Letters", `Knows ${x} by its name`)); now.b.filter(x => !(old.b || []).includes(x)).forEach(x => adapted("know", "Letters", `Matches big ${x} and little ${x.toLowerCase()}`));
+  now.n.filter(n => !(old.n || []).includes(n)).forEach(n => adapted("know", "Numbers", `Knows the number ${n}`)); now.l.filter(x => !(old.l || []).includes(x)).forEach(x => adapted("know", "Letters", `Knows ${x} by its name`)); now.s.filter(x => !(old.s || []).includes(x)).forEach(x => adapted("know", "Letters", `Knows the sound of ${x}`)); now.b.filter(x => !(old.b || []).includes(x)).forEach(x => adapted("know", "Letters", `Matches big ${x} and little ${x.toLowerCase()}`));
+}
+// ---------- Letter sounds: a letter he knows by name also gets its sound ("B says b", with a word that starts with it). Names and sounds together work better
+// than either alone. The first sounds are the ones that are easy to hear and to hold. Letters that sound alike never stand side by side as choices.
+const SOUND_ORDER = "SMATFNOLIPDGBCHRUEKVJWZYQX".split(""), SOUND_WORD = { I: ["insect", "🐛"], X: ["fox", "🦊"] };
+const SOUND_LIKE = { C: "KQSX", K: "CQX", Q: "CKW", X: "SKCZ", S: "CZXF", Z: "SXV", G: "JKC", J: "GY", F: "VSH", V: "FBZ", B: "PDV", P: "BTK", D: "BTG", T: "DPK", M: "N", N: "M", A: "EUO", E: "AIU", I: "EYU", O: "AU", U: "OAE", W: "QY", Y: "WIJ", L: "RW", R: "LW", H: "F" };
+const soundWord = L => SOUND_WORD[L] || (LETTERS.find(l => l[0] === L) || []).slice(1), soundLine = L => [L, "says", "snd:" + L.toLowerCase()];
+function lukaSound() { // a few new ones among the ones he knows; null until he knows six letters by name
+  const names = lukaLetters("Letter names").known; if (names.length < 6) return null; const by = {}; store.get("log", []).forEach(e => { if (e.k === "letters" && e.c === "Letter sounds") (by[e.a] = by[e.a] || []).push(e.ok); });
+  const rate = L => { const v = (by[L] || []).slice(-4); return v.reduce((a, b) => a + b, 0) / (v.length || 1); }, known = names.filter(L => (by[L] || []).length >= 2 && rate(L) >= .75), learn = SOUND_ORDER.filter(L => names.includes(L) && !known.includes(L)).slice(0, 3);
+  return learn.length && (!known.length || Math.random() < .65) ? pick(learn) : pick(known);
+}
+function soundRound(L, k) {
+  const set = [L, ...shuffle(LETTERS.map(l => l[0])).filter(x => x !== L && !(SOUND_LIKE[L] || "").includes(x)).slice(0, k - 1)], [word] = soundWord(L);
+  return { prompt: EAR, ask: ["Which letter says", "snd:" + L.toLowerCase()], answer: L, choices: shuffle(set), label: x => x, right: [...soundLine(L), P(.25), word], wrong: c => soundLine(c), teach: { k: "let", L, snd: true }, want: { L, snd: true } };
 }
 function letterRound(level, want) {
+  if (want && want.snd) return soundRound(want.L.toUpperCase(), 3); if (!want && level > 1 && Math.random() < .3) { const L = lukaSound(); if (L) return soundRound(L, level > 6 ? 4 : 3); }
   const k = level <= 1 ? 3 : 4, type = want && want.L ? "find" : pick(level <= 2 ? ["find", "case"] : ["find", "find", "find", "find", "case", "case", "case", "next"]);
   if (type === "find") { // hear a letter's name, find it (little letters from level 2), with look-alikes among the choices
     const L = want && want.L ? want.L.toUpperCase() : lukaLetter("Letter names"), lower = want && want.L ? !!want.lower : level > 1 && Math.random() < .4, sh = x => lower ? x.toLowerCase() : x;
@@ -5254,7 +5376,7 @@ function letterRound(level, want) {
     const like = shuffle([...(ABC_LOOKALIKE[sh(L)] || "")].map(x => x.toUpperCase())).find(c => c !== L && !set.has(c)); if (like && set.size < k) set.add(like);
     for (const c of shuffle(LETTERS.map(l => l[0]))) { if (set.size >= k) break; set.add(c); }
     const name = x => (lower ? "little " : "") + x.toUpperCase();
-    return { prompt: EAR, ask: lower ? ["Find", name(L)] : ["Find the letter", L], answer: sh(L), choices: shuffle([...set]).map(sh), label: name, right: [name(L)],
+    return { prompt: EAR, ask: lower ? ["Find", name(L)] : ["Find the letter", L], answer: sh(L), choices: shuffle([...set]).map(sh), label: name, right: [name(L), "says", "snd:" + L.toLowerCase()],
       wrong: c => ["That's", name(c), "Find", name(L)], teach: { k: "let", L, lower }, want: { L, lower } };
   }
   if (type === "next") {
@@ -5665,14 +5787,15 @@ async function lukaLesson(promptEl, round) {
     await sleepMs(speak(n) + 300); return;
   }
   // A letter: write it (big, little, or both), then its picture: "Moon starts with M!"
-  const L = T.L, [, word, em] = LETTERS.find(l => l[0] === L) || [L, "", ""], text = T.both ? L + L.toLowerCase() : T.lower ? L.toLowerCase() : L;
+  const L = T.L, [word, em] = T.snd ? soundWord(L) : (LETTERS.find(l => l[0] === L) || [L, "", ""]).slice(1), text = T.both ? L + L.toLowerCase() : T.lower ? L.toLowerCase() : L;
   const named = T.both ? ["big " + L, "and", "little " + L] : [T.lower ? "little " + L : L];
-  await Promise.all([sleepMs(speak("Watch how to write", ...named)), sleepMs(500).then(() => writeGlyph(cv, text, ["#FF6B57", "#4DA8FF"], 1000 * text.length))]);
+  if (T.snd) { writeGlyph(cv, L, ["#FF6B57", "#4DA8FF"], 900); await sleepMs(speak(...soundLine(L), P(.3), "snd:" + L.toLowerCase()) + 300); } // the letter and its sound, then a word that starts with it
+  else await Promise.all([sleepMs(speak("Watch how to write", ...named)), sleepMs(500).then(() => writeGlyph(cv, text, ["#FF6B57", "#4DA8FF"], 1000 * text.length))]);
   if (word) { const w = T.lower ? word : word[0].toUpperCase() + word.slice(1); side.innerHTML = `<div class="lpic">${em}</div><div class="lword"><b>${esc(w[0])}</b>${esc(w.slice(1))}</div>`;
-    const r = side.getBoundingClientRect(); $(".lpic", side).style.fontSize = Math.max(28, Math.min(r.height * .5, r.width * .7)) + "px"; $(".lword", side).style.fontSize = Math.max(16, Math.min(r.height * .18, r.width / (w.length * .62 + 1))) + "px"; replay(side, "pop-in"); await sleepMs(speak("startsWith:" + L) + 400); }
+    const r = side.getBoundingClientRect(); $(".lpic", side).style.fontSize = Math.max(28, Math.min(r.height * .5, r.width * .7)) + "px"; $(".lword", side).style.fontSize = Math.max(16, Math.min(r.height * .18, r.width / (w.length * .62 + 1))) + "px"; replay(side, "pop-in"); await sleepMs(speak(...(T.snd ? ["snd:" + L.toLowerCase(), P(.2), word] : ["startsWith:" + L])) + 400); }
 }
 // Luka's review list: what he missed, until he gets it right twice.
-const lukaKey = w => w.L ? "L:" + w.L.toUpperCase() + (w.lower ? "l" : "") : "N:" + w.n;
+const lukaKey = w => w.snd ? "S:" + w.L.toUpperCase() : w.L ? "L:" + w.L.toUpperCase() + (w.lower ? "l" : "") : "N:" + w.n;
 function lukaRemember(round, picked) {
   const w = round.want; if (!w) return; const R = store.get("lukaReview", {}), k = lukaKey(w), o = R[k] || { w: { ...w }, track: round._k, miss: 0, ok: 0 };
   o.miss++; o.ok = 0; o.t = Date.now(); if (picked != null && picked !== round.answer) o.w.not = picked; R[k] = o;
@@ -5689,7 +5812,7 @@ function lukaWant(track, again, used) {
 async function lukaMiss({ promptEl, wrap, round, picked, tries }) {
   wrap.classList.add("locked"); wrap.querySelectorAll(".choice").forEach(x => x.classList.remove("hint", "pop-in", "no", "out", "fade"));
   if (tries === 1) lukaRemember(round, picked);
-  const w = round.wrong(picked); if (w[0] === "That's") await sleepMs(speak(...w.slice(0, 2)) + 250);
+  const w = round.wrong(picked); if (round.want && round.want.snd) await sleepMs(speak(...w) + 300); else if (w[0] === "That's") await sleepMs(speak(...w.slice(0, 2)) + 250);
   await lukaLesson(promptEl, round); if (!promptEl.isConnected) return;
   showPrompt(promptEl, round); if (round.relayout) round.relayout(promptEl);
   shuffle([...wrap.children]).forEach(x => { x.classList.remove("no", "out", "fade", "yes"); wrap.appendChild(x); });
@@ -6086,8 +6209,8 @@ let noTops = false; // boss tests stay with the topics of their world
 // Which topic is being learned now. It moves on by itself (saved as "top.math" and "top.numbers").
 function topAt(track) {
   const L = TOPS[track]; let i = Math.max(0, store.get("top." + track, 0)); if (i >= L.length) return i;
-  const xs = store.get("log", []).filter(e => e.c === L[i].c).slice(-6), ok = xs.filter(e => e.ok).length;
-  if ((xs.length >= 3 && ok === xs.length) || (xs.length >= 5 && ok / xs.length >= .8)) { store.set("top." + track, ++i); adapted("know", L[i - 1].c, i < L.length ? `Knows it now, so "${L[i].c}" comes next` : "Knows it now. That was the last new topic"); }
+  const xs = store.get("log", []).filter(e => e.c === L[i].c && e.g !== 0).slice(-6), ok = xs.filter(e => e.ok).length;
+  if ((xs.length >= 3 && ok === xs.length && new Set(xs.map(e => dayOf(e.t))).size > 1) || (xs.length >= 5 && ok / xs.length >= .8)) { store.set("top." + track, ++i); if (!(store.get("recall", {}) || {})[L[i - 1].c]) recallSoon(L[i - 1].c, track, (xs[xs.length - 1] || {}).lv); adapted("know", L[i - 1].c, i < L.length ? `Knows it now, so "${L[i].c}" comes next` : "Knows it now. That was the last new topic"); }
   return i;
 }
 function topRound(track, t, easy) {
@@ -11289,6 +11412,7 @@ function gameTowers(root, tools) {
   const pickTrack = () => nextTrack(TRACK_FN, lastTrack, "t");
   function askQuestion(extra) {
     if ((qDone && !extra) || !qBox.hidden || state !== "play") return;
+    if (!extra && !qCount && wave && !questDue() && factsDue()) { guideOpen = true; pop.hidden = true; return void openFacts(field, r => { guideOpen = false; qDone = true; qCount = qMax(); breakT = 0; const g = Math.round(qPrize(true) * (1 + r.right / 12)); earn(g, "quiz"); setChip(); J.text(W / 2, by + ROWS * S / 2, `⚡ +${g} gold`, "#FFD43B", Math.max(30, S * .9)); TDS.levelup(); goBtn.classList.add("ready"); scout(); meetFoes(); }); }
     if (!extra && !qCount && wave && questDue()) { guideOpen = true; pop.hidden = true; return void openQuest(field, r => { guideOpen = false; qDone = true; qCount = qMax(); breakT = 0; const g = Math.round(qPrize(true) * (2 + 3 * (r.n ? r.ok / r.n : 0))); earn(g, "quiz"); setChip(); for (let i = 0; i < 16; i++) coin(W / 2, by + ROWS * S / 2, i * .05); J.text(W / 2, by + ROWS * S / 2, `🧭 +${g} gold`, "#FFD43B", Math.max(30, S * .9)); J.confetti(W / 2, H * .4, 60, 600); TDS.levelup(); goBtn.classList.add("ready"); scout(); meetFoes(); }); }
     if (!qCount) { qShift = balShift("t"); if (quizT > playT + 60) qShift = Math.min(qShift, -2); breakT = 0; } /* a long stretch of problems last time: fewer now */ qCount++; qDone = false; const bonusRound = qCount > qNeed(); // the wave waits until this one is answered
     const track = pickTrack(); lastTrack = track; let lvl = skillOf(track), tries = 0;
@@ -14475,6 +14599,7 @@ const LEARN_PRO = [
   { id: "story", name: "Problems", em: "🧮", run: (r, t) => quizGame(r, t, "story", "math-bg", wordProblemRound), lv: true },
   { id: "reading", name: "Reading", em: "📖", run: (r, t) => quizGame(r, t, "reading", "letters-bg", readingRound), lv: true },
   { id: "times", name: "Times", word: "9×8", run: gameTimes, lv: true },
+  { id: "facts", name: "Facts", em: "⚡", run: gameFacts },
   { id: "spell", name: "Spell", em: "🐝", run: gameSpell, lv: true },
   { id: "pairs", name: "Pairs", em: "🃏", run: gameMemory, lv: true },
   { id: "duel", name: "Ninja Duel", em: "🥷", run: gameDuel },
@@ -14735,10 +14860,14 @@ function repBalance(p) {
 }
 // What each kid knows by heart, what they are learning, and what needs work; the expeditions; and what they want to explore next.
 function repKnow(p) {
-  const L = readP(p, "log", []), by = {}; L.forEach(e => (by[e.c] = by[e.c] || []).push(e)); const R = Object.entries(by).filter(([, x]) => x.length >= 4).map(([c, x]) => { const y = x.slice(-10); return { c, n: x.length, a: Math.round(y.filter(e => e.ok).length / y.length * 100), t: x[x.length - 1].t }; }), good = R.filter(r => r.a >= 85).sort((a, b) => b.n - a.n), bad = R.filter(r => r.a < 65).sort((a, b) => a.a - b.a), mid = R.filter(r => r.a >= 65 && r.a < 85).sort((a, b) => b.t - a.t);
-  const chips = (X, k) => X.length ? `<div class="rchips">${X.slice(0, 14).map(r => `<span class="${k}" data-tip="${esc(r.c)}: ${r.a}% right in the last ${Math.min(10, r.n)}, ${r.n} answers in all">${esc(r.c)} <b>${r.a}%</b></span>`).join("")}${X.length > 14 ? `<em>and ${X.length - 14} more</em>` : ""}</div>` : '<p class="fine">Nothing here yet.</p>';
+  const L = readP(p, "log", []), by = {}; L.forEach(e => { if (e.g !== 0) (by[e.c] = by[e.c] || []).push(e); }); const RC = readP(p, "recall", {}) || {}, R = Object.entries(by).filter(([, x]) => x.length >= 4).map(([c, x]) => { const y = x.slice(-10); return { c, n: x.length, a: Math.round(y.filter(e => e.ok).length / y.length * 100), t: x[x.length - 1].t }; }), good = R.filter(r => r.a >= 85).sort((a, b) => b.n - a.n), bad = R.filter(r => r.a < 65).sort((a, b) => a.a - b.a), mid = R.filter(r => r.a >= 65 && r.a < 85).sort((a, b) => b.t - a.t);
+  const chips = (X, k) => X.length ? `<div class="rchips">${X.slice(0, 14).map(r => `<span class="${k}" data-tip="${esc(r.c)}: ${r.a}% right in the last ${Math.min(10, r.n)}, ${r.n} answers in all">${esc(r.c)} <b>${r.a}%</b>${RC[r.c] && RC[r.c].s ? ` 🕰️${RC[r.c].s > 1 ? "🕰️" : ""}` : ""}</span>`).join("")}${X.length > 14 ? `<em>and ${X.length - 14} more</em>` : ""}</div>` : '<p class="fine">Nothing here yet.</p>';
   const path = p === "little" ? "" : ["math", "numbers", "story"].map(k => { const at = readP(p, "top." + k, 0), T = TOPS[k]; return `<p class="fine"><b>${{ math: "Math path", numbers: "Number path", story: "Word problem path" }[k]}:</b> ${T.map((t, i) => `<span class="rstep ${i < at ? "got" : i === at ? "now" : ""}">${i < at ? "✓ " : i === at ? "▶ " : ""}${esc(t.c)}</span>`).join(" ")}</p>`; }).join("");
-  return `<div class="rcardp"><h2>🧠 What ${esc(playerName(p))} knows</h2><h3>⭐ Mastered</h3>${chips(good, "good")}<h3>🌱 Learning now</h3>${chips(mid, "mid")}<h3>🔧 Needs work</h3>${chips(bad, "bad")}${path}</div>`;
+  return `<div class="rcardp"><h2>🧠 What ${esc(playerName(p))} knows</h2>${Object.values(RC).some(e => e.s) ? '<p class="fine">🕰️ still knew it a week later, 🕰️🕰️ even weeks after that.</p>' : ""}<h3>⭐ Mastered</h3>${chips(good, "good")}<h3>🌱 Learning now</h3>${chips(mid, "mid")}<h3>🔧 Needs work</h3>${chips(bad, "bad")}${path}</div>${repFacts(p)}`;
+}
+function repFacts(p) { // the two-minute facts: how many are quick, and the last scores
+  if (p === "little") return ""; const F = readP(p, "facts", {}) || {}, L = readP(p, "factsLog", []) || []; if (!L.length) return ""; const n = factSets(F), slow = FACT_SETS.flatMap(x => x[1]).filter(k => F[k] && F[k].s === 1 && F[k].r.includes(-1)).slice(0, 8);
+  return `<div class="rcardp"><h2>⚡ Two-minute facts</h2><p>${FACT_SETS.slice(0, n).map(x => `<b>${x[0]}:</b> ${factQuick(F, x[1])} of ${x[1].length} quick`).join(" · ")}</p><p class="fine">Last scores: ${L.slice(-7).map(x => x.n).join(", ")}${slow.length ? `. Practicing now: ${slow.map(k => { const f = factOf(k); return `${f.q} = ${f.ans}`; }).join(", ")}` : ""}</p>${factGrid(F)}${factLegend}</div>`;
 }
 function repQuests(p) {
   const D = Object.entries(readP(p, "quests", {})).sort((a, b) => b[1].t - a[1].t), W = readP(p, "wonder", []).slice().reverse(), day = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" }), A = ((store.get("claudeRemote", null) || {}).answers || []).filter(x => x.p === p), pts = {}; W.forEach(w => (w.pick || []).forEach(x => { pts[x] = (pts[x] || 0) + 1; })); const top = Object.entries(pts).sort((a, b) => b[1] - a[1]).slice(0, 8), name = id => { const q = QUESTS.find(x => x.id === id); return q ? `${q.em} ${q.title}` : /^luka-/.test(id) ? `🔤 Letters ${id.slice(5).split("").join(" and ")}` : id; };
@@ -15479,6 +15608,7 @@ function renderSheet() {
   speedEl.querySelectorAll("button").forEach(b => b.classList.toggle("on", Math.abs(Number(b.dataset.rate) - rate) < .01));
   $("#gateMins").querySelectorAll("button").forEach(b => b.classList.toggle("on", Number(b.dataset.m) === store.get("gateMins", 2)));
   $("#questMins").querySelectorAll("button").forEach(b => b.classList.toggle("on", Number(b.dataset.q) === questEvery()));
+  $("#factsOn").querySelectorAll("button").forEach(b => b.classList.toggle("on", !!b.dataset.f === !!store.get("factsOn", true)));
   $("#skills").textContent = `${playerName(PROFILE || "little")}'s brain-break levels: ` + (PRO
     ? `Numbers ${skillOf("numbers")} · Math ${skillOf("math")} · Word problems ${skillOf("story")} · Reading ${skillOf("reading")} · Grammar ${skillOf("vocab")} · Science ${skillOf("science")}`
     : `Numbers ${skillOf("numbers")} · Letters ${skillOf("letters")}`);
@@ -15503,6 +15633,7 @@ function renderVoiceCheck() {
 }
 $("#vcMark").addEventListener("click", e => { vcMarking = !vcMarking; e.target.textContent = `Mark: ${vcMarking ? "on" : "off"}`; e.target.classList.toggle("on", vcMarking); });
 $("#gateMins").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { gateMins = Number(b.dataset.m); store.set("gateMins", gateMins); sfx.tap(); renderSheet(); }));
+$("#factsOn").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { store.set("factsOn", !!b.dataset.f); sfx.tap(); renderSheet(); }));
 $("#questMins").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { store.set("questMins", Number(b.dataset.q)); sfx.tap(); renderSheet(); }));
 modeEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { voiceMode = b.dataset.mode; store.set("voiceMode", voiceMode); audio(); renderSheet(); say("Hi! Let's play!"); }));
 speedEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { rate = Number(b.dataset.rate); store.set("rate", rate); renderSheet(); say("Hi! Let's play!"); }));
