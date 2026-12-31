@@ -2,6 +2,21 @@
 
 **Claude: do this at the start of every session on Little Taps, before the work you were asked for, and again before publishing. Nobody should have to ask for it.** It covers only the learning side. Gameplay is changed when somebody asks, and doesn't belong in this log.
 
+
+## What the parent wants (Dec 30, 2026)
+
+- **Foster a love of learning in all three.** That is the goal every lesson is judged by.
+- **Rigorous and direct.** The standard method, a plain rule, one worked example, then real practice, then mixed review. Never wordy or roundabout. More challenging than school; one new topic at a time (`TOPS` in `index.html`). Model on Singapore and Russian math and on classical, knowledge-rich programs, not on New York City school programs.
+- **Facts, not ideology.** Real science, history, great people and classic stories, told well. Check every fact.
+- **Reading stays in it.** A film is the reward for reading and answering, never a replacement.
+- **Expeditions:** about every 30 minutes on screen, one lesson of 5 to 10 minutes around one theme that ties reading, math, science and history together (`QUESTS`). Short brain breaks stay in between. In Towers it comes between two waves, never at every wave.
+- **Core and interests.** Everybody does the core expeditions (`QUEST_CORE`); in between come the ones that fit what each kid likes. An expedition made for one kid goes to the others too when their interests overlap (`QUEST_TAGS`).
+- **They have a say.** After each expedition they rate it, pick topics from a broad list (`TOPICS`, far more than school) and can write their own question.
+
+**In every session, after the check-up:** read "WANTS TO LEARN" and "QUESTION TO ANSWER" in its output. Answer each question in `claude.json` under `answers` (`{ "p": "big", "q": "exact question", "a": "2 to 4 sentences, true and at their level" }`; it shows at the start of the next expedition). Build one or more new expeditions from the wishes, put them first in line with `plan.<kid>.quests: ["id"]`, and make their pictures and films (ART_STUDIO.md). Test: `node tools/.cache/v61/quest.mjs big 1180x820 q <id>`.
+
+**Tracking:** every answer goes into the log by topic, expeditions too (source "e"). The dashboard shows mastered, learning now and needs work, the expeditions and the wishes.
+
 ## The check-up
 
 1. **Read.** `node tools/checkup.mjs` pulls every kid's synced answers and prints what is too easy, just right or too hard, the actual misses, the split of learning and playing, and messages from the parent. (If it fails, ask for the report from the dashboard's "Copy report" button.)
