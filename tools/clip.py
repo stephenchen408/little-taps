@@ -7,13 +7,15 @@ from fractions import Fraction
 name = sys.argv[1]; abc = name.startswith("abc/"); small = abc or name.startswith("read/") # python tools/clip.py read/<slug> [picture time]: a passage's film (960x540) and its picture art/read/<slug>.jpg
 PIC = float(sys.argv[2]) if small and len(sys.argv) > 2 else 0.0
 END = float(sys.argv[3]) if small and len(sys.argv) > 3 else 99.0 # cut the film here
+START = float(sys.argv[4]) if small and len(sys.argv) > 4 else 0.0 # and begin here
 if small: sys.argv = sys.argv[:2]; os.makedirs("clips/abc" if abc else "clips/read", exist_ok=True); os.makedirs("art/read", exist_ok=True)
 t0 = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0; t1 = float(sys.argv[3]) if len(sys.argv) > 3 else 99.0
-if small: t1 = END
+if small: t0, t1 = START, END
 src = f"art/inbox/{name}.mp4" if small else f"art/inbox/clip-{name}.mp4"; os.makedirs("clips", exist_ok=True)
 with av.open(src) as i: # rows that are black in any picture, at the top and at the bottom
     top, bot = 0, 10 ** 6
     for f in i.decode(video=0):
+        if not t0 <= f.time <= t1: continue
         r = np.where(f.to_ndarray(format="gray").max(1) > 24)[0]
         if len(r): top, bot = max(top, int(r[0])), min(bot, int(r[-1]))
         H, W = f.height, f.width
