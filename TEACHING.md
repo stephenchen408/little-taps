@@ -9,7 +9,8 @@
 - **Rigorous and direct.** The standard method, a plain rule, one worked example, then real practice, then mixed review. Never wordy or roundabout. More challenging than school; one new topic at a time (`TOPS` in `index.html`). Model on Singapore and Russian math and on classical, knowledge-rich programs, not on New York City school programs.
 - **Facts, not ideology.** Real science, history, great people and classic stories, told well. Check every fact.
 - **Reading stays in it.** A film is the reward for reading and answering, never a replacement.
-- **Expeditions:** about every 30 minutes on screen, one lesson of 5 to 10 minutes around one theme that ties reading, math, science and history together (`QUESTS`). Short brain breaks stay in between. In Towers it comes between two waves, never at every wave.
+- **Expeditions:** about every 30 minutes on screen, one lesson of 8 to 10 minutes (no short ones) around one theme that ties reading, math, science and history together (`QUESTS`). Short brain breaks stay in between. In Towers it comes between two waves, never at every wave.
+- **Long reading.** Every expedition has a chapter of 350 to 420 words in three parts (`CHAPTERS`): a page to read, a question after each part, two at the end that need the whole text. Short passages (100 to 160 words) get a series of questions, never just one. Check lengths with `node tools/.cache/v61/qtime.mjs`.
 - **Core and interests.** Everybody does the core expeditions (`QUEST_CORE`); in between come the ones that fit what each kid likes. An expedition made for one kid goes to the others too when their interests overlap (`QUEST_TAGS`).
 - **They have a say.** After each expedition they rate it, pick topics from a broad list (`TOPICS`, far more than school) and can write their own question.
 
