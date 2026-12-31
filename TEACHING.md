@@ -41,7 +41,7 @@ Details about the kids belong in `claude.json` and in Claude's memory, never in 
 - **Three in a row, alone.** After a problem that had to be explained: one with the steps, then three right in a row without help, then the next day (`RUN_NEED`). A slip that a hint could fix needs only one.
 - **It comes back.** What was learned is asked again after 1 week, 3 weeks, then every month and a half, two old questions at the start of the day (`recallNow`). Forgotten: practiced again.
 - **Facts by heart.** Once a day two minutes of facts on the number pad (`openFacts`): beat your own score, no ticking clock, nothing is lost. Times first, then division, then squares and percents.
-- **Letters have a name and a sound.** A letter known by name gets its sound (`soundRound`, sounds from `tools/letter_sounds.py`), with a word that starts with it. Short sounds are cut short: "b", never "buh".
+- **Letters have a name and a sound.** A letter known by name gets its sound, always with a word and its picture: "Fish. What letter does fish start with?", "Fish starts with F!" Never a clipped single sound: some came out wrong (the parent, Dec 31).
 - **Mix and return.** Mix kinds of problems, and bring old ones back after days and weeks.
 - **Reading:** what kind of question is it, where in the passage is the clue, what does it tell us. Passages are true and interesting.
 - **Never wear them out.** About as much play as learning (goal on the dashboard). A long stretch or one hard problem ends the questions. They should want to come back.

@@ -34,7 +34,7 @@ ${headExtra}
 <body>
 `;
 const tail = `
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
 </body>
 </html>
 `;
