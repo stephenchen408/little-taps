@@ -16,7 +16,7 @@
 
 **In every session, after the check-up:** read "WANTS TO LEARN" and "QUESTION TO ANSWER" in its output. Answer each question in `claude.json` under `answers` (`{ "p": "big", "q": "exact question", "a": "2 to 4 sentences, true and at their level" }`; it shows at the start of the next expedition). Build one or more new expeditions from the wishes, put them first in line with `plan.<kid>.quests: ["id"]`, and make their pictures and films (ART_STUDIO.md). Test: `node tools/.cache/v61/quest.mjs big 1180x820 q <id>`.
 
-**Tracking:** every answer goes into the log by topic, expeditions too (source "e"). The dashboard shows mastered, learning now and needs work, the expeditions and the wishes.
+**Tracking:** every answer goes into the log by topic, expeditions too (source "e"). The parents' pages have four depths, so nobody is overwhelmed: everyone at a glance, one calm page per child (going well, learning now, at most two things that need help, a five-minute activity with fresh problems, steering buttons), a page per subject, and "All the details" (mastered, learning now and needs work, the expeditions and the wishes). Keep the first two short; new numbers go into the details. What the parents steer (`plan.focusTrack`, `plan.hard`) and practice together (`plan.did`) is printed by the check-up: follow it, and tell them in `suggest` what came of it.
 
 ## The check-up
 
